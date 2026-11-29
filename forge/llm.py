@@ -38,9 +38,10 @@ class Meter:
         self.prompt_tokens += pt
         self.completion_tokens += ct
         self.seconds += secs
-        r = self.by_role.setdefault(role, {"calls": 0, "tokens": 0})
+        r = self.by_role.setdefault(role, {"calls": 0, "tokens": 0, "seconds": 0.0})
         r["calls"] += 1
         r["tokens"] += pt + ct
+        r["seconds"] = round(r.get("seconds", 0.0) + secs, 1)
 
     @property
     def total_tokens(self):

@@ -19,11 +19,11 @@
   },
   "final": {
     "n": 24,
-    "passed": 23,
-    "pass_rate": 0.958,
+    "passed": 24,
+    "pass_rate": 1.0,
     "ci95": [
-      0.798,
-      0.993
+      0.862,
+      1
     ],
     "by_category": {
       "tool_data": {
@@ -32,7 +32,7 @@
       },
       "answerable": {
         "n": 11,
-        "passed": 10
+        "passed": 11
       },
       "ambiguous": {
         "n": 2,
@@ -52,22 +52,20 @@
       }
     },
     "refusal_accuracy": 1.0,
-    "false_refusal_rate": 0.111,
+    "false_refusal_rate": 0.056,
     "mean_facts_recall": 1.0,
     "grounded_rate": 1.0,
     "cited_rate": 1.0,
-    "tool_use_rate": 0.4,
-    "failure_categories": {
-      "wrong_refusal": 1
-    }
+    "tool_use_rate": 1.0,
+    "failure_categories": {}
   },
   "holdout": {
     "n": 12,
-    "passed": 11,
-    "pass_rate": 0.917,
+    "passed": 12,
+    "pass_rate": 1.0,
     "ci95": [
-      0.646,
-      0.985
+      0.757,
+      1.0
     ],
     "by_category": {
       "tool_data": {
@@ -80,7 +78,7 @@
       },
       "ambiguous": {
         "n": 2,
-        "passed": 1
+        "passed": 2
       },
       "csv_lookup": {
         "n": 1,
@@ -97,13 +95,11 @@
     },
     "refusal_accuracy": 1.0,
     "false_refusal_rate": 0.1,
-    "mean_facts_recall": 0.875,
+    "mean_facts_recall": 1.0,
     "grounded_rate": 1.0,
     "cited_rate": 1.0,
-    "tool_use_rate": 0.667,
-    "failure_categories": {
-      "prompt_defect": 1
-    }
+    "tool_use_rate": 1.0,
+    "failure_categories": {}
   },
   "iterations": [
     {
@@ -197,24 +193,27 @@
       "regressed": [],
       "decision": "kept: score improved",
       "usage": {
-        "calls": 95,
-        "cache_hits": 65,
-        "prompt_tokens": 106368,
-        "completion_tokens": 5244,
-        "total_tokens": 111612,
-        "seconds": 355.8,
+        "calls": 28,
+        "cache_hits": 145,
+        "prompt_tokens": 35976,
+        "completion_tokens": 2143,
+        "total_tokens": 38119,
+        "seconds": 124.4,
         "by_role": {
-          "factory": {
-            "calls": 23,
-            "tokens": 14688
+          "agent": {
+            "calls": 34,
+            "tokens": 53883,
+            "seconds": 134.2
           },
           "judge": {
-            "calls": 38,
-            "tokens": 30375
+            "calls": 34,
+            "tokens": 31122,
+            "seconds": 131.4
           },
-          "agent": {
-            "calls": 93,
-            "tokens": 139250
+          "factory": {
+            "calls": 4,
+            "tokens": 2201,
+            "seconds": 2.5
           }
         }
       }
@@ -275,24 +274,27 @@
       "regressed": [],
       "decision": "REVERTED: score did not improve",
       "usage": {
-        "calls": 98,
-        "cache_hits": 107,
-        "prompt_tokens": 108333,
-        "completion_tokens": 5723,
-        "total_tokens": 114056,
-        "seconds": 362.9,
+        "calls": 36,
+        "cache_hits": 188,
+        "prompt_tokens": 44223,
+        "completion_tokens": 3252,
+        "total_tokens": 47475,
+        "seconds": 183.2,
         "by_role": {
-          "factory": {
-            "calls": 23,
-            "tokens": 14688
+          "agent": {
+            "calls": 34,
+            "tokens": 53883,
+            "seconds": 134.2
           },
           "judge": {
-            "calls": 38,
-            "tokens": 30375
+            "calls": 34,
+            "tokens": 31122,
+            "seconds": 131.4
           },
-          "agent": {
-            "calls": 93,
-            "tokens": 139250
+          "factory": {
+            "calls": 4,
+            "tokens": 2201,
+            "seconds": 2.5
           }
         }
       }
@@ -333,48 +335,51 @@
       },
       "score_after": {
         "n": 24,
-        "passed": 23,
-        "pass_rate": 0.958,
+        "passed": 24,
+        "pass_rate": 1.0,
         "ci95": [
-          0.798,
-          0.993
+          0.862,
+          1
         ],
         "refusal_accuracy": 1.0,
         "false_refusal_rate": 0.056,
         "mean_facts_recall": 1.0,
-        "grounded_rate": 0.938,
+        "grounded_rate": 1.0,
         "cited_rate": 1.0,
-        "failure_categories": {
-          "hallucination": 1
-        }
+        "failure_categories": {}
       },
-      "accepted": false,
-      "fixed": [],
+      "accepted": true,
+      "fixed": [
+        "ANS06"
+      ],
       "regressed": [],
-      "decision": "REVERTED: score did not improve",
+      "decision": "kept: score improved",
       "usage": {
-        "calls": 131,
-        "cache_hits": 120,
-        "prompt_tokens": 154746,
-        "completion_tokens": 7592,
-        "total_tokens": 162338,
-        "seconds": 453.5,
+        "calls": 48,
+        "cache_hits": 228,
+        "prompt_tokens": 62128,
+        "completion_tokens": 4179,
+        "total_tokens": 66307,
+        "seconds": 220.7,
         "by_role": {
-          "factory": {
-            "calls": 23,
-            "tokens": 14688
+          "agent": {
+            "calls": 34,
+            "tokens": 53883,
+            "seconds": 134.2
           },
           "judge": {
-            "calls": 38,
-            "tokens": 30375
+            "calls": 34,
+            "tokens": 31122,
+            "seconds": 131.4
           },
-          "agent": {
-            "calls": 93,
-            "tokens": 139250
+          "factory": {
+            "calls": 4,
+            "tokens": 2201,
+            "seconds": 2.5
           }
         }
       }
     }
   ],
-  "stop_reason": "stopped early: two consecutive iterations without improvement"
+  "stop_reason": "reached max 3 iterations"
 }

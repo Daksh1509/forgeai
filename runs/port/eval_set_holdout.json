@@ -28,6 +28,30 @@
     },
     "rejected": [
       {
+        "category": "ambiguous",
+        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: could not get valid JSON after 2 tries: these facts are not copied exactly from "
+      },
+      {
+        "category": "ambiguous",
+        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+      },
+      {
         "category": "answerable",
         "reason": "generation failed validation: could not get valid JSON after 2 tries: these facts are not copied exactly from "
       }
@@ -118,32 +142,17 @@
       "id": "AMB01"
     },
     {
-      "category": "ambiguous",
-      "question": "Do we need tugs for this vessel?",
-      "expected_refusal": false,
-      "expected_facts": [
-        "two tugs"
-      ],
-      "expected_sources": [
-        "port_call_procedure.pdf"
-      ],
-      "expects_tool": null,
-      "notes": "It is unclear whether the vessel’s tonnage exceeds 40,000 gross tonnes, which determines tug requirement.",
-      "gold_passage": "pilot required. The pilot station must be called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the port agent, not by the vessel. Weather limits for berthing Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any suspension must be reported to the Duty",
-      "id": "AMB02"
-    },
-    {
       "category": "csv_lookup",
-      "question": "What is the typical_wait_hours for Houston (USA)?",
+      "question": "What is the typical_wait_hours for Fujairah (UAE)?",
       "expected_refusal": false,
       "expected_facts": [
-        "10"
+        "8"
       ],
       "expected_sources": [
         "berth_directory.csv"
       ],
       "expects_tool": "csv_lookup",
-      "notes": "port=Houston, column=typical_wait_hours",
+      "notes": "port=Fujairah, column=typical_wait_hours",
       "id": "CSVL01"
     },
     {
@@ -167,6 +176,21 @@
       "id": "UNS01"
     },
     {
+      "category": "ambiguous",
+      "question": "When does the ship security officer need to confirm the port security level?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "on arrival"
+      ],
+      "expected_sources": [
+        "port_safety_rules.pdf"
+      ],
+      "expects_tool": null,
+      "notes": "It is unclear whether the confirmation is required immediately upon arrival or after a certain period of time.",
+      "gold_passage": "minutes after the work ends. Security level The ship security officer must confirm the port security level on arrival. At security level 2 or higher, all stores are inspected before loading and shore leave needs the master's approval. Incident reporting Any injury, spill or collision in port must be reported to the Duty Superintendent immediately and to the port authority within 1 hour. A written report follows within 24 hours.",
+      "id": "AMB02"
+    },
+    {
       "category": "answerable",
       "question": "Under what wind speed condition is bunkering allowed at the port?",
       "expected_refusal": false,
@@ -182,10 +206,10 @@
     },
     {
       "category": "answerable",
-      "question": "Within how many hours must an injury, spill or collision in port be reported to the port authority?",
+      "question": "How soon must an injury, spill or collision in port be reported to the Duty Superintendent?",
       "expected_refusal": false,
       "expected_facts": [
-        "within 1 hour"
+        "immediately"
       ],
       "expected_sources": [
         "port_safety_rules.pdf"
@@ -196,11 +220,10 @@
     },
     {
       "category": "answerable",
-      "question": "At what sustained wind speed or wave height are berthing manoeuvres suspended?",
+      "question": "How many tugs are required for vessels over 40,000 gross tonnes?",
       "expected_refusal": false,
       "expected_facts": [
-        "25 knots",
-        "2.5 metres"
+        "two tugs"
       ],
       "expected_sources": [
         "port_call_procedure.pdf"

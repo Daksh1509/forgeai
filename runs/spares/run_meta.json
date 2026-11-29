@@ -6,28 +6,28 @@
     "backend": "agent=ollama, factory=groq, judge=groq"
   },
   "usage": {
-    "calls": 246,
-    "cache_hits": 60,
-    "prompt_tokens": 316550,
-    "completion_tokens": 23088,
-    "total_tokens": 339638,
-    "seconds": 1183.0,
+    "calls": 208,
+    "cache_hits": 189,
+    "prompt_tokens": 470595,
+    "completion_tokens": 13683,
+    "total_tokens": 484278,
+    "seconds": 684.3,
     "by_role": {
       "factory": {
-        "calls": 59,
-        "tokens": 33225
+        "calls": 14,
+        "tokens": 9244
       },
       "judge": {
-        "calls": 86,
-        "tokens": 74632
+        "calls": 31,
+        "tokens": 32690
       },
       "agent": {
-        "calls": 101,
-        "tokens": 231781
+        "calls": 163,
+        "tokens": 442344
       }
     }
   },
-  "seconds": 1184.0139014720917,
+  "seconds": 685.7375876903534,
   "fallbacks": [
     "factory: openai/gpt-oss-20b -> openai/gpt-oss-120b (quota)",
     "judge: qwen/qwen3.8-27b -> openai/gpt-oss-120b (quota)"

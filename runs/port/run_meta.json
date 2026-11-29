@@ -6,28 +6,34 @@
     "backend": "agent=ollama, factory=groq, judge=groq"
   },
   "usage": {
-    "calls": 154,
-    "cache_hits": 140,
-    "prompt_tokens": 175141,
-    "completion_tokens": 9172,
-    "total_tokens": 184313,
-    "seconds": 489.0,
+    "calls": 72,
+    "cache_hits": 264,
+    "prompt_tokens": 81388,
+    "completion_tokens": 5818,
+    "total_tokens": 87206,
+    "seconds": 268.2,
     "by_role": {
-      "factory": {
-        "calls": 23,
-        "tokens": 14688
+      "agent": {
+        "calls": 34,
+        "tokens": 53883,
+        "seconds": 134.2
       },
       "judge": {
-        "calls": 38,
-        "tokens": 30375
+        "calls": 34,
+        "tokens": 31122,
+        "seconds": 131.4
       },
-      "agent": {
-        "calls": 93,
-        "tokens": 139250
+      "factory": {
+        "calls": 4,
+        "tokens": 2201,
+        "seconds": 2.5
       }
     }
   },
-  "seconds": 499.5633761882782,
+  "seconds": 276.2020163536072,
+  "fallbacks": [
+    "judge: qwen/qwen3.8-27b -> openai/gpt-oss-120b (quota)"
+  ],
   "docs": [
     "berth_directory.csv",
     "port_call_procedure.pdf",

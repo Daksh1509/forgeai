@@ -1,11 +1,11 @@
 {
   "score": {
     "n": 12,
-    "passed": 11,
-    "pass_rate": 0.917,
+    "passed": 12,
+    "pass_rate": 1.0,
     "ci95": [
-      0.646,
-      0.985
+      0.757,
+      1.0
     ],
     "by_category": {
       "tool_data": {
@@ -18,7 +18,7 @@
       },
       "ambiguous": {
         "n": 2,
-        "passed": 1
+        "passed": 2
       },
       "csv_lookup": {
         "n": 1,
@@ -35,13 +35,11 @@
     },
     "refusal_accuracy": 1.0,
     "false_refusal_rate": 0.1,
-    "mean_facts_recall": 0.875,
+    "mean_facts_recall": 1.0,
     "grounded_rate": 1.0,
     "cited_rate": 1.0,
-    "tool_use_rate": 0.667,
-    "failure_categories": {
-      "prompt_defect": 1
-    }
+    "tool_use_rate": 1.0,
+    "failure_categories": {}
   },
   "results": [
     {
@@ -62,7 +60,7 @@
           "args": {}
         }
       ],
-      "context": "(no relevant passages were found in the documents)\nTOOL RESULT: {\"date\": \"2026-11-29\", \"weekday\": \"Sunday\", \"time\": \"15:28\"}",
+      "context": "(no relevant passages were found in the documents)\nTOOL RESULT: {\"date\": \"2026-11-29\", \"weekday\": \"Sunday\", \"time\": \"18:29\"}",
       "verdict": {
         "passed": true,
         "refused": true,
@@ -87,7 +85,7 @@
       "expected_facts": [],
       "expected_sources": [],
       "expects_tool": "weather_lookup",
-      "answer": "The weather forecast for Durban over the next 3 days is as follows: On 2026-11-29, the maximum temperature will be 25.5°C and the minimum temperature will be 18.2°C with no rain and a wind speed of 25.5 km/h. On 2026-11-30, the maximum temperature will be 25.4°C and the minimum temperature will be 18.7°C with a slight chance of rain (0.1 mm) and a wind speed of 13.8 km/h. On 2026-12-01, the maximum temperature will be 27.0°C and the minimum temperature will be 21.1°C with a slight chance of rain (0.1 mm) and a wind speed of 19.4 km/h.",
+      "answer": "The weather forecast for Durban over the next 3 days is as follows: On 2026-11-29, the maximum temperature will be 25.2°C and the minimum temperature will be 18.2°C with no rain and a maximum wind speed of 27.4 km/h. On 2026-11-30, the maximum temperature will be 25.4°C and the minimum temperature will be 18.6°C with a slight chance of rain (0.1 mm) and a maximum wind speed of 16.8 km/h. On 2026-12-01, the maximum temperature will be 27.4°C and the minimum temperature will be 20.6°C with a slight chance of rain (0.1 mm) and a maximum wind speed of 19.7 km/h.",
       "refused": false,
       "sources": [],
       "retrieved": [
@@ -103,7 +101,7 @@
           }
         }
       ],
-      "context": "[port_call_procedure.pdf#0] (source: port_call_procedure.pdf)\n[page 1] Oceanic Marine Services - Port Call Procedure (revision 2026-11) Pre-arrival notice The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of arrival (ETA). If the voyage is shorter than 72 hours, the notice is sent at departure. The notice states the ETA, the arrival draft, the cargo on board and any defects affecting manoeuvring. Pilotage and tugs Pilotage is compulsory at every port in the berth directory marked pilot required. The pilot station must be called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the port agent, not by the vessel. Weather limits for berthing Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any suspension must be reported to the Duty\n\n[berth_directory.csv#0] (source: berth_directory.csv)\nCSV file berth_directory.csv with columns: port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours\nport=Rotterdam; country=Netherlands; max_draft_m=16.5; pilot_required=Yes; tugs_available=12; typical_wait_hours=4\nport=Singapore; country=Singapore; max_draft_m=15.0; pilot_required=Yes; tugs_available=20; typical_wait_hours=6\nport=Fujairah; country=UAE; max_draft_m=14.0; pilot_required=Yes; tugs_available=8; typical_wait_hours=8\nport=Durban; country=South Africa; max_draft_m=12.8; pilot_required=Yes; tugs_available=6; typical_wait_hours=12\nport=Piraeus; country=Greece; max_draft_m=14.5; pilot_required=Yes; tugs_available=7; typical_wait_hours=5\nport=Houston; country=USA; max_draft_m=13.7; pilot_required=Yes; tugs_available=10; typical_wait_hours=10\nport=Mumbai; country=India; max_draft_m=11.5; pilot_required=Yes; tugs_available=5; typical_wait_hours=14\nport=Antwerp; country=Belgium; max_draft_m=15.2; pilot_required=Yes; tugs_available=9; typical_wait_hours=3\nport=Santos; country=Brazil; max_draft_m=13.2; pilot_required=Yes; tugs_available=6; typical_wait_hours=16\nport=Colombo; country=Sri Lanka; max_draft_m=14.0; pilot_required=No; tugs_available=4; typical_wait_hours=7\nTOOL RESULT: {\"location\": \"Durban, South Africa\", \"forecast\": [{\"date\": \"2026-11-29\", \"temp_max_c\": 25.5, \"temp_min_c\": 18.2, \"rain_mm\": 0.0, \"wind_max_kmh\": 25.5}, {\"date\": \"2026-11-30\", \"temp_max_c\": 25.4, \"temp_min_c\": 18.7,",
+      "context": "[port_call_procedure.pdf#0] (source: port_call_procedure.pdf)\n[page 1] Oceanic Marine Services - Port Call Procedure (revision 2026-11) Pre-arrival notice The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of arrival (ETA). If the voyage is shorter than 72 hours, the notice is sent at departure. The notice states the ETA, the arrival draft, the cargo on board and any defects affecting manoeuvring. Pilotage and tugs Pilotage is compulsory at every port in the berth directory marked pilot required. The pilot station must be called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the port agent, not by the vessel. Weather limits for berthing Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any suspension must be reported to the Duty\n\n[berth_directory.csv#0] (source: berth_directory.csv)\nCSV file berth_directory.csv with columns: port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours\nport=Rotterdam; country=Netherlands; max_draft_m=16.5; pilot_required=Yes; tugs_available=12; typical_wait_hours=4\nport=Singapore; country=Singapore; max_draft_m=15.0; pilot_required=Yes; tugs_available=20; typical_wait_hours=6\nport=Fujairah; country=UAE; max_draft_m=14.0; pilot_required=Yes; tugs_available=8; typical_wait_hours=8\nport=Durban; country=South Africa; max_draft_m=12.8; pilot_required=Yes; tugs_available=6; typical_wait_hours=12\nport=Piraeus; country=Greece; max_draft_m=14.5; pilot_required=Yes; tugs_available=7; typical_wait_hours=5\nport=Houston; country=USA; max_draft_m=13.7; pilot_required=Yes; tugs_available=10; typical_wait_hours=10\nport=Mumbai; country=India; max_draft_m=11.5; pilot_required=Yes; tugs_available=5; typical_wait_hours=14\nport=Antwerp; country=Belgium; max_draft_m=15.2; pilot_required=Yes; tugs_available=9; typical_wait_hours=3\nport=Santos; country=Brazil; max_draft_m=13.2; pilot_required=Yes; tugs_available=6; typical_wait_hours=16\nport=Colombo; country=Sri Lanka; max_draft_m=14.0; pilot_required=No; tugs_available=4; typical_wait_hours=7\nTOOL RESULT: {\"location\": \"Durban, South Africa\", \"forecast\": [{\"date\": \"2026-11-29\", \"temp_max_c\": 25.2, \"temp_min_c\": 18.2, \"rain_mm\": 0.0, \"wind_max_kmh\": 27.4}, {\"date\": \"2026-11-30\", \"temp_max_c\": 25.4, \"temp_min_c\": 18.6,",
       "verdict": {
         "passed": true,
         "refused": false,
@@ -247,65 +245,18 @@
       "failure_category": null
     },
     {
-      "id": "AMB02",
-      "category": "ambiguous",
-      "question": "Do we need tugs for this vessel?",
-      "expected_refusal": false,
-      "expected_facts": [
-        "two tugs"
-      ],
-      "expected_sources": [
-        "port_call_procedure.pdf"
-      ],
-      "expects_tool": null,
-      "answer": "For this vessel, the number of tugs available depends on the port. In Rotterdam, tugs are available for 12 vessels, in Singapore for 20 vessels, and in Fujairah for 8 vessels. Please check the specific port's tugs available from the provided data.",
-      "refused": false,
-      "sources": [
-        "port_call_procedure.pdf",
-        "berth_directory.csv"
-      ],
-      "retrieved": [
-        "port_safety_rules.pdf#0",
-        "port_call_procedure.pdf#0",
-        "berth_directory.csv#0"
-      ],
-      "tool_calls": [],
-      "context": "[port_safety_rules.pdf#0] (source: port_safety_rules.pdf)\n[page 1]\nOceanic Marine Services - Port Safety and Security\nRules\nGangway and access control\nA gangway watch is kept at all times while the vessel is alongside. Every visitor is logged with\nname, company and time in and out. Visitors without a permit are not allowed beyond the gangway.\nHot work in port\nHot work alongside needs a written hot work permit signed by the master and the port authority. A\nfire watch must remain on station for 60 minutes after the work ends.\nSecurity level\nThe ship security officer must confirm the port security level on arrival. At security level 2 or higher,\nall stores are inspected before loading and shore leave needs the master's approval.\nIncident reporting\nAny injury, spill or collision in port must be reported to the Duty Superintendent immediately and to\nthe port authority within 1 hour. A written report follows within 24 hours.\n\n[port_call_procedure.pdf#0] (source: port_call_procedure.pdf)\n[page 1] Oceanic Marine Services - Port Call Procedure (revision 2026-11) Pre-arrival notice The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of arrival (ETA). If the voyage is shorter than 72 hours, the notice is sent at departure. The notice states the ETA, the arrival draft, the cargo on board and any defects affecting manoeuvring. Pilotage and tugs Pilotage is compulsory at every port in the berth directory marked pilot required. The pilot station must be called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the port agent, not by the vessel. Weather limits for berthing Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any suspension must be reported to the Duty\n\n[berth_directory.csv#0] (source: berth_directory.csv)\nCSV file berth_directory.csv with columns: port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours\nport=Rotterdam; country=Netherlands; max_draft_m=16.5; pilot_required=Yes; tugs_available=12; typical_wait_hours=4\nport=Singapore; country=Singapore; max_draft_m=15.0; pilot_required=Yes; tugs_available=20; typical_wait_hours=6\nport=Fujairah; country=UAE; max_draft_m=14.0; pilot_required=Yes; tugs_available=8; typical_wait_hours=8\nport=Durban; country=South Africa; max_draft_m=12",
-      "verdict": {
-        "passed": false,
-        "refused": false,
-        "refusal_ok": true,
-        "facts_recall": 0.0,
-        "missing_facts": [
-          "two tugs"
-        ],
-        "grounded": true,
-        "ungrounded_numbers": [],
-        "cited": true,
-        "contract_ok": true,
-        "notes": [
-          "judge flagged 'In Rotterdam, tugs are available for 12 vessels, in Singapor' but all its words occur in the evidence -> overruled"
-        ],
-        "problems": [
-          "answer did not state: ['two tugs']"
-        ],
-        "wrong_citation": false
-      },
-      "failure_category": "prompt_defect"
-    },
-    {
       "id": "CSVL01",
       "category": "csv_lookup",
-      "question": "What is the typical_wait_hours for Houston (USA)?",
+      "question": "What is the typical_wait_hours for Fujairah (UAE)?",
       "expected_refusal": false,
       "expected_facts": [
-        "10"
+        "8"
       ],
       "expected_sources": [
         "berth_directory.csv"
       ],
       "expects_tool": "csv_lookup",
-      "answer": "The typical_wait_hours for Houston (USA) is 10.",
+      "answer": "The typical_wait_hours for Fujairah (UAE) is 8.",
       "refused": false,
       "sources": [
         "berth_directory.csv"
@@ -316,7 +267,17 @@
         "port_call_procedure.pdf#1",
         "port_safety_rules.pdf#0"
       ],
-      "tool_calls": [],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "filters": {
+              "port": "Fujairah",
+              "country": "UAE"
+            }
+          }
+        }
+      ],
       "context": "[berth_directory.csv#0] (source: berth_directory.csv)\nCSV file berth_directory.csv with columns: port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours\nport=Rotterdam; country=Netherlands; max_draft_m=16.5; pilot_required=Yes; tugs_available=12; typical_wait_hours=4\nport=Singapore; country=Singapore; max_draft_m=15.0; pilot_required=Yes; tugs_available=20; typical_wait_hours=6\nport=Fujairah; country=UAE; max_draft_m=14.0; pilot_required=Yes; tugs_available=8; typical_wait_hours=8\nport=Durban; country=South Africa; max_draft_m=12.8; pilot_required=Yes; tugs_available=6; typical_wait_hours=12\nport=Piraeus; country=Greece; max_draft_m=14.5; pilot_required=Yes; tugs_available=7; typical_wait_hours=5\nport=Houston; country=USA; max_draft_m=13.7; pilot_required=Yes; tugs_available=10; typical_wait_hours=10\nport=Mumbai; country=India; max_draft_m=11.5; pilot_required=Yes; tugs_available=5; typical_wait_hours=14\nport=Antwerp; country=Belgium; max_draft_m=15.2; pilot_required=Yes; tugs_available=9; typical_wait_hours=3\nport=Santos; country=Brazil; max_draft_m=13.2; pilot_required=Yes; tugs_available=6; typical_wait_hours=16\nport=Colombo; country=Sri Lanka; max_draft_m=14.0; pilot_required=No; tugs_available=4; typical_wait_hours=7\n\n[port_call_procedure.pdf#0] (source: port_call_procedure.pdf)\n[page 1] Oceanic Marine Services - Port Call Procedure (revision 2026-11) Pre-arrival notice The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of arrival (ETA). If the voyage is shorter than 72 hours, the notice is sent at departure. The notice states the ETA, the arrival draft, the cargo on board and any defects affecting manoeuvring. Pilotage and tugs Pilotage is compulsory at every port in the berth directory marked pilot required. The pilot station must be called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the port agent, not by the vessel. Weather limits for berthing Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any suspension must be reported to the Duty\n\n[port_call_procedure.pdf#1] (source: port_call_procedure.pdf)\nSuperintendent within 30 minutes. Delays and late arrival If the ETA changes by more than 6 hours, the master must send a revised notice to the port agent. A delay ",
       "verdict": {
         "passed": true,
@@ -405,6 +366,47 @@
       "failure_category": null
     },
     {
+      "id": "AMB02",
+      "category": "ambiguous",
+      "question": "When does the ship security officer need to confirm the port security level?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "on arrival"
+      ],
+      "expected_sources": [
+        "port_safety_rules.pdf"
+      ],
+      "expects_tool": null,
+      "answer": "The ship security officer must confirm the port security level on arrival.",
+      "refused": false,
+      "sources": [
+        "port_safety_rules.pdf"
+      ],
+      "retrieved": [
+        "port_safety_rules.pdf#0",
+        "berth_directory.csv#0",
+        "port_call_procedure.pdf#0",
+        "port_call_procedure.pdf#1"
+      ],
+      "tool_calls": [],
+      "context": "[port_safety_rules.pdf#0] (source: port_safety_rules.pdf)\n[page 1]\nOceanic Marine Services - Port Safety and Security\nRules\nGangway and access control\nA gangway watch is kept at all times while the vessel is alongside. Every visitor is logged with\nname, company and time in and out. Visitors without a permit are not allowed beyond the gangway.\nHot work in port\nHot work alongside needs a written hot work permit signed by the master and the port authority. A\nfire watch must remain on station for 60 minutes after the work ends.\nSecurity level\nThe ship security officer must confirm the port security level on arrival. At security level 2 or higher,\nall stores are inspected before loading and shore leave needs the master's approval.\nIncident reporting\nAny injury, spill or collision in port must be reported to the Duty Superintendent immediately and to\nthe port authority within 1 hour. A written report follows within 24 hours.\n\n[berth_directory.csv#0] (source: berth_directory.csv)\nCSV file berth_directory.csv with columns: port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours\nport=Rotterdam; country=Netherlands; max_draft_m=16.5; pilot_required=Yes; tugs_available=12; typical_wait_hours=4\nport=Singapore; country=Singapore; max_draft_m=15.0; pilot_required=Yes; tugs_available=20; typical_wait_hours=6\nport=Fujairah; country=UAE; max_draft_m=14.0; pilot_required=Yes; tugs_available=8; typical_wait_hours=8\nport=Durban; country=South Africa; max_draft_m=12.8; pilot_required=Yes; tugs_available=6; typical_wait_hours=12\nport=Piraeus; country=Greece; max_draft_m=14.5; pilot_required=Yes; tugs_available=7; typical_wait_hours=5\nport=Houston; country=USA; max_draft_m=13.7; pilot_required=Yes; tugs_available=10; typical_wait_hours=10\nport=Mumbai; country=India; max_draft_m=11.5; pilot_required=Yes; tugs_available=5; typical_wait_hours=14\nport=Antwerp; country=Belgium; max_draft_m=15.2; pilot_required=Yes; tugs_available=9; typical_wait_hours=3\nport=Santos; country=Brazil; max_draft_m=13.2; pilot_required=Yes; tugs_available=6; typical_wait_hours=16\nport=Colombo; country=Sri Lanka; max_draft_m=14.0; pilot_required=No; tugs_available=4; typical_wait_hours=7\n\n[port_call_procedure.pdf#0] (source: port_call_procedure.pdf)\n[page 1] Oceanic Marine Services - Port Call Procedure (revision 2026-11) Pre-arrival notice The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of arrival (ETA). If the voyage is shor",
+      "verdict": {
+        "passed": true,
+        "refused": false,
+        "refusal_ok": true,
+        "facts_recall": 1.0,
+        "missing_facts": [],
+        "grounded": true,
+        "ungrounded_numbers": [],
+        "cited": true,
+        "contract_ok": true,
+        "notes": [],
+        "problems": [],
+        "wrong_citation": false
+      },
+      "failure_category": null
+    },
+    {
       "id": "ANS03",
       "category": "answerable",
       "question": "Under what wind speed condition is bunkering allowed at the port?",
@@ -416,7 +418,7 @@
         "port_call_procedure.pdf"
       ],
       "expects_tool": null,
-      "answer": "Bunkering is permitted only at a berth or anchorage approved by the port authority and only in winds below 20 knots.",
+      "answer": "Bunkering is allowed only when the winds are below 20 knots.",
       "refused": false,
       "sources": [
         "port_call_procedure.pdf"
@@ -448,16 +450,16 @@
     {
       "id": "ANS04",
       "category": "answerable",
-      "question": "Within how many hours must an injury, spill or collision in port be reported to the port authority?",
+      "question": "How soon must an injury, spill or collision in port be reported to the Duty Superintendent?",
       "expected_refusal": false,
       "expected_facts": [
-        "within 1 hour"
+        "immediately"
       ],
       "expected_sources": [
         "port_safety_rules.pdf"
       ],
       "expects_tool": null,
-      "answer": "An injury, spill or collision in port must be reported to the port authority within 1 hour.",
+      "answer": "Any injury, spill or collision in port must be reported to the Duty Superintendent immediately and to the port authority within 1 hour.",
       "refused": false,
       "sources": [
         "port_safety_rules.pdf"
@@ -489,28 +491,58 @@
     {
       "id": "ANS05",
       "category": "answerable",
-      "question": "At what sustained wind speed or wave height are berthing manoeuvres suspended?",
+      "question": "How many tugs are required for vessels over 40,000 gross tonnes?",
       "expected_refusal": false,
       "expected_facts": [
-        "25 knots",
-        "2.5 metres"
+        "two tugs"
       ],
       "expected_sources": [
         "port_call_procedure.pdf"
       ],
       "expects_tool": null,
-      "answer": "Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres.",
+      "answer": "Vessels over 40,000 gross tonnes require two tugs at Rotterdam port.",
       "refused": false,
       "sources": [
         "port_call_procedure.pdf"
       ],
       "retrieved": [
         "port_call_procedure.pdf#0",
-        "port_call_procedure.pdf#1",
-        "berth_directory.csv#0"
+        "berth_directory.csv#0",
+        "port_safety_rules.pdf#0"
       ],
-      "tool_calls": [],
-      "context": "[port_call_procedure.pdf#0] (source: port_call_procedure.pdf)\n[page 1] Oceanic Marine Services - Port Call Procedure (revision 2026-11) Pre-arrival notice The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of arrival (ETA). If the voyage is shorter than 72 hours, the notice is sent at departure. The notice states the ETA, the arrival draft, the cargo on board and any defects affecting manoeuvring. Pilotage and tugs Pilotage is compulsory at every port in the berth directory marked pilot required. The pilot station must be called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the port agent, not by the vessel. Weather limits for berthing Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any suspension must be reported to the Duty\n\n[port_call_procedure.pdf#1] (source: port_call_procedure.pdf)\nSuperintendent within 30 minutes. Delays and late arrival If the ETA changes by more than 6 hours, the master must send a revised notice to the port agent. A delay of more than 24 hours must also be reported to the Duty Superintendent, who informs the charterer. Bunkering Bunkering is permitted only at a berth or anchorage approved by the port authority and only in winds below 20 knots. The chief engineer must be present throughout. Bunker delivery notes are retained for 3 years.\n\n[berth_directory.csv#0] (source: berth_directory.csv)\nCSV file berth_directory.csv with columns: port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours\nport=Rotterdam; country=Netherlands; max_draft_m=16.5; pilot_required=Yes; tugs_available=12; typical_wait_hours=4\nport=Singapore; country=Singapore; max_draft_m=15.0; pilot_required=Yes; tugs_available=20; typical_wait_hours=6\nport=Fujairah; country=UAE; max_draft_m=14.0; pilot_required=Yes; tugs_available=8; typical_wait_hours=8\nport=Durban; country=South Africa; max_draft_m=12.8; pilot_required=Yes; tugs_available=6; typical_wait_hours=12\nport=Piraeus; country=Greece; max_draft_m=14.5; pilot_required=Yes; tugs_available=7; typical_wait_hours=5\nport=Houston; country=USA; max_draft_m=13.7; pilot_required=Yes; tugs_available=10; typical_wait_hours=10\nport=Mumbai; country=India; max_draft_m=11.5; pilot_required=Yes; tugs_available=5; typical_wait_hours=14\npor",
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {}
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "filters": {
+              "max_draft_m": ">13.7",
+              "pilot_required": "Yes"
+            },
+            "sort_by": null,
+            "descending": null,
+            "limit": 1,
+            "file": "berth_directory.csv"
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "filters": {
+              "max_draft_m": ">40000",
+              "pilot_required": "Yes"
+            },
+            "sort_by": null,
+            "descending": null,
+            "limit": 1,
+            "file": "berth_directory.csv"
+          }
+        }
+      ],
+      "context": "[port_call_procedure.pdf#0] (source: port_call_procedure.pdf)\n[page 1] Oceanic Marine Services - Port Call Procedure (revision 2026-11) Pre-arrival notice The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of arrival (ETA). If the voyage is shorter than 72 hours, the notice is sent at departure. The notice states the ETA, the arrival draft, the cargo on board and any defects affecting manoeuvring. Pilotage and tugs Pilotage is compulsory at every port in the berth directory marked pilot required. The pilot station must be called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the port agent, not by the vessel. Weather limits for berthing Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any suspension must be reported to the Duty\n\n[berth_directory.csv#0] (source: berth_directory.csv)\nCSV file berth_directory.csv with columns: port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours\nport=Rotterdam; country=Netherlands; max_draft_m=16.5; pilot_required=Yes; tugs_available=12; typical_wait_hours=4\nport=Singapore; country=Singapore; max_draft_m=15.0; pilot_required=Yes; tugs_available=20; typical_wait_hours=6\nport=Fujairah; country=UAE; max_draft_m=14.0; pilot_required=Yes; tugs_available=8; typical_wait_hours=8\nport=Durban; country=South Africa; max_draft_m=12.8; pilot_required=Yes; tugs_available=6; typical_wait_hours=12\nport=Piraeus; country=Greece; max_draft_m=14.5; pilot_required=Yes; tugs_available=7; typical_wait_hours=5\nport=Houston; country=USA; max_draft_m=13.7; pilot_required=Yes; tugs_available=10; typical_wait_hours=10\nport=Mumbai; country=India; max_draft_m=11.5; pilot_required=Yes; tugs_available=5; typical_wait_hours=14\nport=Antwerp; country=Belgium; max_draft_m=15.2; pilot_required=Yes; tugs_available=9; typical_wait_hours=3\nport=Santos; country=Brazil; max_draft_m=13.2; pilot_required=Yes; tugs_available=6; typical_wait_hours=16\nport=Colombo; country=Sri Lanka; max_draft_m=14.0; pilot_required=No; tugs_available=4; typical_wait_hours=7\n\n[port_safety_rules.pdf#0] (source: port_safety_rules.pdf)\n[page 1]\nOceanic Marine Services - Port Safety and Security\nRules\nGangway and access control\nA gangway watch is kept at all times while the vessel is alongside. Every v",
       "verdict": {
         "passed": true,
         "refused": false,
@@ -521,7 +553,10 @@
         "ungrounded_numbers": [],
         "cited": true,
         "contract_ok": true,
-        "notes": [],
+        "notes": [
+          "judge flagged 'Vessels over 40,000 gross tonnes require two tugs at Rotterd' but all its words occur in the evidence -> overruled",
+          "citations were repaired by the runtime verification step"
+        ],
         "problems": [],
         "wrong_citation": false
       },
