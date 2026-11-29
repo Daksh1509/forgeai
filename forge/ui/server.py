@@ -1,6 +1,6 @@
-"""Agent007 web UI: a zero-dependency (standard library) server over the run artifacts.
+"""ForgeAI web UI: a zero-dependency (standard library) server over the run artifacts.
 
-    python -m agent007 ui            # http://127.0.0.1:8765
+    python -m forge ui            # http://127.0.0.1:8765
 
 Read side: lists runs/<name>/ and serves their artifacts as one JSON bundle per run.
 Write side: starts the factory in a background thread (with a live log and an optional interactive
@@ -159,24 +159,28 @@ def start_job(body: dict) -> dict:
     run = RUNS / name
     if (run / "REPORT.md").exists() and not body.get("overwrite"):
         return {"error": f"An edition called '{name}' already exists. Pick another name."}
-    files = body.get("files") or []
-    total = 0
+    uploads, total = [], 0
+    for f in body.get("files") or []:               # validate everything in memory first: a refusal must leave no folder behind
+        fn = Path(str(f.get("name", ""))).name
+        if Path(fn).suffix.lower() not in ALLOWED_EXT:
+            return {"error": f"'{fn}': only PDF, TXT, MD and CSV are accepted."}
+        try:
+            data = base64.b64decode(f.get("b64", ""), validate=True)
+        except ValueError:
+            return {"error": f"'{fn}' could not be read."}
+        total += len(data)
+        if total > MAX_UPLOAD:
+            return {"error": "Documents are over 25 MB in total."}
+        uploads.append((fn, data))
+    if not uploads:
+        return {"error": "Add at least one document."}
     docs = run / "documents"
     docs.mkdir(parents=True, exist_ok=True)
     for old in docs.glob("*"):
         if old.is_file():
             old.unlink()
-    for f in files:
-        fn = Path(str(f.get("name", ""))).name
-        if Path(fn).suffix.lower() not in ALLOWED_EXT:
-            return {"error": f"'{fn}': only PDF, TXT, MD and CSV are accepted."}
-        data = base64.b64decode(f.get("b64", ""))
-        total += len(data)
-        if total > MAX_UPLOAD:
-            return {"error": "Documents are over 25 MB in total."}
+    for fn, data in uploads:
         (docs / fn).write_bytes(data)
-    if not any(docs.glob("*")):
-        return {"error": "Add at least one document."}
     job = {"id": uuid.uuid4().hex[:10], "name": name, "log": [], "status": "running", "question": None,
            "answer": None, "event": threading.Event(), "started": time.time(), "error": ""}
     JOBS[job["id"]] = job
@@ -231,7 +235,7 @@ def answer_job(jid: str, answer: str) -> dict:
 
 # ------------------------------------------------------------------------------ http
 class Handler(BaseHTTPRequestHandler):
-    server_version = "Agent007UI"
+    server_version = "ForgeAIUI"
 
     def log_message(self, *a):  # keep the console clean
         pass
@@ -292,7 +296,7 @@ class Handler(BaseHTTPRequestHandler):
 def serve(port: int = 8765, open_browser: bool = True):
     httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     url = f"http://127.0.0.1:{port}"
-    print(f"Agent007 UI on {url}  (Ctrl+C to stop)")
+    print(f"ForgeAI UI on {url}  (Ctrl+C to stop)")
     if open_browser:
         import webbrowser
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()

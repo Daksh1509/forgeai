@@ -1,5 +1,5 @@
 """Requirement 4 - eval generator. The test set is GENERATED from the documents by prompts in
-agent007/prompts/evalgen_*.md; every case is validated by code before it is kept:
+forge/prompts/evalgen_*.md; every case is validated by code before it is kept:
   - expected facts must be verbatim substrings of the source passage (no invented ground truth)
   - 'unanswerable' questions are re-checked against retrieved passages by a second LLM call
   - CSV lookups and totals take their expected values straight from the table (computed by code)."""

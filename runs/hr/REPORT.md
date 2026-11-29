@@ -1,4 +1,4 @@
-# Agent007 run report - oceanic-hr-assistant
+# ForgeAI run report - oceanic-hr-assistant
 
 > Brief: *I need an assistant that answers HR policy questions for shore staff at Oceanic Marine Services - leave, working hours, remote work, conduct and travel expense rules. It should also answer payroll tax questions, tell each employee their current leave balance, and approve leave requests on behalf of managers.*
 

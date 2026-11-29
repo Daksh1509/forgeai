@@ -1,4 +1,4 @@
-"""Agent007 command line.  python -m agent007 <command>"""
+"""ForgeAI command line.  python -m forge <command>"""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ def main(argv=None):
             stream.reconfigure(encoding="utf-8")
         except Exception:
             pass
-    p = argparse.ArgumentParser(prog="agent007", description="Agent007 - the agent that builds agents")
+    p = argparse.ArgumentParser(prog="forge", description="ForgeAI - the agent that builds agents")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("models", help="list models available on the current backend")
     c = sub.add_parser("chat", help="chat with any generated agent definition")

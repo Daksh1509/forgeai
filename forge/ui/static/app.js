@@ -1,4 +1,4 @@
-/* Agent007 UI. No framework, no innerHTML: every string from the pipeline or a model goes in as text. */
+/* ForgeAI UI. No framework, no innerHTML: every string from the pipeline or a model goes in as text. */
 "use strict";
 const app = document.getElementById("app");
 
@@ -306,6 +306,7 @@ function viewNew() {
       files: await Promise.all(files.map(async f => ({ name: f.name, b64: await toB64(f) }))) };
     const r = await api("/api/start", payload);
     if (r.error) { err.textContent = r.error; go.disabled = false; return; }
+    try { sessionStorage.setItem("forgejob", JSON.stringify({ job: r.job, name: payload.name })); } catch (e) { /* storage may be blocked */ }
     watch(r.job, payload.name);
   }
   const labels = ["Interview", "Guard", "Agent", "Eval set", "Repair loop", "Held-out", "Report"];
@@ -332,6 +333,7 @@ function viewNew() {
       }
       if (!j.question && asked) { qbox.replaceChildren(); }
       if (j.status === "running") return setTimeout(tick, 1200);
+      try { sessionStorage.removeItem("forgejob"); } catch (e) { /* ignore */ }
       [...pips.children].forEach(p => { p.className = j.status === "error" ? p.className : "on"; });
       done.replaceChildren(j.status === "error" ? h("p", { class: "flag" }, j.error) : h("a", { class: "btn", href: `#/run/${runName}` }, "Read the new edition →"));
     };
@@ -352,6 +354,10 @@ function viewNew() {
         h("p", { class: "lede" }, "The factory interviews you, checks that your documents can support the brief, builds the agent, writes its own exam, and repairs the agent until it stops improving."),
         h("p", { class: "mute" }, "A full run takes roughly 8–15 minutes on a laptop with a small local model. Fewer test cases make it faster."))),
     stage);
+  try {                                          // a reload mid-run resumes the live ticker instead of losing it
+    const saved = JSON.parse(sessionStorage.getItem("forgejob") || "null");
+    if (saved) api("/api/jobs/" + saved.job).then(j => { if (j && !j.error) watch(saved.job, saved.name); else sessionStorage.removeItem("forgejob"); });
+  } catch (e) { /* ignore */ }
 }
 
 /* ------------------------------------------------------------------ router */

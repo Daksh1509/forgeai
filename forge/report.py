@@ -30,11 +30,11 @@ def build_report(ctx: dict) -> str:
     L = []
     a = L.append
     req, defn, meta = ctx["requirements"], ctx.get("definition"), ctx["meta"]
-    a(f"# Agent007 run report - {req['name']}\n")
+    a(f"# ForgeAI run report - {req['name']}\n")
     a(f"> Brief: *{req['brief']}*\n")
     if ctx.get("blocked"):
         a("## Result: NO AGENT GENERATED\n")
-        a("The groundability guard blocked generation: the documents cannot support this brief, and Agent007 refuses "
+        a("The groundability guard blocked generation: the documents cannot support this brief, and ForgeAI refuses "
           "to build an agent that would have to hallucinate the gap away.\n")
         for w in ctx["groundability"]["warnings"]:
             a(f"- {w}")

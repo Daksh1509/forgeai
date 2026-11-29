@@ -5,7 +5,7 @@ Known LLM-judge failure modes and what we do about each:
   position bias      -> never pairwise: every verdict is a single-answer yes/no (nothing to reorder)
   verbosity bias     -> judge prompts say length/style is irrelevant; pass/fail never uses length;
                         numbers and facts are checked by code first
-  self-preference    -> judge role has its own model (AGENT007_MODEL_JUDGE); the report flags it if it equals the agent's
+  self-preference    -> judge role has its own model (FORGE_MODEL_JUDGE); the report flags it if it equals the agent's
   yes-bias / lying   -> 'supported' must come with an exact evidence quote that code verifies in the context;
                         'unsupported' claims are overruled when the claim's words are all in the context"""
 from __future__ import annotations

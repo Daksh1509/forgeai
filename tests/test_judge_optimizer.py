@@ -1,9 +1,9 @@
 from conftest import MockLLM
 
-from agent007 import optimizer
-from agent007.agent import AgentResult
-from agent007.docs import load_folder
-from agent007.judge import classify_failure, judge_case, scorecard, wilson
+from forge import optimizer
+from forge.agent import AgentResult
+from forge.docs import load_folder
+from forge.judge import classify_failure, judge_case, scorecard, wilson
 
 
 def case(**kw):

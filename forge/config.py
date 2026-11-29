@@ -1,5 +1,5 @@
 """Backend / model configuration. Both Groq and Ollama speak the OpenAI chat API,
-so switching backend is a single env var (AGENT007_BACKEND)."""
+so switching backend is a single env var (FORGE_BACKEND)."""
 from __future__ import annotations
 
 import os
@@ -50,11 +50,11 @@ class RoleConfig:
 
 def get_role_config(role: str) -> RoleConfig:
     load_env()
-    backend = (os.getenv(f"AGENT007_BACKEND_{role.upper()}") or os.getenv("AGENT007_BACKEND", "groq")).lower()
+    backend = (os.getenv(f"FORGE_BACKEND_{role.upper()}") or os.getenv("FORGE_BACKEND", "groq")).lower()
     if backend not in BACKENDS:
         raise ValueError(f"Unknown backend '{backend}' for role {role} (use groq or ollama)")
     b = BACKENDS[backend]
-    model = os.getenv(f"AGENT007_MODEL_{role.upper()}") or b["role_models"].get(role) or b["default_model"]
+    model = os.getenv(f"FORGE_MODEL_{role.upper()}") or b["role_models"].get(role) or b["default_model"]
     key = os.getenv(b["key_env"], "") if b["key_env"] else "ollama"
     if b["key_env"] and not key:
         raise RuntimeError(f"{b['key_env']} is not set. Put it in .env (see .env.example).")
@@ -64,4 +64,4 @@ def get_role_config(role: str) -> RoleConfig:
 
 def cache_enabled() -> bool:
     load_env()
-    return os.getenv("AGENT007_CACHE", "1") != "0"
+    return os.getenv("FORGE_CACHE", "1") != "0"

@@ -1,8 +1,8 @@
 from conftest import MockLLM
 
-from agent007 import definition
-from agent007.agent import Agent
-from agent007.docs import load_folder
+from forge import definition
+from forge.agent import Agent
+from forge.docs import load_folder
 
 
 def make_defn(tools):

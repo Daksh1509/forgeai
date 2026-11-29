@@ -1,7 +1,7 @@
-from agent007.docs import chunk_documents, load_folder
-from agent007.llm import extract_json
-from agent007.retrieval import Retriever
-from agent007.tools import REGISTRY, ToolContext, run_tool
+from forge.docs import chunk_documents, load_folder
+from forge.llm import extract_json
+from forge.retrieval import Retriever
+from forge.tools import REGISTRY, ToolContext, run_tool
 
 
 def test_extract_json_messy():

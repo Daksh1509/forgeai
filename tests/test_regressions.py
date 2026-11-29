@@ -3,13 +3,13 @@ import random
 
 from conftest import MockLLM
 
-from agent007 import evalgen
-from agent007.agent import Agent
-from agent007.docs import Document, chunk_documents, load_folder
-from agent007.judge import REFUSAL_RE, judge_case
-from agent007.agent import AgentResult
-from agent007.retrieval import Retriever
-from agent007.textmatch import fact_in_text
+from forge import evalgen
+from forge.agent import Agent
+from forge.docs import Document, chunk_documents, load_folder
+from forge.judge import REFUSAL_RE, judge_case
+from forge.agent import AgentResult
+from forge.retrieval import Retriever
+from forge.textmatch import fact_in_text
 from test_agent import make_defn
 
 
@@ -96,12 +96,12 @@ def test_csv_xdoc_ground_truth_comes_from_table_and_passage(tmp_path):
 
 
 def test_pdf_unicode_is_folded():
-    from agent007.docs import normalize_text
+    from forge.docs import normalize_text
     assert normalize_text("Rs 50,000 ‑ it’s") == "Rs 50,000 - it's"
 
 
 def test_critic_cannot_import_test_vocabulary():
-    from agent007 import optimizer
+    from forge import optimizer
     fails = [{"question": "What is the maximum number of vacation days an offshore crew member can take?",
               "expected_facts": []}]
     bad = "I do not answer questions about leave entitlements for offshore crew members."
@@ -115,7 +115,7 @@ def test_critic_cannot_import_test_vocabulary():
 def test_second_pass_over_a_passage_gets_an_avoid_list(docs_dir):
     """Regression for runs/hr: the same passage kept producing the same question (49 duplicates rejected)."""
     import random
-    from agent007 import evalgen
+    from forge import evalgen
     docs = load_folder(docs_dir)
     p = evalgen._passages(docs, random.Random(1))[0]
     llm = MockLLM([{"question": "How many days of annual leave do I get each year?",
@@ -133,7 +133,7 @@ def test_second_pass_over_a_passage_gets_an_avoid_list(docs_dir):
 def test_solver_drops_cases_with_wrong_ground_truth(docs_dir):
     """Regression for runs/hr AMB01: expected '12 weeks' for 'second child' (policy says 26) blamed a correct agent."""
     import random
-    from agent007 import evalgen
+    from forge import evalgen
     docs = load_folder(docs_dir)
     p = evalgen._passages(docs, random.Random(1))[0]
     case = {"question": "How many days of annual leave do I get each year?",
@@ -149,7 +149,7 @@ def test_solver_drops_cases_with_wrong_ground_truth(docs_dir):
 
 
 def _hits(*pairs):
-    from agent007.docs import Chunk
+    from forge.docs import Chunk
     return [(Chunk(f"{d}#0", d, t), 1.0) for d, t in pairs]
 
 
@@ -167,7 +167,7 @@ def test_citation_verification_repairs_wrong_document_only(docs_dir):
 
 
 def test_optimizer_enables_citation_safeguard_for_citation_only_failures():
-    from agent007 import optimizer
+    from forge import optimizer
     v = {"passed": False, "facts_recall": 1.0, "grounded": True, "wrong_citation": True, "refused": False, "notes": [],
          "problems": ["cited x"]}
     f = {"id": "ANS12", "failure_category": "prompt_defect", "verdict": v, "question": "q", "expected_facts": ["a"]}
@@ -179,7 +179,7 @@ def test_optimizer_enables_citation_safeguard_for_citation_only_failures():
 
 
 def test_supplier_section_is_exact_not_a_straddling_chunk(tmp_path):
-    from agent007 import evalgen
+    from forge import evalgen
     (tmp_path / "terms.txt").write_text(
         "S03 - Hamburg\nPayment terms are Net 60 days. Warranty is 24 months.\n[page 2]\n"
         "S04 - Fujairah\nPayment terms are Net 30 days. Freight is CIF.\nS05 - Mumbai\nPayment terms are Net 15 days.",
@@ -191,7 +191,7 @@ def test_supplier_section_is_exact_not_a_straddling_chunk(tmp_path):
 
 
 def test_guard_stemming_and_action_detection():
-    from agent007 import groundability
+    from forge import groundability
     assert groundability.coverage("determine approval thresholds", "Approval threshold depends on the order value") > 0.9
     assert groundability.coverage("find spare part", "part_id description of the spares catalogue") > 0
     assert groundability.coverage("payroll tax", "leave and travel rules") == 0
@@ -201,8 +201,8 @@ def test_guard_stemming_and_action_detection():
 
 
 def test_action_topics_are_descoped_by_the_guard(docs_dir):
-    from agent007 import groundability
-    from agent007.retrieval import Retriever
+    from forge import groundability
+    from forge.retrieval import Retriever
     docs = load_folder(docs_dir)
     r = Retriever(chunk_documents(docs, 120, 20))
     out = groundability.check_topic("annual leave days", r, MockLLM([
@@ -211,9 +211,9 @@ def test_action_topics_are_descoped_by_the_guard(docs_dir):
 
 
 def test_guard_does_not_refuse_topic_whose_words_all_appear(tmp_path):
-    from agent007.groundability import check_topic
-    from agent007.retrieval import Retriever
-    from agent007.docs import chunk_documents, load_folder
+    from forge.groundability import check_topic
+    from forge.retrieval import Retriever
+    from forge.docs import chunk_documents, load_folder
     (tmp_path / "c.txt").write_text("Find a spare part by its part id in the catalogue.", encoding="utf-8")
     r = Retriever(chunk_documents(load_folder(tmp_path), 120, 20))
     t = check_topic("find spare part", r, MockLLM([{"covered": "none", "kind": "information"}]))
@@ -221,9 +221,9 @@ def test_guard_does_not_refuse_topic_whose_words_all_appear(tmp_path):
 
 
 def test_weather_and_date_topics_are_served_by_tools_not_refused(tmp_path):
-    from agent007.groundability import check_topic, tool_for_topic
-    from agent007.retrieval import Retriever
-    from agent007.docs import chunk_documents, load_folder
+    from forge.groundability import check_topic, tool_for_topic
+    from forge.retrieval import Retriever
+    from forge.docs import chunk_documents, load_folder
     (tmp_path / "c.txt").write_text("Berthing stops when wind exceeds 25 knots.", encoding="utf-8")
     r = Retriever(chunk_documents(load_folder(tmp_path), 120, 20))
     assert check_topic("weather forecast comparison", r, MockLLM([]))["covered"] == "full"
@@ -232,8 +232,8 @@ def test_weather_and_date_topics_are_served_by_tools_not_refused(tmp_path):
 
 
 def test_tool_data_cases_are_judged_on_tool_behaviour():
-    from agent007.judge import judge_case
-    from agent007.agent import AgentResult
+    from forge.judge import judge_case
+    from forge.agent import AgentResult
     case = {"category": "tool_data", "question": "What is today's date?", "expected_refusal": False,
             "expected_facts": [], "expected_sources": [], "tool_check": "current_date"}
     call = {"tool": "current_date", "args": {}, "result": {"date": "2026-11-29", "weekday": "Sunday", "time": "10:00"}}
@@ -248,11 +248,11 @@ def test_tool_data_cases_are_judged_on_tool_behaviour():
 
 def test_quota_error_fails_over_then_aborts(monkeypatch):
     import requests
-    from agent007 import llm as L
-    from agent007.llm import LLM, METER, QuotaError
-    monkeypatch.setenv("AGENT007_BACKEND", "groq"); monkeypatch.setenv("GROQ_API_KEY", "x")
-    monkeypatch.setenv("AGENT007_MODEL_FACTORY", "model-a"); monkeypatch.setenv("AGENT007_MODEL_JUDGE", "model-b")
-    monkeypatch.setenv("AGENT007_MODEL_FACTORY_FALLBACK", "model-b")
+    from forge import llm as L
+    from forge.llm import LLM, METER, QuotaError
+    monkeypatch.setenv("FORGE_BACKEND", "groq"); monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setenv("FORGE_MODEL_FACTORY", "model-a"); monkeypatch.setenv("FORGE_MODEL_JUDGE", "model-b")
+    monkeypatch.setenv("FORGE_MODEL_FACTORY_FALLBACK", "model-b")
     seen = []
 
     class R:

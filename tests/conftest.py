@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pytest
 
-from agent007.llm import LLMError
+from forge.llm import LLMError
 
 
 class MockLLM:

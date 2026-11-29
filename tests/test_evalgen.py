@@ -2,9 +2,9 @@ import random
 
 from conftest import MockLLM
 
-from agent007 import evalgen
-from agent007.docs import load_folder
-from agent007.textmatch import fact_in_text
+from forge import evalgen
+from forge.docs import load_folder
+from forge.textmatch import fact_in_text
 
 REQ = {"audience": "staff", "scope": "HR leave", "must_refuse_topics": ["legal advice"],
        "must_answer_topics": ["annual leave"]}

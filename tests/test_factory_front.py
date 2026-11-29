@@ -1,7 +1,7 @@
 from conftest import MockLLM
 
-from agent007 import generator, groundability, intake
-from agent007.docs import load_folder
+from forge import generator, groundability, intake
+from forge.docs import load_folder
 
 REQ_JSON = {"name": "HR Bot", "summary": "Answers HR leave questions", "scope": "Leave policy.",
             "audience": "Staff", "tone": "Friendly",
