@@ -30,6 +30,8 @@ class Meter:
     completion_tokens: int = 0
     seconds: float = 0.0
     by_role: dict = field(default_factory=dict)
+    quota_error: str = ""                       # set when a daily quota stopped a call and no fallback was possible
+    fallbacks: list = field(default_factory=list)  # model switches made after a quota error
 
     def add(self, role, pt, ct, secs):
         self.calls += 1
@@ -105,6 +107,10 @@ def _balanced(t: str, start: int) -> str:
 
 
 # ----------------------------------------------------------------------- client
+class QuotaError(LLMError):
+    """A provider's daily/rolling token quota is exhausted. Retrying the same model will not help."""
+
+
 class LLM:
     def __init__(self, role: str = "factory", cfg: RoleConfig | None = None):
         self.cfg = cfg or get_role_config(role)
@@ -126,6 +132,21 @@ class LLM:
         if "qwen3" in m:
             return {"reasoning_effort": "none"}
         return {}
+
+    def _fail_over(self) -> bool:
+        """Switch to the fallback model for this role after a quota error. Default fallback on Groq: the model of the
+        other Groq role (factory <-> judge): a separate rate-limit bucket. Override: FORGE_MODEL_<ROLE>_FALLBACK."""
+        if self.cfg.backend != "groq" or getattr(self, "_failed_over", False):
+            return False
+        import os
+        fb = os.getenv(f"FORGE_MODEL_{self.role.upper()}_FALLBACK")
+        if not fb and self.role in ("factory", "judge"):
+            fb = get_role_config("judge" if self.role == "factory" else "factory").model
+        if not fb or fb == self.cfg.model:
+            return False
+        self.cfg.model = fb
+        self._failed_over = True
+        return True
 
     def _key(self, messages, temperature, max_tokens, json_mode):
         blob = json.dumps([self.cfg.backend, self.cfg.model, messages, temperature,
@@ -162,9 +183,19 @@ class LLM:
                 except (TypeError, ValueError):
                     m = re.search(r"try again in ([\d.]+)s", resp.text)
                     wait = float(m.group(1)) + 0.5 if m else min(2 ** attempt, 30)
-                if wait > 120:       # daily quota, not a blip: fail loudly instead of hanging for hours
-                    raise LLMError(f"RATE LIMIT on {self.cfg.model}: retry in {wait / 60:.0f} min "
-                                   f"(daily token quota?). {resp.text[:200]}")
+                if wait > 120:       # daily quota, not a blip: fail over to another model, else fail loudly
+                    old = self.cfg.model
+                    if self._fail_over():
+                        payload = {k: v for k, v in payload.items() if k not in ("reasoning_effort",)}
+                        payload["model"] = self.cfg.model
+                        payload.update(self._extras())
+                        METER.fallbacks.append(f"{self.role}: {old} -> {self.cfg.model} (quota)")
+                        continue
+                    msg = (f"RATE LIMIT on {old}: retry in {wait / 60:.0f} min (daily token quota). "
+                           f"Wait, or set FORGE_MODEL_{self.role.upper()} / FORGE_MODEL_{self.role.upper()}_FALLBACK "
+                           f"to a model with quota left.")
+                    METER.quota_error = msg
+                    raise QuotaError(msg)
                 time.sleep(min(wait, 120))
                 continue
             break

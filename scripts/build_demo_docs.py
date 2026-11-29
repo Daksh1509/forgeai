@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from demo_texts import CATALOGUE_ITEMS, HR_DOCS, SPARES_DOCS
+from demo_texts import CATALOGUE_ITEMS, HR_DOCS, PORT_BERTHS, PORT_DOCS, SPARES_DOCS
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
@@ -40,7 +40,22 @@ def build_catalogue(path: Path, seed=11):
         w.writerows(rows)
 
 
+def build_port():
+    d = ROOT / "demos" / "port" / "documents"
+    d.mkdir(parents=True, exist_ok=True)
+    for name, (title, secs) in PORT_DOCS.items():
+        write_pdf(d / name, title, secs)
+    with (d / "berth_directory.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["port", "country", "max_draft_m", "pilot_required", "tugs_available", "typical_wait_hours"])
+        w.writerows(PORT_BERTHS)
+
+
 if __name__ == "__main__":
+    if "--only-port" in sys.argv:
+        build_port()
+        print("built port demo documents")
+        sys.exit(0)
     for name, (title, secs) in HR_DOCS.items():
         d = ROOT / "demos" / "hr" / "documents"
         d.mkdir(parents=True, exist_ok=True)
@@ -50,4 +65,5 @@ if __name__ == "__main__":
     for name, (title, secs) in SPARES_DOCS.items():
         write_pdf(d / name, title, secs)
     build_catalogue(d / "spares_catalogue.csv")
+    build_port()
     print("built demo documents")

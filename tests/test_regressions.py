@@ -81,13 +81,13 @@ def test_csv_xdoc_ground_truth_comes_from_table_and_passage(tmp_path):
                                         encoding="utf-8")
     docs = load_folder(tmp_path)
     csv = next(d for d in docs if d.kind == "csv")
-    chunks = chunk_documents([d for d in docs if d.kind != "csv"], 70, 10)
+    chunks = [d for d in docs if d.kind != "csv"]
     g = evalgen.Gen({"audience": "x"}, docs, MockLLM([
         {"question": "What are the payment terms for SP-1 (Gasket)?", "fact": "Payment terms are Net 60 days"}]),
         random.Random(1))
     evalgen.gen_csv_xdoc(g, csv, chunks, 1)
     c = g.cases[0]
-    assert c["category"] == "csv_xdoc" and c["expected_facts"][0] == "S03"       # supplier read from the table
+    assert c["category"] == "csv_xdoc" and c["expected_facts"] == ["Payment terms are Net 60 days"] and "S03" in c["notes"]
     assert c["expected_sources"] == ["parts.csv", "terms.txt"] and c["expects_tool"] == "csv_lookup"
     g2 = evalgen.Gen({"audience": "x"}, docs, MockLLM([{"question": "Terms for SP-1 from S03?", "fact": "x"}] * 3),
                      random.Random(1))
@@ -176,3 +176,109 @@ def test_optimizer_enables_citation_safeguard_for_citation_only_failures():
     assert fix["target"] == "runtime.verify_citations" and fix["addresses"] == ["ANS12"] and cases == [f]
     d["runtime"]["verify_citations"] = True
     assert optimizer.citation_fix(d, [f]) == (None, [])
+
+
+def test_supplier_section_is_exact_not_a_straddling_chunk(tmp_path):
+    from forge import evalgen
+    (tmp_path / "terms.txt").write_text(
+        "S03 - Hamburg\nPayment terms are Net 60 days. Warranty is 24 months.\n[page 2]\n"
+        "S04 - Fujairah\nPayment terms are Net 30 days. Freight is CIF.\nS05 - Mumbai\nPayment terms are Net 15 days.",
+        encoding="utf-8")
+    docs = load_folder(tmp_path)
+    name, text = evalgen.id_section(docs, "S04")
+    assert name == "terms.txt" and "Net 30 days" in text and "Net 60" not in text and "Net 15" not in text
+    assert evalgen.id_section(docs, "S99") is None
+
+
+def test_guard_stemming_and_action_detection():
+    from forge import groundability
+    assert groundability.coverage("determine approval thresholds", "Approval threshold depends on the order value") > 0.9
+    assert groundability.coverage("find spare part", "part_id description of the spares catalogue") > 0
+    assert groundability.coverage("payroll tax", "leave and travel rules") == 0
+    assert groundability._action_supported("place an order directly with suppliers") is None
+    assert groundability._action_supported("approve leave requests") is None
+    assert groundability._action_supported("calculate order totals") == "calculator"
+
+
+def test_action_topics_are_descoped_by_the_guard(docs_dir):
+    from forge import groundability
+    from forge.retrieval import Retriever
+    docs = load_folder(docs_dir)
+    r = Retriever(chunk_documents(docs, 120, 20))
+    out = groundability.check_topic("annual leave days", r, MockLLM([
+        {"covered": "full", "kind": "action", "evidence": "leave.txt", "missing": ""}]))
+    assert out["covered"] == "none" and "action" in out["decided_by"]
+
+
+def test_guard_does_not_refuse_topic_whose_words_all_appear(tmp_path):
+    from forge.groundability import check_topic
+    from forge.retrieval import Retriever
+    from forge.docs import chunk_documents, load_folder
+    (tmp_path / "c.txt").write_text("Find a spare part by its part id in the catalogue.", encoding="utf-8")
+    r = Retriever(chunk_documents(load_folder(tmp_path), 120, 20))
+    t = check_topic("find spare part", r, MockLLM([{"covered": "none", "kind": "information"}]))
+    assert t["covered"] == "partial"
+
+
+def test_weather_and_date_topics_are_served_by_tools_not_refused(tmp_path):
+    from forge.groundability import check_topic, tool_for_topic
+    from forge.retrieval import Retriever
+    from forge.docs import chunk_documents, load_folder
+    (tmp_path / "c.txt").write_text("Berthing stops when wind exceeds 25 knots.", encoding="utf-8")
+    r = Retriever(chunk_documents(load_folder(tmp_path), 120, 20))
+    assert check_topic("weather forecast comparison", r, MockLLM([]))["covered"] == "full"
+    assert tool_for_topic("how many days remain before ETA") == "current_date"
+    assert tool_for_topic("place order") is None and tool_for_topic("pilot requirement") is None
+
+
+def test_tool_data_cases_are_judged_on_tool_behaviour():
+    from forge.judge import judge_case
+    from forge.agent import AgentResult
+    case = {"category": "tool_data", "question": "What is today's date?", "expected_refusal": False,
+            "expected_facts": [], "expected_sources": [], "tool_check": "current_date"}
+    call = {"tool": "current_date", "args": {}, "result": {"date": "2026-11-29", "weekday": "Sunday", "time": "10:00"}}
+    ok = AgentResult(answer="Today is Sunday, 2026-11-29.", tool_calls=[call])
+    assert judge_case(case, ok, None)["passed"]
+    guess = AgentResult(answer="Today is 1 May 2024.")
+    v = judge_case(case, guess, None)
+    assert not v["passed"] and "not called" in v["problems"][0]
+    wrong = AgentResult(answer="It is Monday, 3 March 2025.", tool_calls=[call])
+    assert not judge_case(case, wrong, None)["passed"]
+
+
+def test_quota_error_fails_over_then_aborts(monkeypatch):
+    import requests
+    from forge import llm as L
+    from forge.llm import LLM, METER, QuotaError
+    monkeypatch.setenv("FORGE_BACKEND", "groq"); monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setenv("FORGE_MODEL_FACTORY", "model-a"); monkeypatch.setenv("FORGE_MODEL_JUDGE", "model-b")
+    seen = []
+
+    class R:
+        def __init__(self, code, body): self.status_code, self._b, self.headers, self.text = code, body, {}, "quota"
+        def json(self): return self._b
+
+    def post(url, headers, json, timeout):
+        seen.append(json["model"])
+        return R(429, {}) if json["model"] == "model-a" or len(seen) > 3 else R(200, {"choices": [{"message": {"content": "ok"}}]})
+    monkeypatch.setattr(requests, "post", post)
+    monkeypatch.setattr(L.requests, "post", post)
+    METER.quota_error = ""; METER.fallbacks.clear()
+    class R429(R):
+        def __init__(self): super().__init__(429, {}); self.headers = {"retry-after": "600"}
+    def post2(url, headers, json, timeout):
+        seen.append(json["model"])
+        return R429() if json["model"] == "model-a" else R(200, {"choices": [{"message": {"content": "ok"}}]})
+    monkeypatch.setattr(L.requests, "post", post2)
+    m = LLM("factory")
+    assert m.chat([{"role": "user", "content": "hi"}], use_cache=False) == "ok"
+    assert seen == ["model-a", "model-b"] and "model-a -> model-b" in METER.fallbacks[0]
+    def post3(url, headers, json, timeout):
+        return R429()
+    monkeypatch.setattr(L.requests, "post", post3)
+    m2 = LLM("factory")
+    import pytest
+    with pytest.raises(QuotaError):
+        m2.chat([{"role": "user", "content": "hi2"}], use_cache=False)
+    assert METER.quota_error
+    METER.quota_error = ""; METER.fallbacks.clear()

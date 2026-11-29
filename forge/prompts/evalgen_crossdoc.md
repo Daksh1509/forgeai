@@ -14,4 +14,6 @@ Rules:
 - Each fact must be a short key phrase of AT MOST 8 words (for example "within 24 hours" or "up to Rs 5,00,000"), never a whole sentence.
 - If the passages are unrelated and no natural combined question exists, reply {"question": "", "facts_a": [], "facts_b": []}.
 
+The facts must be the ANSWER ITSELF - the specific value, name, duration or condition the question asks for - not the surrounding sentence and not a threshold or condition a short correct answer would not repeat.
+
 Reply with ONE JSON object: {"question": "...", "facts_a": ["..."], "facts_b": ["..."]}

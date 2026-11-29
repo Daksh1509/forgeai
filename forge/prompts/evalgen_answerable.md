@@ -13,4 +13,6 @@ Rules:
 - "expected_facts": 1-3 short strings (AT MOST 8 words each - a key phrase, never a whole sentence) COPIED EXACTLY, character for character, from the passage. They are the key facts a correct answer must state (numbers, durations, names, conditions).
 - Prefer questions about specific facts (limits, durations, who/when/how much) over vague ones.
 
+The facts must be the ANSWER ITSELF - the specific value, name, duration or condition the question asks for - not the surrounding sentence and not a threshold or condition a short correct answer would not repeat.
+
 Reply with ONE JSON object: {"question": "...", "expected_facts": ["...", "..."]}

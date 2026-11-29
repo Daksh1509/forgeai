@@ -1,7 +1,7 @@
 [
   {
     "tool": "current_date",
-    "justification": "Required to calculate notice periods and deadlines for leave approvals based on today’s date.",
+    "justification": "Required to answer questions about notice periods, deadlines, and whether policies are still valid based on today's date.",
     "kept": false,
     "reason": "nothing in the brief/requirements mentions what this tool is for"
   }

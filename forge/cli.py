@@ -58,9 +58,13 @@ def main(argv=None):
         ask = None
         if not a.unattended and answers is None:
             ask = lambda q: input(f"  ? {q}\n  > ")
-        out = run_factory(brief, a.docs, a.out, answers=answers, ask_fn=ask, n_cases=a.cases, max_iters=a.iters,
-                          force=a.force, checkpoint=a.checkpoint, workers=a.workers, holdout=a.holdout,
-                          token_budget=a.token_budget)
+        from .llm import QuotaError
+        try:
+            out = run_factory(brief, a.docs, a.out, answers=answers, ask_fn=ask, n_cases=a.cases, max_iters=a.iters,
+                              force=a.force, checkpoint=a.checkpoint, workers=a.workers, holdout=a.holdout,
+                              token_budget=a.token_budget)
+        except QuotaError:
+            sys.exit(3)
         sys.exit(0 if out["status"] == "ok" else 2)
     elif a.cmd == "eval":
         from . import definition, evalgen

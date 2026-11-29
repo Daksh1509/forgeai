@@ -79,7 +79,8 @@ def render_system_prompt(defn: dict) -> str:
     names = tool_names(defn)
     if names:
         parts.append("## Tools\nYou may call a tool when the CONTEXT is not enough, for exact lookups or "
-                     "arithmetic. Available tools:\n" + "\n".join("- " + REGISTRY[n].spec() for n in names)
+                     "arithmetic. Available tools:\n" + "\n".join("- " + REGISTRY[n].spec() + (f"\n  RULE: {REGISTRY[n].rule}" if REGISTRY[n].rule else "")
+                                           for n in names)
                      + "\nNever invent tool results; use only what a TOOL RESULT message returns.")
     parts.append(_format_section(defn, bool(names)))
     return "\n\n".join(parts)

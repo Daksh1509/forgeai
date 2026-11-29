@@ -176,3 +176,49 @@ CATALOGUE_ITEMS = [  # (description, category, vessel_class, base_price, critica
  ("Life raft servicing kit", "Safety", "All", 440, False), ("Smoke detector head", "Safety", "All", 55, False),
  ("Stern tube seal ring", "Engine", "All", 5200, True), ("Rudder carrier bearing", "Hydraulics", "All", 6100, True),
 ]
+
+
+PORT_DOCS = {
+"port_call_procedure.pdf": ("Oceanic Marine Services - Port Call Procedure (revision 2026-11)", [
+ ("Pre-arrival notice",
+  "The master must send the pre-arrival notice to the port agent at least 72 hours before the estimated time of "
+  "arrival (ETA). If the voyage is shorter than 72 hours, the notice is sent at departure. The notice states the "
+  "ETA, the arrival draft, the cargo on board and any defects affecting manoeuvring."),
+ ("Pilotage and tugs",
+  "Pilotage is compulsory at every port in the berth directory marked pilot required. The pilot station must be "
+  "called 2 hours before arrival. Vessels over 40,000 gross tonnes must use two tugs. Tug orders are placed by the "
+  "port agent, not by the vessel."),
+ ("Weather limits for berthing",
+  "Berthing manoeuvres are suspended when the sustained wind at the berth exceeds 25 knots, or when the wave "
+  "height at the pilot boarding ground exceeds 2.5 metres. The master decides whether to anchor and wait. Any "
+  "suspension must be reported to the Duty Superintendent within 30 minutes."),
+ ("Delays and late arrival",
+  "If the ETA changes by more than 6 hours, the master must send a revised notice to the port agent. A delay of "
+  "more than 24 hours must also be reported to the Duty Superintendent, who informs the charterer."),
+ ("Bunkering",
+  "Bunkering is permitted only at a berth or anchorage approved by the port authority and only in winds below "
+  "20 knots. The chief engineer must be present throughout. Bunker delivery notes are retained for 3 years."),
+]),
+"port_safety_rules.pdf": ("Oceanic Marine Services - Port Safety and Security Rules", [
+ ("Gangway and access control",
+  "A gangway watch is kept at all times while the vessel is alongside. Every visitor is logged with name, company "
+  "and time in and out. Visitors without a permit are not allowed beyond the gangway."),
+ ("Hot work in port",
+  "Hot work alongside needs a written hot work permit signed by the master and the port authority. A fire watch "
+  "must remain on station for 60 minutes after the work ends."),
+ ("Security level",
+  "The ship security officer must confirm the port security level on arrival. At security level 2 or higher, all "
+  "stores are inspected before loading and shore leave needs the master's approval."),
+ ("Incident reporting",
+  "Any injury, spill or collision in port must be reported to the Duty Superintendent immediately and to the port "
+  "authority within 1 hour. A written report follows within 24 hours."),
+]),
+}
+
+PORT_BERTHS = [  # port, country, max_draft_m, pilot_required, tugs_available, typical_wait_hours
+ ("Rotterdam", "Netherlands", 16.5, "Yes", 12, 4), ("Singapore", "Singapore", 15.0, "Yes", 20, 6),
+ ("Fujairah", "UAE", 14.0, "Yes", 8, 8), ("Durban", "South Africa", 12.8, "Yes", 6, 12),
+ ("Piraeus", "Greece", 14.5, "Yes", 7, 5), ("Houston", "USA", 13.7, "Yes", 10, 10),
+ ("Mumbai", "India", 11.5, "Yes", 5, 14), ("Antwerp", "Belgium", 15.2, "Yes", 9, 3),
+ ("Santos", "Brazil", 13.2, "Yes", 6, 16), ("Colombo", "Sri Lanka", 14.0, "No", 4, 7),
+]

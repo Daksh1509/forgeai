@@ -1,0 +1,28 @@
+{
+  "stop_reason": "no applicable fix for the remaining failures",
+  "history": [
+    {
+      "iteration": 0,
+      "label": "baseline",
+      "score": {
+        "n": 7,
+        "passed": 6,
+        "pass_rate": 0.857,
+        "ci95": [
+          0.487,
+          0.974
+        ],
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.857,
+        "grounded_rate": 1.0,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "prompt_defect": 1
+        }
+      },
+      "changes": [],
+      "accepted": true
+    }
+  ]
+}

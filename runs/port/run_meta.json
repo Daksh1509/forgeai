@@ -1,0 +1,38 @@
+{
+  "models": {
+    "agent": "qwen2.5:3b",
+    "factory": "openai/gpt-oss-20b",
+    "judge": "qwen/qwen3.8-27b",
+    "backend": "agent=ollama, factory=groq, judge=groq"
+  },
+  "usage": {
+    "calls": 154,
+    "cache_hits": 140,
+    "prompt_tokens": 175141,
+    "completion_tokens": 9172,
+    "total_tokens": 184313,
+    "seconds": 489.0,
+    "by_role": {
+      "factory": {
+        "calls": 23,
+        "tokens": 14688
+      },
+      "judge": {
+        "calls": 38,
+        "tokens": 30375
+      },
+      "agent": {
+        "calls": 93,
+        "tokens": 139250
+      }
+    }
+  },
+  "seconds": 499.5633761882782,
+  "docs": [
+    "berth_directory.csv",
+    "port_call_procedure.pdf",
+    "port_safety_rules.pdf"
+  ],
+  "n_cases": 24,
+  "seed": 7
+}

@@ -1,0 +1,11 @@
+port,country,max_draft_m,pilot_required,tugs_available,typical_wait_hours
+Rotterdam,Netherlands,16.5,Yes,12,4
+Singapore,Singapore,15.0,Yes,20,6
+Fujairah,UAE,14.0,Yes,8,8
+Durban,South Africa,12.8,Yes,6,12
+Piraeus,Greece,14.5,Yes,7,5
+Houston,USA,13.7,Yes,10,10
+Mumbai,India,11.5,Yes,5,14
+Antwerp,Belgium,15.2,Yes,9,3
+Santos,Brazil,13.2,Yes,6,16
+Colombo,Sri Lanka,14.0,No,4,7

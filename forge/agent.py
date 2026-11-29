@@ -98,7 +98,24 @@ class Agent:
             res.error, res.contract_ok = "tool loop did not produce an answer", False
         except LLMError as e:
             res.error, res.contract_ok = str(e), False
+            if "RATE LIMIT" not in str(e):
+                self._plain_fallback(res, msgs, question, hits)
         return res
+
+    def _plain_fallback(self, res, msgs, question, hits):
+        """The model could not produce the JSON contract. Ask once for a plain-text answer so the content can still
+        be judged; the result stays flagged contract_ok=False and cites only what retrieval supports."""
+        try:
+            txt = self.llm.chat(msgs + [{"role": "user", "content":
+                "Reply in plain text (no JSON): answer QUESTION using only CONTEXT and tool results above, "
+                "briefly. If the context does not contain the answer, say you could not find it."}])
+        except LLMError:
+            return
+        txt = (txt or "").strip()
+        if txt:
+            res.answer, res.refused = txt, False
+            if hits:
+                res.sources = self._verify_citations(txt, [], hits) or [hits[0][0].doc]
 
     def _normalize_sources(self, srcs) -> list[str]:
         """Map what the model wrote ('01_leave_policy.pdf#1', 'leave_policy', a path) to real document names.

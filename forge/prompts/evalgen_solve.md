@@ -1,4 +1,4 @@
-Answer the QUESTION using ONLY the PASSAGES below. State every number and condition the question asks about, briefly. If the passages do not contain the answer, say so.
+Answer the QUESTION using ONLY the PASSAGES below, in at most two short sentences, as a helpful colleague would. Give the specific value, name or rule the question asks for. If the passages do not contain the answer, say so.
 
 PASSAGES:
 {{passages}}

@@ -35,6 +35,8 @@ class Tool:
     func: Callable
     keywords: tuple = ()   # brief/requirements must mention one of these (sanity guard); () = no guard
     needs_csv: bool = False
+    external: bool = False   # supplies data that is NOT in the documents (live weather, today's date)
+    rule: str = ""        # one-line usage rule rendered into the agent prompt whenever the tool is attached
 
     def spec(self) -> str:
         a = ", ".join(f"{k}: {v}" for k, v in self.args.items()) or "(no arguments)"
@@ -166,7 +168,10 @@ REGISTRY: dict[str, Tool] = {t.name: t for t in [
          "whether something is still valid.",
          "Questions whose answers do not depend on the current date.", current_date,
          keywords=("today", "current date", "deadline", "expire", "expiry", "overdue", "valid until",
-                   "notice period", "days until", "days left", "days remaining", "current year")),
+                   "notice period", "days until", "days left", "days remaining", "current year", "the date",
+                   "today's date", "hours remain", "days remain", "time remaining", "time left", "countdown",
+                   "hours before", "days before", "hours until", "how many days", "how many hours"),
+         external=True),
     Tool("calculator", "Evaluates an arithmetic expression exactly (+ - * / % ** parentheses, round, min, max).",
          {"expression": "e.g. '12 * 450.50 * 1.18'"},
          "The user needs totals, unit-price x quantity, percentages, tax or conversions computed exactly.",
@@ -186,8 +191,20 @@ REGISTRY: dict[str, Tool] = {t.name: t for t in [
          "Anything not about live weather. NEVER attach to HR, finance, procurement or policy assistants "
          "unless the brief explicitly asks for weather.", weather_lookup,
          keywords=("weather", "forecast", "wind", "rain", "temperature", "storm", "monsoon", "sea state",
-                   "swell", "visibility")),
+                   "swell", "visibility"), external=True),
 ]}
+
+
+RULES = {
+    "csv_lookup": "For ANY question about a specific row or value in a table (price, stock, lead time, supplier of a "
+                  "part), call csv_lookup and read the value from its result. Never read table values off the CONTEXT rows.",
+    "calculator": "For ANY arithmetic (totals, discounts, percentages, conversions) call calculator. Never calculate "
+                  "in your head.",
+    "current_date": "Whenever the answer depends on today's date, call current_date. Never guess the date.",
+    "weather_lookup": "For ANY question about weather or a forecast, call weather_lookup. Never guess the weather.",
+}
+for _n, _r in RULES.items():
+    REGISTRY[_n].rule = _r
 
 
 def run_tool(name: str, args: dict, ctx: ToolContext, allowed: list[str]):

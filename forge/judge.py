@@ -98,6 +98,37 @@ def check_grounding(case: dict, res: AgentResult, llm) -> tuple[bool, list, list
     return (supported and not ungrounded), ungrounded, notes
 
 
+def _judge_tool_case(case: dict, res: AgentResult, v: dict, ans: str) -> dict:
+    """Deterministic check for live-data tools: tool called and succeeded, answer shows the tool's own values."""
+    name = case["tool_check"]
+    calls = [c for c in res.tool_calls if c["tool"] == name]
+    if not res.contract_ok:
+        v["problems"].append("reply was not valid JSON in the required format")
+        return v
+    if not calls:
+        v["problems"].append(f"the answer needs live data but {name} was not called")
+        return v
+    out = calls[-1]["result"]
+    if not isinstance(out, dict) or out.get("error"):
+        v["notes"].append("tool returned an error (e.g. no network): graceful handling is the pass condition")
+        v["passed"] = bool(REFUSAL_RE.search(ans) or res.refused or "unavailable" in ans.lower())
+        if not v["passed"]:
+            v["problems"].append("tool failed but the answer did not say so")
+        return v
+    a = ans.lower()
+    if name == "current_date":
+        y, m, d = out["date"].split("-")
+        ok = out["date"] in a or (y in a and (out["weekday"].lower() in a or str(int(d)) in a))
+    else:
+        nums = {str(r[k]) for r in out["forecast"] for k in ("temp_max_c", "temp_min_c", "wind_max_kmh")}
+        nums |= {str(round(float(n))) for n in nums}
+        ok = any(n in ans for n in nums)
+    v["grounded"], v["cited"], v["passed"] = ok, True, ok
+    if not ok:
+        v["problems"].append(f"the answer does not reflect the {name} result")
+    return v
+
+
 def judge_case(case: dict, res: AgentResult, llm) -> dict:
     v = {"passed": False, "refused": False, "refusal_ok": None, "facts_recall": None, "missing_facts": [],
          "grounded": None, "ungrounded_numbers": [], "cited": None, "contract_ok": res.contract_ok, "notes": [],
@@ -109,6 +140,8 @@ def judge_case(case: dict, res: AgentResult, llm) -> dict:
         v["notes"].append("refusal wording used but refused flag not set (treated as refusal)")
     v["refused"] = refused
     v["refusal_ok"] = refused == case["expected_refusal"]
+    if case.get("tool_check"):
+        return _judge_tool_case(case, res, v, ans)
     if not res.contract_ok:
         v["notes"].append(f"contract failure: {res.error[:100]}")
         v["problems"].append("reply was not valid JSON in the required format")

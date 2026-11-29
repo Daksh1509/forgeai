@@ -1,0 +1,38 @@
+{
+  "models": {
+    "agent": "qwen2.5:3b",
+    "factory": "openai/gpt-oss-20b",
+    "judge": "qwen/qwen3.8-27b",
+    "backend": "agent=ollama, factory=groq, judge=groq"
+  },
+  "usage": {
+    "calls": 33,
+    "cache_hits": 11,
+    "prompt_tokens": 55498,
+    "completion_tokens": 2435,
+    "total_tokens": 57933,
+    "seconds": 209.4,
+    "by_role": {
+      "factory": {
+        "calls": 8,
+        "tokens": 11615
+      },
+      "agent": {
+        "calls": 12,
+        "tokens": 31530
+      },
+      "judge": {
+        "calls": 13,
+        "tokens": 14788
+      }
+    }
+  },
+  "seconds": 255.38010692596436,
+  "docs": [
+    "procurement_procedure.pdf",
+    "spares_catalogue.csv",
+    "supplier_terms.pdf"
+  ],
+  "n_cases": 24,
+  "seed": 7
+}

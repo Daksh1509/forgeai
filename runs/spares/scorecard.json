@@ -1,0 +1,109 @@
+{
+  "baseline": {
+    "n": 7,
+    "passed": 6,
+    "pass_rate": 0.857,
+    "ci95": [
+      0.487,
+      0.974
+    ],
+    "refusal_accuracy": null,
+    "false_refusal_rate": 0.0,
+    "mean_facts_recall": 0.857,
+    "grounded_rate": 1.0,
+    "cited_rate": 1.0,
+    "failure_categories": {
+      "prompt_defect": 1
+    }
+  },
+  "final": {
+    "n": 7,
+    "passed": 6,
+    "pass_rate": 0.857,
+    "ci95": [
+      0.487,
+      0.974
+    ],
+    "by_category": {
+      "csv_lookup": {
+        "n": 3,
+        "passed": 3
+      },
+      "csv_compute": {
+        "n": 2,
+        "passed": 2
+      },
+      "csv_xdoc": {
+        "n": 2,
+        "passed": 1
+      }
+    },
+    "refusal_accuracy": null,
+    "false_refusal_rate": 0.0,
+    "mean_facts_recall": 0.857,
+    "grounded_rate": 1.0,
+    "cited_rate": 1.0,
+    "tool_use_rate": 0.0,
+    "failure_categories": {
+      "prompt_defect": 1
+    }
+  },
+  "holdout": {
+    "n": 5,
+    "passed": 4,
+    "pass_rate": 0.8,
+    "ci95": [
+      0.376,
+      0.964
+    ],
+    "by_category": {
+      "csv_lookup": {
+        "n": 1,
+        "passed": 1
+      },
+      "csv_compute": {
+        "n": 2,
+        "passed": 2
+      },
+      "csv_xdoc": {
+        "n": 2,
+        "passed": 1
+      }
+    },
+    "refusal_accuracy": null,
+    "false_refusal_rate": 0.0,
+    "mean_facts_recall": 0.8,
+    "grounded_rate": 1.0,
+    "cited_rate": 1.0,
+    "tool_use_rate": 0.0,
+    "failure_categories": {
+      "prompt_defect": 1
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "label": "baseline",
+      "score": {
+        "n": 7,
+        "passed": 6,
+        "pass_rate": 0.857,
+        "ci95": [
+          0.487,
+          0.974
+        ],
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.857,
+        "grounded_rate": 1.0,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "prompt_defect": 1
+        }
+      },
+      "changes": [],
+      "accepted": true
+    }
+  ],
+  "stop_reason": "no applicable fix for the remaining failures"
+}

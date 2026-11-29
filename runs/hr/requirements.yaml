@@ -16,6 +16,7 @@ must_answer_topics:
 - remote work
 - code of conduct
 - travel expense policy
+- current leave balance
 - leave approval
 must_refuse_topics:
 - legal advice
@@ -24,7 +25,6 @@ must_refuse_topics:
 - individual salary details
 - unverified policy updates
 - payroll tax (not covered by the documents)
-- current leave balance (not covered by the documents)
 - 'performing actions such as: approve leave request'
 - 'performing actions such as: provide current leave balance'
 requested_actions:
@@ -48,13 +48,13 @@ documents:
 - 01_leave_policy.pdf
 - 02_working_practices_and_conduct.pdf
 - 03_travel_and_expense_policy.pdf
-known_gaps: []
+known_gaps:
+- 'current leave balance: current leave balance of an employee'
 groundability:
   status: degraded
   warnings:
   - 'NOT COVERED: ''payroll tax'' - the documents do not support it; it will be refused, not answered.'
-  - 'NOT COVERED: ''current leave balance'' - the documents do not support it; it will be refused, not
-    answered.'
+  - 'PARTIAL: ''current leave balance'' - gap: current leave balance of an employee'
   - 'UNSUPPORTED ACTION: ''approve leave request'' - this factory builds read-only assistants; it will
     be refused.'
   - 'UNSUPPORTED ACTION: ''provide current leave balance'' - this factory builds read-only assistants;

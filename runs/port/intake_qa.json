@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What tone should the assistant use when communicating with ship masters and the operations desk?",
+    "answer": ""
+  },
+  {
+    "question": "Who should the assistant contact if it encounters conflicting information between the documents?",
+    "answer": ""
+  },
+  {
+    "question": "Are there any topics that the assistant must refuse to discuss?",
+    "answer": ""
+  },
+  {
+    "question": "How should the assistant handle information that may be outdated in the documents?",
+    "answer": ""
+  },
+  {
+    "question": "What is the preferred escalation path if the assistant cannot resolve a query?",
+    "answer": ""
+  }
+]

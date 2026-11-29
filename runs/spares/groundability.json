@@ -1,0 +1,116 @@
+{
+  "status": "degraded",
+  "topics": [
+    {
+      "topic": "find spare part",
+      "coverage": 1.0,
+      "covered": "partial",
+      "evidence": "",
+      "missing": "Where can I find a specific spare part?",
+      "decided_by": "llm said none, upgraded: all topic words appear in the documents"
+    },
+    {
+      "topic": "check stock",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "spares_catalogue.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "check price",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "spares_catalogue.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "check lead time",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "spares_catalogue.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "calculate order total",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "supplier_terms.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "apply volume discount",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "supplier_terms.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "determine approval threshold",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "procurement_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "explain approval rules",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "procurement_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "place order",
+      "coverage": 1.0,
+      "covered": "none",
+      "evidence": "",
+      "missing": "the assistant can only read documents; it cannot perform this action",
+      "decided_by": "llm: topic asks for an action, not information"
+    },
+    {
+      "topic": "emergency purchase rules",
+      "coverage": 1.0,
+      "covered": "partial",
+      "evidence": "",
+      "missing": "could not verify coverage",
+      "decided_by": "llm failed -> conservative partial"
+    },
+    {
+      "topic": "supplier list",
+      "coverage": 1.0,
+      "covered": "partial",
+      "evidence": "",
+      "missing": "could not verify coverage",
+      "decided_by": "llm failed -> conservative partial"
+    },
+    {
+      "topic": "critical part handling",
+      "coverage": 0.67,
+      "covered": "partial",
+      "evidence": "",
+      "missing": "could not verify coverage",
+      "decided_by": "llm failed -> conservative partial"
+    }
+  ],
+  "actions": [
+    {
+      "action": "place an order directly with suppliers",
+      "supported": false,
+      "by_tool": null
+    }
+  ],
+  "warnings": [
+    "PARTIAL: 'find spare part' - gap: Where can I find a specific spare part?",
+    "NOT COVERED: 'place order' - the documents do not support it; it will be refused, not answered.",
+    "PARTIAL: 'emergency purchase rules' - gap: could not verify coverage",
+    "PARTIAL: 'supplier list' - gap: could not verify coverage",
+    "PARTIAL: 'critical part handling' - gap: could not verify coverage",
+    "UNSUPPORTED ACTION: 'place an order directly with suppliers' - this factory builds read-only assistants; it will be refused."
+  ]
+}

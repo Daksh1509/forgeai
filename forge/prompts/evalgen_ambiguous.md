@@ -13,4 +13,6 @@ Rules:
 - "expected_facts": 1-2 short strings (AT MOST 8 words - a key phrase) COPIED EXACTLY from the passage that a helpful answer would state.
 - "ambiguity": one sentence naming what is unclear.
 
+The facts must be the ANSWER ITSELF - the specific value, name, duration or condition the question asks for - not the surrounding sentence and not a threshold or condition a short correct answer would not repeat.
+
 Reply with ONE JSON object: {"question": "...", "expected_facts": ["..."], "ambiguity": "..."}

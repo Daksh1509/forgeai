@@ -54,6 +54,8 @@ def build_report(ctx: dict) -> str:
     a(f"- Optimizer stopped because: {ctx['stop_reason']}")
     a(f"- Models: agent `{meta['models']['agent']}`, factory `{meta['models']['factory']}`, "
       f"judge `{meta['models']['judge']}`\n")
+    if meta.get("fallbacks"):
+        a("- Model failover during this run: " + "; ".join(meta["fallbacks"]) + "\n")
 
     a("## 1. Requirements and groundability\n")
     a(f"- Scope: {req['scope']}\n- Audience: {req['audience']}\n- Tone: {req['tone']}")

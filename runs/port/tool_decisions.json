@@ -1,0 +1,20 @@
+[
+  {
+    "tool": "csv_lookup",
+    "justification": "Retrieve berth details such as max draft, pilot requirement, tug availability, and typical wait hours for specific ports.",
+    "kept": true,
+    "reason": "justified and passed guards"
+  },
+  {
+    "tool": "weather_lookup",
+    "justification": "Provide weather forecast comparisons and wind/wave limits for port call planning.",
+    "kept": true,
+    "reason": "justified and passed guards"
+  },
+  {
+    "tool": "current_date",
+    "justification": "Calculate pre‑arrival notice timing and other date‑dependent deadlines.",
+    "kept": true,
+    "reason": "justified and passed guards"
+  }
+]

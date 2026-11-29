@@ -12,9 +12,26 @@ STOP = set("a an the of to in on for and or is are was were be been it its this 
            "how when where why if not no any".split())
 
 
+def stem(w: str) -> str:
+    """Very light stemmer (plurals, -ing, -ed). Enough for 'thresholds' ~ 'threshold'; deliberately not clever."""
+    if w.isdigit() or len(w) <= 3:
+        return w
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    if w.endswith(("sses", "xes", "ches", "shes")):
+        return w[:-2]
+    if w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    if w.endswith("ing") and len(w) > 5:
+        return w[:-3]
+    if w.endswith("ed") and len(w) > 4:
+        return w[:-2]
+    return w
+
+
 def tokenize(text: str) -> list[str]:
     toks = re.findall(r"[a-z0-9]+", text.lower())
-    return [t for t in toks if t not in STOP and len(t) > 1]
+    return [stem(t) for t in toks if t not in STOP and len(t) > 1]
 
 
 class Retriever:

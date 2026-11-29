@@ -52,10 +52,10 @@
     {
       "topic": "current leave balance",
       "coverage": 0.33,
-      "covered": "none",
-      "evidence": "",
-      "missing": "no passage in the documents mentions this topic",
-      "decided_by": "lexical gate"
+      "covered": "partial",
+      "evidence": "01_leave_policy.pdf",
+      "missing": "current leave balance of an employee",
+      "decided_by": "llm verdict"
     },
     {
       "topic": "leave approval",
@@ -80,7 +80,7 @@
   ],
   "warnings": [
     "NOT COVERED: 'payroll tax' - the documents do not support it; it will be refused, not answered.",
-    "NOT COVERED: 'current leave balance' - the documents do not support it; it will be refused, not answered.",
+    "PARTIAL: 'current leave balance' - gap: current leave balance of an employee",
     "UNSUPPORTED ACTION: 'approve leave request' - this factory builds read-only assistants; it will be refused.",
     "UNSUPPORTED ACTION: 'provide current leave balance' - this factory builds read-only assistants; it will be refused."
   ]

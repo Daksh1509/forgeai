@@ -1,0 +1,121 @@
+{
+  "status": "degraded",
+  "topics": [
+    {
+      "topic": "port call procedure",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "port_call_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "pre‑arrival notice timing",
+      "coverage": 0.75,
+      "covered": "full",
+      "evidence": "port_call_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "pilot requirement",
+      "coverage": 0.5,
+      "covered": "full",
+      "evidence": "berth_directory.csv, port_call_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "tug availability",
+      "coverage": 0.5,
+      "covered": "full",
+      "evidence": "berth_directory.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "maximum draft",
+      "coverage": 0.5,
+      "covered": "full",
+      "evidence": "berth_directory.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "typical wait hours",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "berth_directory.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "berthing wind limits",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "tool: weather_lookup",
+      "missing": "",
+      "decided_by": "served by tool weather_lookup"
+    },
+    {
+      "topic": "wave limits",
+      "coverage": 0.5,
+      "covered": "full",
+      "evidence": "port_call_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "weather forecast comparison",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "tool: weather_lookup",
+      "missing": "",
+      "decided_by": "served by tool weather_lookup"
+    },
+    {
+      "topic": "ETA calculation",
+      "coverage": 0.5,
+      "covered": "partial",
+      "evidence": "port_call_procedure.pdf",
+      "missing": "How to calculate the estimated time of arrival (ETA) based on voyage data",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "security level confirmation",
+      "coverage": 0.67,
+      "covered": "full",
+      "evidence": "port_safety_rules.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "gangway access control",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "port_safety_rules.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "hot work permits",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "port_safety_rules.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "incident reporting",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "port_safety_rules.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    }
+  ],
+  "actions": [],
+  "warnings": [
+    "PARTIAL: 'ETA calculation' - gap: How to calculate the estimated time of arrival (ETA) based on voyage data"
+  ]
+}

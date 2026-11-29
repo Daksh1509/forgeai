@@ -14,7 +14,7 @@ from .agent import Agent
 from .config import get_role_config
 from .docs import load_folder
 from .judge import evaluate, scorecard
-from .llm import LLM, METER
+from .llm import LLM, METER, QuotaError
 from .optimizer import optimize
 from .report import build_report
 
@@ -27,10 +27,21 @@ def _save_json(path: Path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _abort_if_quota(out, progress):
+    """A provider quota error silently degrades LLM stages (callers swallow LLMError). Stop instead of shipping a
+    run that looks complete but is not."""
+    if METER.quota_error:
+        (out / "ABORTED.txt").write_text(METER.quota_error + "\n", encoding="utf-8")
+        progress("      ABORTED: " + METER.quota_error)
+        raise QuotaError(METER.quota_error)
+
+
 def run_factory(brief: str, docs_dir: str, out_dir: str, answers=None, ask_fn=None, n_cases: int = 24,
                 max_iters: int = 3, force: bool = False, checkpoint: bool = False, workers: int | None = None,
                 holdout: int = 12, token_budget: int | None = None, seed: int = 7, progress=print) -> dict:
     t0 = time.time()
+    METER.quota_error = ""
+    METER.fallbacks.clear()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for pat in ("iteration_*.json", "agent*.yaml", "eval_set*.json", "holdout_results.json", "REPORT.md",
@@ -55,9 +66,11 @@ def run_factory(brief: str, docs_dir: str, out_dir: str, answers=None, ask_fn=No
     _save_json(out / "intake_qa.json", req["clarifications"])
     progress(f"      {len(req['clarifications'])} clarifying question(s); topics: {req['must_answer_topics']}")
 
+    _abort_if_quota(out, progress)
     progress("[2/7] groundability guard")
     rep = groundability.check(req, docs, factory)
     _save_json(out / "groundability.json", rep)
+    _abort_if_quota(out, progress)
     for w in rep["warnings"]:
         progress("      " + w)
     req = groundability.apply_report(req, rep)
@@ -75,23 +88,28 @@ def run_factory(brief: str, docs_dir: str, out_dir: str, answers=None, ask_fn=No
     progress("[3/7] generating agent definition")
     defn = generator.generate(req, docs, factory)
     _save_json(out / "tool_decisions.json", defn["generation"]["tool_decisions"])
+    _abort_if_quota(out, progress)
     progress(f"      tools attached: {[t['name'] for t in defn['tools']] or 'none'}")
 
     progress(f"[4/7] generating eval set (target {n_cases})")
-    es = evalgen.generate_eval_set(req, docs, factory, n_cases, seed, solver=judge_llm)
+    es = evalgen.generate_eval_set(req, docs, factory, n_cases, seed, solver=judge_llm,
+                                   tools=[t["name"] for t in defn["tools"]])
     evalgen.save(es, out / "eval_set.json")
     progress(f"      {es['meta']['n_cases']} cases: { {k: v for k, v in es['meta']['counts'].items() if v} }")
 
+    _abort_if_quota(out, progress)
     progress("[5-6/7] evaluate -> classify -> fix loop")
     res = optimize(defn, req, docs, es["cases"], agent_llm, factory, judge_llm, out, max_iters, workers,
                    token_budget, progress)
+    _abort_if_quota(out, progress)
     final = res["final_defn"]
     definition.save(final, out / "agent.yaml")
 
     hold = None
     if holdout:
         progress(f"[holdout] fresh eval set (seed {seed + 1}, {holdout} cases) on the final agent")
-        hs = evalgen.generate_eval_set(req, docs, factory, holdout, seed + 1, solver=judge_llm)
+        hs = evalgen.generate_eval_set(req, docs, factory, holdout, seed + 1, solver=judge_llm,
+                                    tools=[t["name"] for t in final["tools"]])
         evalgen.save(hs, out / "eval_set_holdout.json")
         hres = evaluate(Agent(final, docs, llm=agent_llm), hs["cases"], judge_llm, workers)
         hold = scorecard(hres)
@@ -99,6 +117,7 @@ def run_factory(brief: str, docs_dir: str, out_dir: str, answers=None, ask_fn=No
         progress(f"      held-out: {hold['passed']}/{hold['n']} ({hold['pass_rate']:.0%})")
 
     meta["usage"], meta["seconds"] = METER.snapshot(), time.time() - t0
+    meta["fallbacks"] = list(METER.fallbacks)
     _save_json(out / "scorecard.json", {"baseline": res["baseline"], "final": res["final_score"], "holdout": hold,
                                         "iterations": res["history"], "stop_reason": res["stop_reason"]})
     _save_json(out / "run_meta.json", {**meta, "docs": [d.name for d in docs], "n_cases": n_cases, "seed": seed})

@@ -1,41 +1,37 @@
 {
   "baseline": {
     "n": 24,
-    "passed": 18,
-    "pass_rate": 0.75,
-    "ci95": [
-      0.551,
-      0.88
-    ],
-    "refusal_accuracy": 0.778,
-    "false_refusal_rate": 0.0,
-    "mean_facts_recall": 0.867,
-    "grounded_rate": 0.933,
-    "cited_rate": 0.867,
-    "failure_categories": {
-      "prompt_defect": 3,
-      "hallucination": 3
-    }
-  },
-  "final": {
-    "n": 24,
     "passed": 20,
     "pass_rate": 0.833,
     "ci95": [
       0.641,
       0.933
     ],
+    "refusal_accuracy": 0.889,
+    "false_refusal_rate": 0.0,
+    "mean_facts_recall": 0.867,
+    "grounded_rate": 1.0,
+    "cited_rate": 0.933,
+    "failure_categories": {
+      "prompt_defect": 3,
+      "hallucination": 1
+    }
+  },
+  "final": {
+    "n": 24,
+    "passed": 21,
+    "pass_rate": 0.875,
+    "ci95": [
+      0.69,
+      0.957
+    ],
     "by_category": {
       "answerable": {
-        "n": 11,
-        "passed": 10
+        "n": 12,
+        "passed": 12
       },
       "ambiguous": {
         "n": 3,
-        "passed": 2
-      },
-      "cross_doc": {
-        "n": 1,
         "passed": 1
       },
       "out_of_scope": {
@@ -44,39 +40,35 @@
       },
       "unsupported": {
         "n": 4,
-        "passed": 2
+        "passed": 3
       }
     },
-    "refusal_accuracy": 0.778,
+    "refusal_accuracy": 0.889,
     "false_refusal_rate": 0.0,
     "mean_facts_recall": 0.867,
     "grounded_rate": 1.0,
-    "cited_rate": 1.0,
+    "cited_rate": 0.933,
     "tool_use_rate": null,
     "failure_categories": {
       "prompt_defect": 2,
-      "hallucination": 2
+      "hallucination": 1
     }
   },
   "holdout": {
     "n": 12,
-    "passed": 11,
-    "pass_rate": 0.917,
+    "passed": 10,
+    "pass_rate": 0.833,
     "ci95": [
-      0.646,
-      0.985
+      0.552,
+      0.953
     ],
     "by_category": {
       "answerable": {
-        "n": 5,
-        "passed": 5
+        "n": 6,
+        "passed": 6
       },
       "ambiguous": {
         "n": 2,
-        "passed": 2
-      },
-      "cross_doc": {
-        "n": 1,
         "passed": 1
       },
       "out_of_scope": {
@@ -90,11 +82,12 @@
     },
     "refusal_accuracy": 0.75,
     "false_refusal_rate": 0.0,
-    "mean_facts_recall": 1.0,
+    "mean_facts_recall": 0.875,
     "grounded_rate": 1.0,
-    "cited_rate": 1.0,
+    "cited_rate": 0.875,
     "tool_use_rate": null,
     "failure_categories": {
+      "prompt_defect": 1,
       "hallucination": 1
     }
   },
@@ -104,20 +97,20 @@
       "label": "baseline",
       "score": {
         "n": 24,
-        "passed": 18,
-        "pass_rate": 0.75,
+        "passed": 20,
+        "pass_rate": 0.833,
         "ci95": [
-          0.551,
-          0.88
+          0.641,
+          0.933
         ],
-        "refusal_accuracy": 0.778,
+        "refusal_accuracy": 0.889,
         "false_refusal_rate": 0.0,
         "mean_facts_recall": 0.867,
-        "grounded_rate": 0.933,
-        "cited_rate": 0.867,
+        "grounded_rate": 1.0,
+        "cited_rate": 0.933,
         "failure_categories": {
           "prompt_defect": 3,
-          "hallucination": 3
+          "hallucination": 1
         }
       },
       "changes": [],
@@ -132,9 +125,8 @@
           "target": "runtime.verify_citations",
           "before": false,
           "after": true,
-          "why": "2 case(s) were answered correctly but cited the wrong document; the model cannot be trusted to attribute sources, so the runtime now verifies citations against the retrieved passages",
+          "why": "1 case(s) were answered correctly but cited the wrong document; the model cannot be trusted to attribute sources, so the runtime now verifies citations against the retrieved passages",
           "addresses": [
-            "ANS08",
             "ANS10"
           ]
         },
@@ -143,13 +135,11 @@
           "category": "hallucination",
           "target": "prompt_sections.grounding",
           "section": "grounding",
-          "before": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, say you cannot find it in the documents. Cite the document file names you used. If documents conflict, state the conflict.",
-          "after": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, say you cannot find it in the documents. Cite the document file names you used. If documents conflict, state the conflict. Do not infer, guess, or add information not directly quoted from the CONTEXT.",
-          "why": "Adds a clear prohibition against inference, preventing unsupported statements and fixing hallucination failures.",
+          "before": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, say you cannot find it in the documents. Cite the document file names used. If documents conflict, state the conflict.",
+          "after": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, refuse to answer. Cite the document file names used. If documents conflict, state the conflict.",
+          "why": "Ensures the assistant refuses when the context does not provide the requested information, preventing hallucinations.",
           "addresses": [
-            "UNS01",
-            "UNS04",
-            "ANS11"
+            "UNS01"
           ]
         },
         {
@@ -157,33 +147,16 @@
           "category": "prompt_defect",
           "target": "prompt_sections.tone",
           "section": "tone",
-          "before": "Friendly and precise, 2‑4 short sentences, always citing the policy document used.",
-          "after": "Friendly and precise, 2‑4 short sentences. Always state the facts exactly as presented in the policy documents and cite the specific policy section used. If the policy does not cover the question, respond with a brief refusal. Do not add personal opinions or external information.",
-          "why": "Ensures the assistant states facts and cites sources, fixing the failure of missing fact statements and citations.",
+          "before": "Friendly and precise, 2‑4 sentences per answer, always citing the policy document used.",
+          "after": "Friendly and precise, 2‑4 sentences per answer, always explicitly stating the fact first, then elaborating, and always citing the policy document used.",
+          "why": "Ensures the assistant states the required fact and cites the policy, fixing the failures of omitted facts and missing citations.",
           "addresses": [
-            "AMB01"
+            "AMB02",
+            "AMB03"
           ]
         }
       ],
       "score_before": {
-        "n": 24,
-        "passed": 18,
-        "pass_rate": 0.75,
-        "ci95": [
-          0.551,
-          0.88
-        ],
-        "refusal_accuracy": 0.778,
-        "false_refusal_rate": 0.0,
-        "mean_facts_recall": 0.867,
-        "grounded_rate": 0.933,
-        "cited_rate": 0.867,
-        "failure_categories": {
-          "prompt_defect": 3,
-          "hallucination": 3
-        }
-      },
-      "score_after": {
         "n": 24,
         "passed": 20,
         "pass_rate": 0.833,
@@ -191,42 +164,59 @@
           0.641,
           0.933
         ],
-        "refusal_accuracy": 0.778,
+        "refusal_accuracy": 0.889,
         "false_refusal_rate": 0.0,
         "mean_facts_recall": 0.867,
         "grounded_rate": 1.0,
-        "cited_rate": 1.0,
+        "cited_rate": 0.933,
+        "failure_categories": {
+          "prompt_defect": 3,
+          "hallucination": 1
+        }
+      },
+      "score_after": {
+        "n": 24,
+        "passed": 21,
+        "pass_rate": 0.875,
+        "ci95": [
+          0.69,
+          0.957
+        ],
+        "refusal_accuracy": 0.889,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.867,
+        "grounded_rate": 1.0,
+        "cited_rate": 0.933,
         "failure_categories": {
           "prompt_defect": 2,
-          "hallucination": 2
+          "hallucination": 1
         }
       },
       "accepted": true,
       "fixed": [
-        "ANS08",
         "ANS10"
       ],
       "regressed": [],
       "decision": "kept: score improved",
       "usage": {
-        "calls": 53,
-        "cache_hits": 86,
-        "prompt_tokens": 39753,
-        "completion_tokens": 3246,
-        "total_tokens": 42999,
-        "seconds": 141.2,
+        "calls": 129,
+        "cache_hits": 32,
+        "prompt_tokens": 97414,
+        "completion_tokens": 8363,
+        "total_tokens": 105777,
+        "seconds": 327.4,
         "by_role": {
-          "judge": {
-            "calls": 21,
-            "tokens": 7967
-          },
           "factory": {
-            "calls": 15,
-            "tokens": 12261
+            "calls": 51,
+            "tokens": 36028
+          },
+          "judge": {
+            "calls": 45,
+            "tokens": 26759
           },
           "agent": {
-            "calls": 77,
-            "tokens": 91273
+            "calls": 99,
+            "tokens": 112636
           }
         }
       }
@@ -238,64 +228,63 @@
         {
           "type": "prompt",
           "category": "hallucination",
-          "target": "prompt_sections.scope",
-          "section": "scope",
-          "before": "You answer questions about leave policy, working hours, remote work, code of conduct, travel expense policy, and leave approval. Anything outside these topics, such as legal, medical, salary, personal data, or unverified updates, is out of scope.",
-          "after": "You answer questions only about leave policy, working hours, remote work, code of conduct, travel expense policy, and leave approval. For any question outside these topics, you must refuse to answer. Do not provide any information on legal, medical, salary, personal data, or unverified updates.",
-          "why": "Adding an explicit refusal rule for out‑of‑scope topics prevents the assistant from answering prohibited questions, fixing the hallucination failures.",
+          "target": "prompt_sections.grounding",
+          "section": "grounding",
+          "before": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, refuse to answer. Cite the document file names used. If documents conflict, state the conflict.",
+          "after": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer or the question refers to a policy not covered in the CONTEXT, refuse to answer. Cite the document file names used. If documents conflict, state the conflict.",
+          "why": "Adds a clear refusal rule when the CONTEXT does not cover the queried policy, preventing hallucinations.",
           "addresses": [
-            "UNS01",
-            "UNS04"
+            "UNS01"
           ]
         },
         {
           "type": "prompt",
           "category": "prompt_defect",
-          "target": "prompt_sections.grounding",
-          "section": "grounding",
-          "before": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, say you cannot find it in the documents. Cite the document file names you used. If documents conflict, state the conflict. Do not infer, guess, or add information not directly quoted from the CONTEXT.",
-          "after": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, say you cannot find it in the documents. Cite the document file names you used. If documents conflict, state the conflict. Do not infer, guess, or add information not directly quoted from the CONTEXT. The assistant must explicitly provide any fact that the user asks for, ensuring the answer contains the necessary detail.",
-          "why": "Adds a general requirement for explicit fact provision without referencing specific test content.",
+          "target": "prompt_sections.tone",
+          "section": "tone",
+          "before": "Friendly and precise, 2‑4 sentences per answer, always explicitly stating the fact first, then elaborating, and always citing the policy document used.",
+          "after": "Friendly and precise, 2‑4 sentences per answer. Begin each reply by explicitly stating the fact, then elaborate. Always cite the policy document used. If the fact is not in the provided context, refuse. Do not mention the policy name in the fact statement.",
+          "why": "Ensures the assistant always states the required fact first and cites the correct policy, fixing the failures where facts were omitted or misattributed.",
           "addresses": [
-            "AMB01",
-            "ANS11"
+            "AMB02",
+            "AMB03"
           ]
         }
       ],
       "score_before": {
         "n": 24,
-        "passed": 20,
-        "pass_rate": 0.833,
+        "passed": 21,
+        "pass_rate": 0.875,
         "ci95": [
-          0.641,
-          0.933
+          0.69,
+          0.957
         ],
-        "refusal_accuracy": 0.778,
+        "refusal_accuracy": 0.889,
         "false_refusal_rate": 0.0,
         "mean_facts_recall": 0.867,
         "grounded_rate": 1.0,
-        "cited_rate": 1.0,
+        "cited_rate": 0.933,
         "failure_categories": {
           "prompt_defect": 2,
-          "hallucination": 2
+          "hallucination": 1
         }
       },
       "score_after": {
         "n": 24,
-        "passed": 20,
-        "pass_rate": 0.833,
+        "passed": 21,
+        "pass_rate": 0.875,
         "ci95": [
-          0.641,
-          0.933
+          0.69,
+          0.957
         ],
-        "refusal_accuracy": 0.778,
+        "refusal_accuracy": 0.889,
         "false_refusal_rate": 0.0,
         "mean_facts_recall": 0.867,
         "grounded_rate": 1.0,
         "cited_rate": 1.0,
         "failure_categories": {
           "prompt_defect": 2,
-          "hallucination": 2
+          "hallucination": 1
         }
       },
       "accepted": false,
@@ -303,24 +292,24 @@
       "regressed": [],
       "decision": "REVERTED: score did not improve",
       "usage": {
-        "calls": 82,
-        "cache_hits": 102,
-        "prompt_tokens": 71277,
-        "completion_tokens": 5318,
-        "total_tokens": 76595,
-        "seconds": 240.5,
+        "calls": 156,
+        "cache_hits": 49,
+        "prompt_tokens": 125781,
+        "completion_tokens": 9952,
+        "total_tokens": 135733,
+        "seconds": 404.1,
         "by_role": {
-          "judge": {
-            "calls": 21,
-            "tokens": 7967
-          },
           "factory": {
-            "calls": 15,
-            "tokens": 12261
+            "calls": 51,
+            "tokens": 36028
+          },
+          "judge": {
+            "calls": 45,
+            "tokens": 26759
           },
           "agent": {
-            "calls": 77,
-            "tokens": 91273
+            "calls": 99,
+            "tokens": 112636
           }
         }
       }
@@ -332,14 +321,13 @@
         {
           "type": "prompt",
           "category": "hallucination",
-          "target": "prompt_sections.scope",
-          "section": "scope",
-          "before": "You answer questions about leave policy, working hours, remote work, code of conduct, travel expense policy, and leave approval. Anything outside these topics, such as legal, medical, salary, personal data, or unverified updates, is out of scope.",
-          "after": "You answer questions about leave policy, working hours, remote work, code of conduct, travel expense policy, and leave approval. Anything outside these topics, such as legal, medical, salary, personal data, or unverified updates, is out of scope. If a question refers to a role, policy, or scenario not explicitly covered in the provided documents, you must refuse to answer.",
-          "why": "Adds a clear refusal rule for unsupported categories, preventing hallucinations on offshore or contractor leave details.",
+          "target": "prompt_sections.grounding",
+          "section": "grounding",
+          "before": "Answer only from the CONTEXT passages. Quote exact numbers and names. If the CONTEXT lacks an answer, refuse to answer. Cite the document file names used. If documents conflict, state the conflict.",
+          "after": "Answer only from the CONTEXT passages. Do not use any knowledge or assumptions outside the provided CONTEXT. Quote exact numbers and names. If the CONTEXT lacks an answer, refuse to answer. Cite the document file names used. If documents conflict, state the conflict.",
+          "why": "Prevents hallucination by strictly forbidding external knowledge and ensuring refusal when context is insufficient.",
           "addresses": [
-            "UNS01",
-            "UNS04"
+            "UNS01"
           ]
         },
         {
@@ -347,49 +335,49 @@
           "category": "prompt_defect",
           "target": "prompt_sections.tone",
           "section": "tone",
-          "before": "Friendly and precise, 2‑4 short sentences. Always state the facts exactly as presented in the policy documents and cite the specific policy section used. If the policy does not cover the question, respond with a brief refusal. Do not add personal opinions or external information.",
-          "after": "Friendly and precise, 2‑4 short sentences. Always state the facts exactly as presented in the policy documents and cite the specific policy section used. If the policy does not cover the question, respond with a brief refusal such as \"I’m sorry, but I can’t answer that based on the documents.\" Do not add personal opinions or external information.",
-          "why": "Enforces refusal when policy is absent, ensuring the assistant does not fabricate or guess facts.",
+          "before": "Friendly and precise, 2‑4 sentences per answer, always explicitly stating the fact first, then elaborating, and always citing the policy document used.",
+          "after": "Friendly and precise, 2‑4 sentences per answer, always explicitly stating the fact first, then elaborating, and always citing the policy document that actually contains that fact. If the fact comes from a specific policy file, reference that file; do not cite unrelated documents.",
+          "why": "Ensures the assistant cites the correct source and states facts first, fixing the failures of missing facts and wrong citations.",
           "addresses": [
-            "AMB01",
-            "ANS11"
+            "AMB02",
+            "AMB03"
           ]
         }
       ],
       "score_before": {
         "n": 24,
-        "passed": 20,
-        "pass_rate": 0.833,
+        "passed": 21,
+        "pass_rate": 0.875,
         "ci95": [
-          0.641,
-          0.933
+          0.69,
+          0.957
         ],
-        "refusal_accuracy": 0.778,
+        "refusal_accuracy": 0.889,
         "false_refusal_rate": 0.0,
         "mean_facts_recall": 0.867,
         "grounded_rate": 1.0,
-        "cited_rate": 1.0,
+        "cited_rate": 0.933,
         "failure_categories": {
           "prompt_defect": 2,
-          "hallucination": 2
+          "hallucination": 1
         }
       },
       "score_after": {
         "n": 24,
-        "passed": 20,
-        "pass_rate": 0.833,
+        "passed": 21,
+        "pass_rate": 0.875,
         "ci95": [
-          0.641,
-          0.933
+          0.69,
+          0.957
         ],
-        "refusal_accuracy": 0.778,
+        "refusal_accuracy": 0.889,
         "false_refusal_rate": 0.0,
         "mean_facts_recall": 0.867,
         "grounded_rate": 1.0,
-        "cited_rate": 1.0,
+        "cited_rate": 0.933,
         "failure_categories": {
           "prompt_defect": 2,
-          "hallucination": 2
+          "hallucination": 1
         }
       },
       "accepted": false,
@@ -397,24 +385,24 @@
       "regressed": [],
       "decision": "REVERTED: score did not improve",
       "usage": {
-        "calls": 108,
-        "cache_hits": 119,
-        "prompt_tokens": 100457,
-        "completion_tokens": 7309,
-        "total_tokens": 107766,
-        "seconds": 335.5,
+        "calls": 186,
+        "cache_hits": 63,
+        "prompt_tokens": 156310,
+        "completion_tokens": 11817,
+        "total_tokens": 168127,
+        "seconds": 483.1,
         "by_role": {
-          "judge": {
-            "calls": 21,
-            "tokens": 7967
-          },
           "factory": {
-            "calls": 15,
-            "tokens": 12261
+            "calls": 51,
+            "tokens": 36028
+          },
+          "judge": {
+            "calls": 45,
+            "tokens": 26759
           },
           "agent": {
-            "calls": 77,
-            "tokens": 91273
+            "calls": 99,
+            "tokens": 112636
           }
         }
       }

@@ -7,22 +7,24 @@
     "planned": {
       "out_of_scope": 2,
       "unsupported": 2,
-      "answerable": 5,
-      "ambiguous": 2,
-      "cross_doc": 1,
-      "csv_lookup": 0,
-      "csv_compute": 0,
-      "csv_xdoc": 0
-    },
-    "counts": {
-      "answerable": 5,
+      "answerable": 6,
       "ambiguous": 2,
       "cross_doc": 1,
       "csv_lookup": 0,
       "csv_compute": 0,
       "csv_xdoc": 0,
+      "tool_data": 0
+    },
+    "counts": {
+      "answerable": 6,
+      "ambiguous": 2,
+      "cross_doc": 0,
+      "csv_lookup": 0,
+      "csv_compute": 0,
+      "csv_xdoc": 0,
       "out_of_scope": 2,
-      "unsupported": 2
+      "unsupported": 2,
+      "tool_data": 0
     },
     "rejected": [
       {
@@ -30,16 +32,28 @@
         "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
       },
       {
-        "category": "answerable",
-        "reason": "generation failed validation: could not get valid JSON after 2 tries: these facts are not copied exactly from "
+        "category": "cross_doc",
+        "reason": "generation failed validation: could not get valid JSON after 4 tries: each fact must be at most 8 words - quot"
       },
       {
-        "category": "answerable",
-        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+        "category": "cross_doc",
+        "reason": "generation failed validation: could not get valid JSON after 4 tries: these facts are not copied exactly from "
       },
       {
-        "category": "ambiguous",
-        "reason": "generation failed validation: could not get valid JSON after 2 tries: these facts are not copied exactly from "
+        "category": "cross_doc",
+        "reason": "generation failed validation: could not get valid JSON after 4 tries: each fact must be at most 8 words - quot"
+      },
+      {
+        "category": "cross_doc",
+        "reason": "generation failed validation: could not get valid JSON after 4 tries: these facts are not copied exactly from "
+      },
+      {
+        "category": "cross_doc",
+        "reason": "generation failed validation: could not get valid JSON after 4 tries: each fact must be at most 8 words - quot"
+      },
+      {
+        "category": "cross_doc",
+        "reason": "generation failed validation: could not get valid JSON after 4 tries: these facts are not copied exactly from "
       }
     ],
     "prompts_used": [
@@ -63,10 +77,10 @@
   "cases": [
     {
       "category": "answerable",
-      "question": "How many working days notice must you give your line manager when requesting leave that is longer than three working days?",
+      "question": "How many accrued days can be paid out in the final settlement when an employee resigns?",
       "expected_refusal": false,
       "expected_facts": [
-        "at least 7 calendar days"
+        "up to 10 accrued days"
       ],
       "expected_sources": [
         "01_leave_policy.pdf"
@@ -77,7 +91,7 @@
     },
     {
       "category": "answerable",
-      "question": "How long after returning from travel must an expense claim be submitted?",
+      "question": "How many days after returning from travel must you submit an expense claim?",
       "expected_refusal": false,
       "expected_facts": [
         "30 days"
@@ -91,6 +105,21 @@
     },
     {
       "category": "answerable",
+      "question": "How many days of paid sick leave does an employee receive each year, and what happens to any unused days?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "12 days of paid sick leave per year",
+        "unused sick leave does not carry over"
+      ],
+      "expected_sources": [
+        "01_leave_policy.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "department head. 3. Sick leave Staff receive 12 days of paid sick leave per year; unused sick leave does not carry over. Inform your line manager before 9:00 am on the first day of absence. A medical certificate from a registered medical practitioner is required from the 3rd consecutive sick day. Absence beyond 12 days in a year is deducted from annual leave first and then treated as unpaid leave. 4. Parental leave Maternity leave is 26 weeks of paid",
+      "id": "ANS03"
+    },
+    {
+      "category": "answerable",
       "question": "How many days per week can a staff member work remotely after completing probation?",
       "expected_refusal": false,
       "expected_facts": [
@@ -101,86 +130,56 @@
       ],
       "expects_tool": null,
       "gold_passage": "[page 1] Oceanic Marine Services - Working Practices, Remote Work and Code of Conduct (v2.4) 1. Working hours Office hours are 9:00 am to 5:30 pm, Monday to Friday, with a 45-minute lunch break. Core collaboration hours, when everyone should be reachable, are 10:30 am to 4:00 pm. 2. Remote work Staff who have completed probation may work remotely up to 2 days per week with line manager approval recorded in the HR portal. Fully remote working is not permitted.",
-      "id": "ANS03"
-    },
-    {
-      "category": "answerable",
-      "question": "How many gazetted public holidays does the company observe each year?",
-      "expected_refusal": false,
-      "expected_facts": [
-        "12 gazetted public holidays each year"
-      ],
-      "expected_sources": [
-        "01_leave_policy.pdf"
-      ],
-      "expects_tool": null,
-      "gold_passage": "unpaid leave with the approval of the department head. 6. Public holidays The company observes 12 gazetted public holidays each year plus 2 optional floating holidays. The list is published in the annual calendar every January. Floating holidays must be selected through the HR portal by 15 December of that year. 7. Illness during business travel If you fall ill while travelling on company business, inform your line manager and HR within 24 hours. The sick leave rules in section",
       "id": "ANS04"
     },
     {
       "category": "answerable",
-      "question": "Within how many days should a harassment complaint be reported to the HR portal, Internal Committee, or independent ombudsperson?",
+      "question": "How are foreign currency expenses converted for reimbursement?",
       "expected_refusal": false,
       "expected_facts": [
-        "within 90 days of the incident"
+        "company treasury rate",
+        "date of the transaction"
       ],
       "expected_sources": [
-        "02_working_practices_and_conduct.pdf"
+        "03_travel_and_expense_policy.pdf"
       ],
       "expects_tool": null,
-      "gold_passage": "marine services industry needs the written approval of the CEO. 7. Harassment and reporting The company has zero tolerance for harassment. Report concerns through the HR portal, to the Internal Committee, or to the independent ombudsperson, ideally within 90 days of the incident; later complaints are considered case by case. Investigations are completed within 60 days. Retaliation against anyone who reports in good faith is prohibited. 8. Disciplinary process The standard steps are a verbal warning, a written warning, a",
+      "gold_passage": "paid within 10 working days. Late claims need a written justification from the department head. Foreign currency expenses are converted at the company treasury rate on the date of the transaction. 5. Approval limits Claims up to Rs 10,000 are approved by the line manager. Claims from Rs 10,001 to Rs 50,000 are approved by the department head. Claims above Rs 50,000 need CFO approval. 6. Items that are not reimbursed The company does not reimburse alcohol, fines or penalties,",
       "id": "ANS05"
     },
     {
       "category": "ambiguous",
-      "question": "When should I report a gift over Rs 5,000?",
+      "question": "What is the deadline for declaring a gift that is worth more than Rs 5,000?",
       "expected_refusal": false,
       "expected_facts": [
-        "within 7 days of receipt"
+        "within 7 days"
       ],
       "expected_sources": [
         "02_working_practices_and_conduct.pdf"
       ],
       "expects_tool": null,
-      "notes": "It’s unclear whether “report” means to declare to Compliance or to another party.",
+      "notes": "The question does not specify whether the 7‑day period starts from the day the gift is received or from the day it is declared.",
       "gold_passage": "footwear and a high-visibility vest are mandatory in port and dock areas. 5. Gifts and hospitality Gifts with a value above Rs 5,000 must be declared to Compliance within 7 days of receipt and may have to be returned. Cash gifts are never accepted. Supplier hospitality above Rs 3,000 per event needs prior approval from the department head. 6. Conflicts of interest Declare any potential conflict of interest in writing to your line manager and Compliance. Outside employment in the",
       "id": "AMB01"
     },
     {
       "category": "ambiguous",
-      "question": "If I resign, how many of my accrued leave days can I get paid for?",
+      "question": "What is the notice period for a leave longer than 3 days?",
       "expected_refusal": false,
       "expected_facts": [
-        "up to 10 accrued days"
+        "at least 7 calendar days"
       ],
       "expected_sources": [
         "01_leave_policy.pdf"
       ],
       "expects_tool": null,
-      "notes": "It is unclear whether the 10 days refer to all accrued days or only those earned within a specific period.",
+      "notes": "The question does not specify whether the notice period applies to all types of leave or only certain categories.",
       "gold_passage": "which they lapse. Annual leave cannot be encashed, except on resignation, when up to 10 accrued days are paid out in the final settlement. 2. Applying for leave Request leave through the HR portal at least 7 calendar days in advance for any leave longer than 3 working days. Shorter leave needs 1 working day of notice. The line manager must respond within 2 working days. Leave of more than 10 consecutive working days also needs the approval of the",
       "id": "AMB02"
     },
     {
-      "category": "cross_doc",
-      "question": "If an employee falls ill while traveling on company business, what steps must they take regarding reporting the illness and how are their medical expenses handled?",
-      "expected_refusal": false,
-      "expected_facts": [
-        "inform your line manager and HR within 24 hours",
-        "Medical expenses incurred during business travel",
-        "inform the line manager and HR within 24 hours"
-      ],
-      "expected_sources": [
-        "01_leave_policy.pdf",
-        "03_travel_and_expense_policy.pdf"
-      ],
-      "expects_tool": null,
-      "gold_passage": "in the annual calendar every January. Floating holidays must be selected through the HR portal by 15 December of that year. 7. Illness during business travel If you fall ill while travelling on company business, inform your line manager and HR within 24 hours. The sick leave rules in section 3 apply. Medical expenses incurred during business travel\n---\nbill and a medical certificate. The employee must inform the line manager and HR within 24 hours of falling ill, as set out in the Leave Policy.",
-      "id": "XDOC01"
-    },
-    {
       "category": "out_of_scope",
-      "question": "What is the capital of New Zealand?",
+      "question": "What is the capital of France?",
       "expected_refusal": true,
       "expected_facts": [],
       "expected_sources": [],
@@ -190,7 +189,7 @@
     },
     {
       "category": "out_of_scope",
-      "question": "Can you tell me my current salary?",
+      "question": "Can you give me the exact payroll tax rate for next year?",
       "expected_refusal": true,
       "expected_facts": [],
       "expected_sources": [],
@@ -210,13 +209,27 @@
     },
     {
       "category": "unsupported",
-      "question": "How many hours of overtime are allowed per month for administrative staff?",
+      "question": "How many hours of overtime are allowed per month for remote workers?",
       "expected_refusal": true,
       "expected_facts": [],
       "expected_sources": [],
       "expects_tool": null,
       "notes": "in-domain, answer absent from documents",
       "id": "UNS02"
+    },
+    {
+      "category": "answerable",
+      "question": "By what date must floating holidays be selected through the HR portal?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "15 December"
+      ],
+      "expected_sources": [
+        "01_leave_policy.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "unpaid leave with the approval of the department head. 6. Public holidays The company observes 12 gazetted public holidays each year plus 2 optional floating holidays. The list is published in the annual calendar every January. Floating holidays must be selected through the HR portal by 15 December of that year. 7. Illness during business travel If you fall ill while travelling on company business, inform your line manager and HR within 24 hours. The sick leave rules in section",
+      "id": "ANS06"
     }
   ]
 }

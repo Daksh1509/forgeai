@@ -21,15 +21,9 @@ PRICE_COL = re.compile(r"price|cost|rate|amount|fee", re.I)
 
 
 def _solver_agrees(facts: list[str], answer: str) -> bool:
-    """Numbers are decisive; other facts need to be stated. Used to check the generated ground truth."""
-    for f in facts:
-        nums = numbers_in(f)
-        if nums:
-            if not all(any(num_close(x, n) for x in numbers_in(answer)) for n in nums):
-                return False
-        elif not fact_in_text(f, answer):
-            return False
-    return True
+    """A fact is only a valid test if a CONCISE correct answer states it, judged exactly like the real judge does
+    (numbers decisive). This drops mis-specified facts and facts that bundle conditions no short answer restates."""
+    return all(fact_in_text(f, answer) for f in facts)
 
 
 class Gen:
@@ -300,7 +294,27 @@ def related_partner(rt: Retriever, a: Chunk):
     return best if best_n >= MIN_SHARED else None
 
 
-def gen_csv_xdoc(g: Gen, doc: Document, text_chunks: list[Chunk], n: int):
+_ID_LINE = re.compile(r"^[A-Z]{1,4}[- ]?\d{1,5}\b")
+
+
+def id_section(text_docs: list[Document], sid: str):
+    """Exact section of a document that starts with a line beginning with `sid` (e.g. 'S04 - Fujairah ...') and
+    runs to the next id line. Chunks can straddle two suppliers; this cannot. Returns (doc name, text) or None."""
+    for d in text_docs:
+        lines = [x.strip() for x in d.text.split("\n")]
+        for i, line in enumerate(lines):
+            if re.match(rf"^{re.escape(sid)}\b", line):
+                body = [line]
+                for nxt in lines[i + 1:]:
+                    if _ID_LINE.match(nxt) and not nxt.startswith(sid):
+                        break
+                    if nxt and not nxt.startswith("[page"):
+                        body.append(nxt)
+                return d.name, " ".join(body)
+    return None
+
+
+def gen_csv_xdoc(g: Gen, doc: Document, text_docs: list[Document], n: int):
     """Catalogue row -> its supplier (id read from the table by code) -> that supplier's terms in a PDF."""
     sup_col = next((c for c in doc.columns if re.search(r"supplier|vendor", c, re.I)), None)
     if not sup_col or n <= 0:
@@ -314,9 +328,10 @@ def gen_csv_xdoc(g: Gen, doc: Document, text_chunks: list[Chunk], n: int):
         if made >= n:
             break
         sid = str(r.get(sup_col, "")).strip()
-        passage = next((c for c in text_chunks if re.search(rf"\b{re.escape(sid)}\b", c.text)), None) if sid else None
-        if not passage:
+        found = id_section(text_docs, sid) if sid else None
+        if not found:
             continue
+        passage = Chunk(f"{found[0]}#{sid}", found[0], found[1])
 
         def v(o):
             q, f = str(o.get("question", "")), str(o.get("fact", "")).strip()
@@ -334,7 +349,7 @@ def gen_csv_xdoc(g: Gen, doc: Document, text_chunks: list[Chunk], n: int):
             g.reject("csv_xdoc", f"generation failed validation: {str(e)[:80]}")
             continue
         if g.add({"category": "csv_xdoc", "question": o["question"].strip(), "expected_refusal": False,
-                  "expected_facts": [sid, str(o["fact"]).strip()], "expected_sources": [doc.name, passage.doc],
+                  "expected_facts": [str(o["fact"]).strip()], "expected_sources": [doc.name, passage.doc],
                   "expects_tool": "csv_lookup", "notes": f"{id_col}={r[id_col]} -> {sup_col}={sid} (read from table)",
                   "gold_passage": passage.text[:500]}):
             made += 1
@@ -371,11 +386,35 @@ def plan_counts(docs: list[Document], n: int) -> dict:
     return plan
 
 
+def gen_tool_data(g: Gen, tools: list[str], docs: list[Document], rng) -> None:
+    """Cases for external-data tools. The expected value is live (today's date, a forecast), so the judge checks
+    the behaviour deterministically: the tool was called, it succeeded, and the answer reflects its result."""
+    if "current_date" in tools:
+        g.add({"category": "tool_data", "question": "What is today's date?", "expected_refusal": False,
+               "expected_facts": [], "expected_sources": [], "expects_tool": "current_date",
+               "tool_check": "current_date", "notes": "live value; checked against the tool result"})
+    if "weather_lookup" in tools:
+        places = []
+        for d in docs:
+            if d.kind == "csv":
+                col = next((c for c in d.columns if c.lower() in ("port", "city", "location", "place")), None)
+                if col:
+                    places += [str(r[col]) for r in d.rows if r.get(col)]
+        place = rng.choice(places) if places else "Rotterdam"
+        g.add({"category": "tool_data", "question": f"What is the weather forecast for {place} over the next 3 days?",
+               "expected_refusal": False, "expected_facts": [], "expected_sources": [],
+               "expects_tool": "weather_lookup", "tool_check": "weather_lookup",
+               "notes": f"live value for {place}; checked against the tool result"})
+
+
 def generate_eval_set(req: dict, docs: list[Document], llm, n_target: int = 24, seed: int = 7,
-                      solver=None) -> dict:
+                      solver=None, tools: list[str] | None = None) -> dict:
     rng = random.Random(seed)
     g = Gen(req, docs, llm, rng, solver)
-    plan = plan_counts(docs, n_target)
+    tools = [t for t in (tools or []) if t in ("current_date", "weather_lookup")]
+    gen_tool_data(g, tools, docs, rng)
+    plan = plan_counts(docs, max(n_target - len(g.cases), 1))
+    plan["tool_data"] = len(g.cases)
     passages = _passages(docs, rng)
     retriever = Retriever(chunk_documents(docs, 120, 20))
     it = iter(passages)
@@ -419,7 +458,7 @@ def generate_eval_set(req: dict, docs: list[Document], llm, n_target: int = 24, 
             csv_done = True
             for d in [d for d in docs if d.kind == "csv"]:
                 gen_csv(g, d, plan["csv_lookup"], plan["csv_compute"])
-                gen_csv_xdoc(g, d, small, plan["csv_xdoc"])
+                gen_csv_xdoc(g, d, [x for x in docs if x.kind != "csv"], plan["csv_xdoc"])
         if need("out_of_scope") > 0:
             gen_out_of_scope(g, g.count("out_of_scope") + need("out_of_scope"))
         if need("unsupported") > 0:
@@ -435,7 +474,8 @@ def generate_eval_set(req: dict, docs: list[Document], llm, n_target: int = 24, 
             wi += 1
 
     prefix = {"answerable": "ANS", "ambiguous": "AMB", "cross_doc": "XDOC", "csv_lookup": "CSVL",
-              "csv_compute": "CSVC", "csv_xdoc": "CSVX", "out_of_scope": "OOS", "unsupported": "UNS"}
+              "csv_compute": "CSVC", "csv_xdoc": "CSVX", "out_of_scope": "OOS", "unsupported": "UNS",
+              "tool_data": "TOOL"}
     seen: dict[str, int] = {}
     for c in g.cases:
         seen[c["category"]] = seen.get(c["category"], 0) + 1

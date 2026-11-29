@@ -1,0 +1,881 @@
+{
+  "meta": {
+    "model": "openai/gpt-oss-20b",
+    "seed": 7,
+    "n_cases": 7,
+    "below_minimum": true,
+    "planned": {
+      "out_of_scope": 3,
+      "unsupported": 3,
+      "answerable": 24,
+      "ambiguous": 2,
+      "cross_doc": 2,
+      "csv_lookup": 3,
+      "csv_compute": 2,
+      "csv_xdoc": 2,
+      "tool_data": 0
+    },
+    "counts": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "cross_doc": 0,
+      "csv_lookup": 3,
+      "csv_compute": 2,
+      "csv_xdoc": 2,
+      "out_of_scope": 0,
+      "unsupported": 0,
+      "tool_data": 0
+    },
+    "rejected": [
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 4 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 4 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 4 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "cross_doc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv",
+        "reason": "LLM phrasing failed validation; used template"
+      },
+      {
+        "category": "csv",
+        "reason": "LLM phrasing failed validation; used template"
+      },
+      {
+        "category": "csv",
+        "reason": "LLM phrasing failed validation; used template"
+      },
+      {
+        "category": "csv",
+        "reason": "LLM phrasing failed validation; used template"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 4 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "csv_xdoc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "out_of_scope",
+        "reason": "generation failed: RATE LIMIT on openai/gpt-oss-20b: retry in 4 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "unsupported",
+        "reason": "generation failed: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "cross_doc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "out_of_scope",
+        "reason": "generation failed: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "unsupported",
+        "reason": "generation failed: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "cross_doc",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "out_of_scope",
+        "reason": "generation failed: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "unsupported",
+        "reason": "generation failed: RATE LIMIT on openai/gpt-oss-20b: retry in 6 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 4 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 4 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: RATE LIMIT on openai/gpt-oss-20b: retry in 5 min (daily token quota?). {\"error\":"
+      }
+    ],
+    "prompts_used": [
+      "evalgen_ambiguous.md",
+      "evalgen_answerable.md",
+      "evalgen_crossdoc.md",
+      "evalgen_csv_phrase.md",
+      "evalgen_csv_xdoc.md",
+      "evalgen_outofscope.md",
+      "evalgen_solve.md",
+      "evalgen_unsupported.md",
+      "evalgen_verify_unanswerable.md"
+    ],
+    "validation": [
+      "expected facts are verbatim substrings of the source passage",
+      "a second model re-answers each factual case from the passage alone; cases whose expected facts it cannot reproduce are dropped",
+      "unanswerable questions re-verified against retrieved passages by a 2nd call",
+      "CSV expected values read / computed from the table by code"
+    ]
+  },
+  "cases": [
+    {
+      "category": "csv_lookup",
+      "question": "What is the unit_price_usd for SP-1011?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "878.77"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expects_tool": "csv_lookup",
+      "notes": "part_id=SP-1011, column=unit_price_usd",
+      "id": "CSVL01"
+    },
+    {
+      "category": "csv_lookup",
+      "question": "What is the stock_qty for SP-1031 (Fixed CO2 bottle 45kg refill)?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "7"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expects_tool": "csv_lookup",
+      "notes": "part_id=SP-1031, column=stock_qty",
+      "id": "CSVL02"
+    },
+    {
+      "category": "csv_lookup",
+      "question": "What is the vessel_class for SP-1002 (Fuel injector nozzle 7S60)?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "Bulk"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expects_tool": "csv_lookup",
+      "notes": "part_id=SP-1002, column=vessel_class",
+      "id": "CSVL03"
+    },
+    {
+      "category": "csv_compute",
+      "question": "What is the total cost of 20 units of SP-1048 (Smoke detector head)?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "1040.60"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expects_tool": "calculator",
+      "notes": "20 x 52.03 (computed by code)",
+      "id": "CSVC01"
+    },
+    {
+      "category": "csv_compute",
+      "question": "What is the total cost of 8 units of SP-1013 (Bilge pump motor 7.5kW)?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "11662.80"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expects_tool": "calculator",
+      "notes": "8 x 1457.85 (computed by code)",
+      "id": "CSVC02"
+    },
+    {
+      "category": "csv_xdoc",
+      "question": "What are the payment terms for part SP-1013 Bilge pump motor 7.5kW?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "Net 30 days"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_terms.pdf"
+      ],
+      "expects_tool": "csv_lookup",
+      "notes": "part_id=SP-1013 -> supplier_id=S04 (read from table)",
+      "gold_passage": "S04 - Fujairah Marine Supplies LLC (UAE) Payment terms are Net 30 days. A single discount tier of 5% applies to a purchase order of US$8,000 or more. Freight is CIF to the port of delivery. The expedite fee is 25% of the line value. Warranty is 12 months. Returns are accepted within 21 days with a 12% restocking fee.",
+      "id": "CSVX01"
+    },
+    {
+      "category": "csv_xdoc",
+      "question": "What is the warranty period for SP-1009, the centrifugal pump seal kit?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "12 months"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_terms.pdf"
+      ],
+      "expects_tool": "csv_lookup",
+      "notes": "part_id=SP-1009 -> supplier_id=S04 (read from table)",
+      "gold_passage": "S04 - Fujairah Marine Supplies LLC (UAE) Payment terms are Net 30 days. A single discount tier of 5% applies to a purchase order of US$8,000 or more. Freight is CIF to the port of delivery. The expedite fee is 25% of the line value. Warranty is 12 months. Returns are accepted within 21 days with a 12% restocking fee.",
+      "id": "CSVX02"
+    }
+  ]
+}
