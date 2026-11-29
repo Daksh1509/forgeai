@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import mimetypes
 import re
 import threading
@@ -27,6 +28,11 @@ STATIC = Path(__file__).parent / "static"
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$")
 ALLOWED_EXT = {".pdf", ".txt", ".md", ".csv"}
 MAX_UPLOAD = 25 * 1024 * 1024
+
+def readonly() -> bool:
+    """Hosted demo mode (FORGE_READONLY=1): browse the committed runs only; no model calls, no uploads, no keys."""
+    return os.environ.get("FORGE_READONLY") == "1"
+
 
 JOBS: dict[str, dict] = {}
 AGENTS: dict[str, object] = {}
@@ -254,6 +260,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = unquote(urlparse(self.path).path)
+        if path == "/api/config":
+            return self._json({"readonly": readonly()})
         if path == "/api/runs":
             return self._json(list_runs())
         m = re.fullmatch(r"/api/runs/([^/]+)", path)
@@ -281,6 +289,9 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             return self._json({"error": "bad json"}, 400)
         path = urlparse(self.path).path
+        if readonly() and (path in ("/api/chat", "/api/start") or path.endswith("/answer")):
+            return self._json({"error": "This hosted copy is read-only: it has no model and no keys. "
+                                        "Run ForgeAI locally to build and chat."}, 403)
         if path == "/api/chat":
             return self._json(chat(str(body.get("run", "")), str(body.get("question", ""))[:2000],
                                    body.get("history") or []))
@@ -293,10 +304,11 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"error": "not found"}, 404)
 
 
-def serve(port: int = 8765, open_browser: bool = True):
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    url = f"http://127.0.0.1:{port}"
-    print(f"ForgeAI UI on {url}  (Ctrl+C to stop)")
+def serve(port: int = 8765, open_browser: bool = True, host: str | None = None):
+    host = host or os.environ.get("FORGE_HOST", "127.0.0.1")
+    httpd = ThreadingHTTPServer((host, port), Handler)
+    url = f"http://{'127.0.0.1' if host == '0.0.0.0' else host}:{port}"
+    print(f"ForgeAI UI on {url}  (Ctrl+C to stop)" + ("  [read-only]" if readonly() else ""))
     if open_browser:
         import webbrowser
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()

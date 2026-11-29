@@ -1,27 +1,107 @@
-# ForgeAI - the agent that builds agents
+<div align="center">
 
+# ForgeAI
 
-ForgeAI takes **a one-paragraph brief and a folder of documents** and produces a **tested, grounded chat agent**:
-a requirements doc, a groundability verdict, an agent definition, a generated and validated eval set, an
-independent judge, a critic/optimizer loop that fixes the agent in logged, targeted steps, and an honest report.
+### The agent that builds agents, and tells you where it fails.
 
+Give it **a one-paragraph brief and a folder of documents**. It returns a **tested, grounded chat agent**
+plus an honest report whose headline number comes from questions it never used for fixing.
+
+**[Demo video](VIDEO_LINK)** &nbsp;|&nbsp; **[Live demo (read-only)](LIVE_LINK)** &nbsp;|&nbsp; **[Latest report: runs/port/REPORT.md](runs/port/REPORT.md)**
+
+![Edition front page](assets/screenshots/02-edition-front.jpg)
+
+</div>
+
+## At a glance
+
+| | |
+|---|---|
+| **Input** | a brief (plain text) + documents (PDF, TXT, CSV) |
+| **Output** | requirements, groundability verdict, agent definition, validated eval set, judged results, a logged repair loop, `REPORT.md` |
+| **Agent under test** | `qwen2.5:3b`, local via Ollama (deliberately small, so failures are visible) |
+| **Factory / judge** | `openai/gpt-oss-20b` / `qwen/qwen3.8-27b` on Groq, a different family from the agent |
+| **Headline metric** | held-out pass rate on a fresh eval set (new seed), never used for fixing |
+| **Tests** | 53 offline tests, no network or models needed |
+
+## Results on three domains
+
+| Run | Domain | First draft | After repair (tuned on it) | **Held-out (unseen)** |
+|---|---|---|---|---|
+| `runs/hr` | HR policies, 3 PDFs | 83% | 88% | **83%** (10/12) |
+| `runs/spares` | Ship spares, CSV + supplier PDFs | 79% | 92% | **75%** (9/12) |
+| `runs/port` | Port calls, CSV + live weather and date tools | 92% | 100% | **100%** (12/12) |
+
+The middle column is what the optimizer was allowed to see. The right column is the one to trust. With 12 questions the
+95% intervals are wide (for example 12/12 is 76-100%), and the report says so.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[/"Brief + documents"/] --> B["1. Intake interview<br/>max 5 questions, or --unattended assumptions"]
+    B --> R[("requirements.yaml")]
+    R --> C{"2. Groundability guard<br/>BM25 lexical gate + LLM verdict<br/>action detector, tool-served topics"}
+    C -- "blocked" --> X[/"Stop: say what is missing"/]
+    C -- "ok / degraded" --> D["3. Generator<br/>prompt sections, retrieval params,<br/>tools, output contract"]
+    D --> AG[("agent.yaml")]
+    D --> E["4. Eval-set generator<br/>verbatim facts, solver re-check,<br/>CSV values computed by code"]
+    E --> ES[("eval_set.json, 20+ cases")]
+    AG --> F["5. Judge<br/>deterministic checks first,<br/>pointwise LLM for the remainder"]
+    ES --> F
+    F --> G{"6. Critic / optimizer<br/>max 3 rounds"}
+    G -- "pass count strictly improves" --> K["Keep change"]
+    G -- "otherwise" --> V["Revert and log"]
+    K --> F
+    V --> F
+    G --> H["7. Held-out check<br/>fresh set, new seed"]
+    H --> O[/"REPORT.md + run folder"/]
+    O --> U["Chat with the agent<br/>CLI or web UI"]
 ```
-brief + documents
-   |
-   v
-[1] intake interview (<=5 questions) --> requirements.yaml
-[2] groundability guard              --> can the documents support this brief? (ok / degraded / blocked)
-[3] generator                        --> agent.yaml (prompt sections, retrieval params, tools, output contract)
-[4] eval-set generator               --> eval_set.json (>=20 validated cases)
-[5] judge   --> verdicts + failure classes  \
-[6] critic/optimizer (max 3 iterations)     / targeted, logged fixes; a change is kept only if the score improves
-[7] held-out check + REPORT.md
-   |
-   v
-python -m forge chat --agent runs/<x>/agent.yaml --docs runs/<x>/documents
+
+Everything is written to the run folder, so every decision can be audited afterwards.
+
+### Where code overrules the LLM
+
+```mermaid
+flowchart LR
+    subgraph LLM["LLM proposes"]
+      l1["groundability verdict"]
+      l2["tool list"]
+      l3["eval questions"]
+      l4["judge verdict"]
+      l5["prompt patch"]
+    end
+    subgraph CODE["Code decides"]
+      c1["BM25 gate, action regex"]
+      c2["keyword + document check"]
+      c3["verbatim substring, solver re-answer, computed CSV values"]
+      c4["fact match, number check, evidence quote must exist"]
+      c5["leak guards, keep only if score improves"]
+    end
+    l1 --> c1
+    l2 --> c2
+    l3 --> c3
+    l4 --> c4
+    l5 --> c5
 ```
 
-Everything the factory does is written to the run folder, so each run can be audited after the fact.
+## The web UI
+
+Every run is an **edition**: the held-out number first, then seven tabs you can deep-link to.
+
+| | |
+|---|---|
+| ![Newsstand](assets/screenshots/01-newsstand.jpg) | ![Guard](assets/screenshots/03-guard.jpg) |
+| **Newsstand.** Every run with its held-out score. | **Guard.** What the documents can and cannot support, and the refused actions. |
+| ![Instruments](assets/screenshots/04-instruments.jpg) | ![Repair loop](assets/screenshots/05-repair-loop.jpg) |
+| **Instruments.** Which tools were chosen and why. | **Repair loop.** Kept and reverted changes, with the held-out line. |
+| ![Examination](assets/screenshots/06-examination.jpg) | ![Corrections](assets/screenshots/07-corrections.jpg) |
+| **Examination.** Every case, the answer, the evidence and the tool call. | **Corrections.** What still fails, stated plainly. |
+
+The UI also chats with any generated agent (retrieved passages, citations, tool calls) and can commission a new run from
+uploaded documents with a live ticker and an interactive interview. Standard library only; it reads the same files the
+CLI writes.
 
 ## Quick start (Windows or Linux)
 
@@ -30,22 +110,11 @@ pip install -r requirements.txt
 cp .env.example .env            # add GROQ_API_KEY; .env is git-ignored
 ollama pull qwen2.5:3b          # the small local model that is the agent under test
 python -m forge ping            # checks the three model roles
+python -m forge ui              # http://127.0.0.1:8765
 python -m forge run --brief demos/hr/brief.txt --docs demos/hr/documents --out runs/hr --answers demos/hr/answers.yaml
 python -m forge chat --agent runs/hr/agent.yaml --docs runs/hr/documents
-python -m pytest -q             # offline test-suite, no network or models needed
+python -m pytest -q             # offline test-suite
 ```
-
-### Web UI
-
-```bash
-python -m forge ui          # http://127.0.0.1:8765, standard library only, localhost only
-```
-
-A newspaper-style front end over the run artifacts: every run is an "edition" with the held-out score first and seven
-tabs (brief, groundability guard, tools, repair loop, every eval case with its evidence, remaining failures, models and
-cost). It also chats with any generated agent (showing retrieved passages, citations and tool calls), and can commission
-a new run from uploaded documents with a live progress ticker and an interactive interview. It reads the same files the
-CLI writes; nothing is hidden behind it.
 
 ### Running an unseen brief (the review scenario)
 
@@ -56,8 +125,9 @@ python -m forge run --brief "<one paragraph>" --docs <folder> --out runs/unseen 
 `--unattended` answers the clarifying questions by stated assumption (recorded in `intake_qa.json` and the
 report) instead of waiting for a human. Useful flags: `--cases 12 --holdout 0` for a faster run,
 `--checkpoint` to pause so a person can edit `requirements.yaml`, `--token-budget N` to cap spend, and
-`python -m forge eval` to re-run a saved eval set against an agent (regression mode).
-Set `FORGE_CACHE=0` to disable the on-disk response cache for a fully live run.
+`python -m forge eval` to re-run a saved eval set against an agent. Set `FORGE_CACHE=0` for a fully live run.
+If a model hits its daily quota the factory fails over along a configured chain and, if all are exhausted, aborts
+loudly (`ABORTED.txt`, exit code 3) instead of reporting a degraded score.
 
 ## Models
 
@@ -130,10 +200,8 @@ lists the change log (including reverted changes), remaining failures with expla
 |---|---|---|---|
 | `runs/hr` | HR policy assistant over 3 PDFs | none | Pure retrieval; refusals and groundability |
 | `runs/spares` | Ship-spares procurement over a CSV catalogue + supplier PDFs | `csv_lookup`, `calculator` | The brief also asks to *place orders*: the guard flags that as an unsupported action |
-| `runs/port` | Port-call planning with live date and weather | `csv_lookup`, `current_date`, `weather_lookup` | Run cold, unattended, as a rehearsal for the unseen brief |
-| `demos/unseen_it` | IT helpdesk over two policy PDFs and a laptop CSV | chosen by the factory | Brief and documents only: a fourth domain kept for the on-camera cold run |
-
-Scores are in each run's `REPORT.md` (headline = held-out).
+| `runs/port` | Port-call planning with live date and weather | `csv_lookup`, `current_date`, `weather_lookup` | Run cold and unattended as a rehearsal for the unseen brief |
+| `demos/unseen_it` | IT helpdesk over two policy PDFs and a laptop CSV | chosen by the factory | Brief and documents only: the cold run shown in the video |
 
 ## Limitations (stated plainly)
 
@@ -155,6 +223,6 @@ forge/            the factory (config, llm, docs, retrieval, tools, intake, grou
 demos/            briefs, interview answers and documents for the three demos
 runs/             committed artifacts of the demo runs
 scripts/          builds the synthetic demo documents (needs reportlab)
-forge/ui/      the web UI (standard-library server + static front end)
-tests/            52 offline tests (mock LLM), including regression tests for every bug found on real runs
+forge/ui/         the web UI (standard-library server + static front end)
+tests/            53 offline tests (mock LLM), including regression tests for every bug found on real runs
 ```

@@ -22,6 +22,7 @@ def main(argv=None):
     u = sub.add_parser("ui", help="open the web UI over the run artifacts (http://127.0.0.1:8765)")
     u.add_argument("--port", type=int, default=8765)
     u.add_argument("--no-browser", action="store_true")
+    u.add_argument("--host", default=None, help="bind address (default 127.0.0.1; use 0.0.0.0 inside a container)")
     sub.add_parser("ping", help="send one test prompt to each role's model")
     r = sub.add_parser("run", help="run the whole factory on a brief + document folder")
     r.add_argument("--brief", required=True, help="brief text, or path to a .txt file")
@@ -54,7 +55,7 @@ def main(argv=None):
             print(llm.chat([{"role": "user", "content": "Reply with the single word: pong"}], max_tokens=10))
     elif a.cmd == "ui":
         from .ui.server import serve
-        serve(a.port, not a.no_browser)
+        serve(a.port, not a.no_browser, a.host)
     elif a.cmd == "run":
         from pathlib import Path
         import yaml

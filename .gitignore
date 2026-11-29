@@ -8,3 +8,4 @@ __pycache__/
 
 runs/*/ABORTED.txt
 docs/
+space_build/

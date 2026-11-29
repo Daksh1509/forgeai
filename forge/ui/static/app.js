@@ -1,6 +1,7 @@
 /* ForgeAI UI. No framework, no innerHTML: every string from the pipeline or a model goes in as text. */
 "use strict";
 const app = document.getElementById("app");
+let RO = false;   // hosted read-only mode: no chat, no commissioning
 
 function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -53,7 +54,7 @@ async function viewHome() {
       r.tools.length ? r.tools.map(t => h("span", { class: "chip" }, t)) : h("span", { class: "chip" }, "pure retrieval"),
       r.status && r.status !== "ok" ? h("span", { class: "chip red" }, `guard: ${r.status}`) : null);
   });
-  cards.push(h("a", { class: "card new", href: "#/new" }, h("div", { class: "plus" }, "+"), h("h3", {}, "Commission a new edition"),
+  if (!RO) cards.push(h("a", { class: "card new", href: "#/new" }, h("div", { class: "plus" }, "+"), h("h3", {}, "Commission a new edition"),
     h("p", { style: "color:inherit;opacity:.8" }, "Give it a brief and a folder of documents. It builds, tests and repairs an agent.")));
   app.replaceChildren(
     h("p", { class: "kicker" }, "Today's editions"),
@@ -64,16 +65,16 @@ async function viewHome() {
 
 /* ------------------------------------------------------------------ an edition */
 function loopChart(history, hold) {
-  const W = 680, H = 250, L = 46, R = 20, T = 20, B = 40;
-  const n = history.length, X = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)), Y = v => T + (1 - v) * (H - T - B);
+  const W = 680, H = 300, L = 56, R = 24, T = 34, B = 44, PAD = 36;
+  const n = history.length, X = i => L + PAD + (n === 1 ? 0 : i * (W - L - R - 2 * PAD) / (n - 1)), Y = v => T + (1 - v) * (H - T - B);
   const svg = s("svg", { class: "loop-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Pass rate per optimizer round" });
   [0, .25, .5, .75, 1].forEach(v => {
     svg.append(s("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "#151412", "stroke-width": v === 0 ? 2 : .5, opacity: v === 0 ? 1 : .35 }));
-    svg.append(s("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, "font-weight": 700 }, Math.round(v * 100)));
+    svg.append(s("text", { x: L - 10, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, "font-weight": 700 }, Math.round(v * 100) + "%"));
   });
   if (hold) {
     svg.append(s("line", { x1: L, x2: W - R, y1: Y(hold.pass_rate), y2: Y(hold.pass_rate), stroke: "#d4271a", "stroke-width": 2, "stroke-dasharray": "7 5" }));
-    svg.append(s("text", { x: W - R, y: Y(hold.pass_rate) - 7, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "#d4271a" }, `HELD-OUT ${pct(hold.pass_rate)}%`));
+    svg.append(s("text", { x: W - R, y: Y(hold.pass_rate) + 20, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "#d4271a" }, `HELD-OUT ${pct(hold.pass_rate)}%`));
   }
   let prev = null;
   history.forEach((it, i) => {
@@ -81,7 +82,7 @@ function loopChart(history, hold) {
     if (prev) svg.append(s("line", { x1: X(prev.i), y1: Y(prev.v), x2: x, y2: y, stroke: it.accepted ? "#151412" : "#d4271a", "stroke-width": 2.5, "stroke-dasharray": it.accepted ? "" : "5 5" }));
     svg.append(s("circle", { cx: x, cy: y, r: 8, fill: it.accepted ? "#151412" : "#f8f5ec", stroke: it.accepted ? "#151412" : "#d4271a", "stroke-width": 3 }));
     svg.append(s("text", { x, y: y - 16, "text-anchor": "middle", "font-size": 15, "font-weight": 800 }, `${pct(v)}%`));
-    svg.append(s("text", { x, y: H - 14, "text-anchor": "middle", "font-size": 11, "font-weight": 700 }, i === 0 ? "BASELINE" : `ROUND ${it.iteration}`));
+    svg.append(s("text", { x, y: H - 16, "text-anchor": "middle", "font-size": 11, "font-weight": 700 }, i === 0 ? "BASELINE" : `ROUND ${it.iteration}`));
     if (it.accepted) prev = { i, v };
   });
   return svg;
@@ -223,7 +224,8 @@ async function viewRun(name, tab) {
       h("h1", { class: "headline" }, lead ? `Agent answers ${lead.passed} of ${lead.n} ${sm.holdout ? "unseen" : "test"} questions correctly.` : "No scores yet."),
       h("p", { class: "deck" }, `Built from ${b.documents.length} document${b.documents.length === 1 ? "" : "s"} with ${sm.tools.length ? sm.tools.join(", ") : "no tools"}. ` +
         (fixedUp ? `The repair loop lifted its own test score from ${pct(sm.baseline.pass_rate)}% to ${pct(sm.final.pass_rate)}%, but trust the big number: those questions were never used for fixing.` : `The repair loop made no change that improved the score, so the first draft stands.`)),
-      h("a", { class: "btn", href: `#/run/${name}/chat` }, b.has_agent ? "Interview this agent →" : "No agent was produced"))));
+      RO ? h("p", { class: "mute", style: "font-size:13px;margin:0" }, "Chat is disabled on this hosted copy: the agents run on a local model. See the demo video, or run ForgeAI locally.")
+         : h("a", { class: "btn", href: `#/run/${name}/chat` }, b.has_agent ? "Interview this agent →" : "No agent was produced"))));
   parts.push(h("div", { class: "trio" },
     h("div", {}, h("div", { class: "v" }, pct(sm.baseline && sm.baseline.pass_rate) + "%"), h("div", { class: "l" }, "First draft"), h("div", { class: "s" }, sm.baseline ? `${sm.baseline.passed} of ${sm.baseline.n} on its test set` : "")),
     h("div", {}, h("div", { class: "v" }, pct(sm.final && sm.final.pass_rate) + "%"), h("div", { class: "l" }, "After repair"), h("div", { class: "s" }, sm.final ? `${sm.final.passed} of ${sm.final.n} on the same set (tuned on it)` : "")),
@@ -240,6 +242,7 @@ async function viewRun(name, tab) {
 
 /* ------------------------------------------------------------------ chat */
 async function viewChat(name) {
+  if (RO) { app.replaceChildren(h("p", { class: "empty" }, "Chat is disabled on this hosted copy. The agents run on a local model; run ForgeAI locally to talk to them.")); return; }
   const b = await api("/api/runs/" + encodeURIComponent(name));
   if (b.error || !b.has_agent) { app.replaceChildren(h("p", { class: "empty" }, "This edition has no agent to talk to.")); return; }
   const pick = (cats, n) => b.cases.filter(c => cats.includes(c.category) && c.passed).slice(0, n).map(c => c.question);
@@ -280,6 +283,7 @@ async function viewChat(name) {
 
 /* ------------------------------------------------------------------ commission */
 function viewNew() {
+  if (RO) { app.replaceChildren(h("p", { class: "empty" }, "Commissioning is disabled on this hosted copy. Clone the repository and run it locally.")); return; }
   const files = [];
   const list = h("div", { class: "files mono" });
   const drop = h("label", { class: "drop", for: "fileinput" }, "Drop PDFs, text files or a CSV here, or click to choose");
@@ -378,4 +382,4 @@ async function route() {
   }
 }
 window.addEventListener("hashchange", route);
-route();
+api("/api/config").then(c => { RO = !!c.readonly; if (RO) document.querySelector('.nav a[data-nav="new"]').style.display = "none"; }).catch(() => {}).finally(route);

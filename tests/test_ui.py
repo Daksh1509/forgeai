@@ -49,3 +49,27 @@ def test_commission_run_from_the_ui(docs_dir, tmp_path, monkeypatch):
     assert [x["name"] for x in server.list_runs()] == ["hr-test"]
     a = server.chat("hr-test", "How many days of annual leave?", [])
     assert a["answer"] and not a["error"]
+
+
+def test_readonly_mode_blocks_chat_and_commissioning(monkeypatch):
+    import json
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+    monkeypatch.setenv("FORGE_READONLY", "1")
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        assert json.load(urllib.request.urlopen(base + "/api/config")) == {"readonly": True}
+        for path in ("/api/chat", "/api/start"):
+            req = urllib.request.Request(base + path, data=b"{}", headers={"Content-Type": "application/json"})
+            try:
+                urllib.request.urlopen(req)
+                raise AssertionError("should have been refused")
+            except urllib.error.HTTPError as e:
+                assert e.code == 403
+        assert urllib.request.urlopen(base + "/api/runs").status == 200        # browsing still works
+    finally:
+        httpd.shutdown()
