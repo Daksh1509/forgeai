@@ -7,7 +7,7 @@
 Give it **a one-paragraph brief and a folder of documents**. It returns a **tested, grounded chat agent**
 plus an honest report whose headline number comes from questions it never used for fixing.
 
-**[Demo video](https://www.loom.com/share/b66b341d0d4f47fe8e03986568626a10)** &nbsp;|&nbsp; **[Live demo (read-only, free tier, may take a minute to wake)](https://forgeai-9olz.onrender.com/)** &nbsp;|&nbsp; **[Latest report: runs/port/REPORT.md](runs/port/REPORT.md)**
+**[Demo video](https://www.loom.com/share/b66b341d0d4f47fe8e03986568626a10)** &nbsp;|&nbsp; **[Live demo: browse, chat, commission your own (free tier, may take a minute to wake)](https://forgeai-9olz.onrender.com/)** &nbsp;|&nbsp; **[Latest report: runs/port/REPORT.md](runs/port/REPORT.md)**
 
 ![Edition front page](assets/screenshots/02-edition-front.jpg)
 
@@ -24,16 +24,17 @@ plus an honest report whose headline number comes from questions it never used f
 | **Headline metric** | held-out pass rate on a fresh eval set (new seed), never used for fixing |
 | **Tests** | 53 offline tests, no network or models needed |
 
-## Results on three domains
+## Results on four domains
 
 | Run | Domain | First draft | After repair (tuned on it) | **Held-out (unseen)** |
 |---|---|---|---|---|
 | `runs/hr` | HR policies, 3 PDFs | 83% | 88% | **83%** (10/12) |
 | `runs/spares` | Ship spares, CSV + supplier PDFs | 79% | 92% | **75%** (9/12) |
 | `runs/port` | Port calls, CSV + live weather and date tools | 92% | 100% | **100%** (12/12) |
+| `runs/unseen_it` | IT helpdesk, 2 PDFs + laptop CSV (cold run, brief unseen) | 90% | 90% | **88%** (7/8) |
 
 The middle column is what the optimizer was allowed to see. The right column is the one to trust. With 12 questions the
-95% intervals are wide (for example 12/12 is 76-100%), and the report says so.
+95% intervals are wide (for example 12/12 is 76-100%, 7/8 is 53-98%), and the report says so.
 
 ## Architecture
 
@@ -98,10 +99,23 @@ Every run is an **edition**: the held-out number first, then seven tabs you can 
 | **Instruments.** Which tools were chosen and why. | **Repair loop.** Kept and reverted changes, with the held-out line. |
 | ![Examination](assets/screenshots/06-examination.jpg) | ![Corrections](assets/screenshots/07-corrections.jpg) |
 | **Examination.** Every case, the answer, the evidence and the tool call. | **Corrections.** What still fails, stated plainly. |
+| ![Commission](assets/screenshots/08-commission.jpg) | |
+| **Commission.** Upload documents, write a brief, answer the interview, watch the job run live. | |
 
 The UI also chats with any generated agent (retrieved passages, citations, tool calls) and can commission a new run from
 uploaded documents with a live ticker and an interactive interview. Standard library only; it reads the same files the
 CLI writes.
+
+### Try it live
+
+The [live demo](https://forgeai-9olz.onrender.com/) is the same app, hosted on Render's free tier. You can open any edition,
+chat with its agent (retrieved passages, citations and tool calls shown), or **commission a new edition**: upload a PDF, TXT
+or CSV, write a brief, answer the interview and watch the job ticker. Notes: the first visit may take about a minute to wake;
+it runs on a shared demo key with a daily quota, so a busy day can abort a run (the factory says so loudly instead of
+reporting a degraded score); on the hosted copy the agent under test is a Groq-hosted model instead of the local
+`qwen2.5:3b`, so its scores can differ from the table above; commissioned runs are not kept across restarts.
+
+In the tables, **guard: degraded** means the documents only partly cover the brief; the agent refuses the uncovered topics instead of guessing.
 
 ## Quick start (Windows or Linux)
 
