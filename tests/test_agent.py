@@ -40,3 +40,27 @@ def test_definition_roundtrip(tmp_path):
     d2 = definition.load(tmp_path / "a.yaml")
     assert d2["prompt_sections"] == d["prompt_sections"] and definition.tool_names(d2) == ["calculator"]
     assert "calculator" in definition.render_system_prompt(d2)
+
+
+def test_table_row_question_answered_unaided_is_sent_back_to_the_tool(docs_dir):
+    llm = MockLLM([{"action": "answer", "answer": "about 99", "sources": [], "refused": False},
+                   {"action": "tool", "tool": "csv_lookup", "args": {"filters": {"part_id": "P2"}}},
+                   {"action": "answer", "answer": "P2 Gasket costs 10", "sources": ["parts.csv"], "refused": False}])
+    r = Agent(make_defn(["csv_lookup"]), load_folder(docs_dir), llm=llm).ask("What is the price of P2?")
+    assert r.answer == "P2 Gasket costs 10" and len(r.tool_calls) == 1
+    assert any("must come from csv_lookup" in m["content"] for m in llm.calls[1])
+
+
+def test_nudge_only_when_question_names_a_row(docs_dir):
+    llm = MockLLM([{"action": "answer", "answer": "General.", "sources": [], "refused": False}])
+    r = Agent(make_defn(["csv_lookup"]), load_folder(docs_dir), llm=llm).ask("How many tools do you have?")
+    assert r.answer == "General." and not r.tool_calls
+
+
+def test_repeated_identical_tool_call_is_not_rerun_and_forces_an_answer(docs_dir):
+    call = {"action": "tool", "tool": "csv_lookup", "args": {"filters": {"part_id": "P3"}}}
+    llm = MockLLM([call, call, {"action": "answer", "answer": "Pump seal lead time 9 days",
+                                "sources": ["parts.csv"], "refused": False}])
+    r = Agent(make_defn(["csv_lookup"]), load_folder(docs_dir), llm=llm).ask("lead time of P3?")
+    assert len(r.tool_calls) == 1 and "9 days" in r.answer
+    assert any("already made exactly this call" in m["content"] for m in llm.calls[2])

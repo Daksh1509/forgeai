@@ -6,28 +6,32 @@
     "backend": "agent=ollama, factory=groq, judge=groq"
   },
   "usage": {
-    "calls": 33,
-    "cache_hits": 11,
-    "prompt_tokens": 55498,
-    "completion_tokens": 2435,
-    "total_tokens": 57933,
-    "seconds": 209.4,
+    "calls": 246,
+    "cache_hits": 60,
+    "prompt_tokens": 316550,
+    "completion_tokens": 23088,
+    "total_tokens": 339638,
+    "seconds": 1183.0,
     "by_role": {
       "factory": {
-        "calls": 8,
-        "tokens": 11615
-      },
-      "agent": {
-        "calls": 12,
-        "tokens": 31530
+        "calls": 59,
+        "tokens": 33225
       },
       "judge": {
-        "calls": 13,
-        "tokens": 14788
+        "calls": 86,
+        "tokens": 74632
+      },
+      "agent": {
+        "calls": 101,
+        "tokens": 231781
       }
     }
   },
-  "seconds": 255.38010692596436,
+  "seconds": 1184.0139014720917,
+  "fallbacks": [
+    "factory: openai/gpt-oss-20b -> openai/gpt-oss-120b (quota)",
+    "judge: qwen/qwen3.8-27b -> openai/gpt-oss-120b (quota)"
+  ],
   "docs": [
     "procurement_procedure.pdf",
     "spares_catalogue.csv",

@@ -134,19 +134,23 @@ class LLM:
         return {}
 
     def _fail_over(self) -> bool:
-        """Switch to the fallback model for this role after a quota error. Default fallback on Groq: the model of the
-        other Groq role (factory <-> judge): a separate rate-limit bucket. Override: FORGE_MODEL_<ROLE>_FALLBACK."""
-        if self.cfg.backend != "groq" or getattr(self, "_failed_over", False):
+        """Switch to the next fallback model for this role after a quota error. Candidates, in order:
+        FORGE_MODEL_<ROLE>_FALLBACK (comma-separated), the model of the other Groq role (a separate rate-limit
+        bucket), then openai/gpt-oss-120b. Each model is tried at most once per client."""
+        if self.cfg.backend != "groq":
             return False
         import os
-        fb = os.getenv(f"FORGE_MODEL_{self.role.upper()}_FALLBACK")
-        if not fb and self.role in ("factory", "judge"):
-            fb = get_role_config("judge" if self.role == "factory" else "factory").model
-        if not fb or fb == self.cfg.model:
-            return False
-        self.cfg.model = fb
-        self._failed_over = True
-        return True
+        tried = self.__dict__.setdefault("_tried", {self.cfg.model})
+        cands = [m.strip() for m in os.getenv(f"FORGE_MODEL_{self.role.upper()}_FALLBACK", "").split(",") if m.strip()]
+        if self.role in ("factory", "judge"):
+            cands.append(get_role_config("judge" if self.role == "factory" else "factory").model)
+        cands.append("openai/gpt-oss-120b")
+        for fb in cands:
+            if fb not in tried:
+                tried.add(fb)
+                self.cfg.model = fb
+                return True
+        return False
 
     def _key(self, messages, temperature, max_tokens, json_mode):
         blob = json.dumps([self.cfg.backend, self.cfg.model, messages, temperature,

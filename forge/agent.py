@@ -8,6 +8,7 @@ and gives us a trace we can judge."""
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 
 from .definition import render_system_prompt, tool_names
@@ -74,11 +75,24 @@ class Agent:
         msgs.append({"role": "user", "content": f"CONTEXT:\n{ctx_txt}\n\nQUESTION: {question}"})
         res = AgentResult(answer="", retrieved=[c.id for c, _ in hits], context=ctx_txt)
         temp = float(self.defn.get("llm", {}).get("temperature", 0.0))
+        nudged, seen = False, set()
         try:
-            for _ in range(MAX_STEPS):
-                obj = self.llm.chat_json(msgs, required=["action"], validator=self._validate,
+            for step in range(MAX_STEPS):
+                last = step == MAX_STEPS - 1
+                if last and res.tool_calls:
+                    msgs.append({"role": "user", "content": "You now have all the tool results you need. "
+                                 "Reply with the final answer JSON now. Do not call another tool."})
+                obj = self.llm.chat_json(msgs, required=["action"],
+                                         validator=(lambda o: self._validate(o, allow_tool=not last)),
                                          temperature=temp, retries=2)
                 if obj["action"] == "tool":
+                    key = json.dumps([obj.get("tool"), obj.get("args")], sort_keys=True, default=str)
+                    if key in seen:                       # same call again: don't re-run it, push the model to answer
+                        msgs += [{"role": "assistant", "content": json.dumps(obj)},
+                                 {"role": "user", "content": "You already made exactly this call; its result is above. "
+                                  "Reply with the final answer JSON now."}]
+                        continue
+                    seen.add(key)
                     out = run_tool(obj.get("tool", ""), obj.get("args") or {}, self.ctx, self.tools)
                     res.tool_calls.append({"tool": obj.get("tool"), "args": obj.get("args"), "result": out})
                     res.context += "\nTOOL RESULT: " + json.dumps(out, ensure_ascii=False)
@@ -86,6 +100,15 @@ class Agent:
                              {"role": "user", "content": "TOOL RESULT: " + json.dumps(out, ensure_ascii=False)[:3000]
                               + "\nNow reply with the final answer JSON (or another tool call if essential)."}]
                     continue
+                if not nudged and not res.tool_calls and "csv_lookup" in self.tools:
+                    ref = self._table_reference(question)
+                    if ref:                               # question names a table row but the model answered unaided
+                        nudged = True
+                        msgs += [{"role": "assistant", "content": json.dumps(obj)},
+                                 {"role": "user", "content": f"The question refers to the table row '{ref}'. Table values "
+                                  "must come from csv_lookup, not from memory or the CONTEXT rows. Call csv_lookup "
+                                  "now with the right filter."}]
+                        continue
                 res.answer = str(obj.get("answer", "")).strip()
                 res.refused = bool(obj.get("refused", False))
                 srcs = obj.get("sources") or []
@@ -157,10 +180,25 @@ class Agent:
                 out.append(d)
         return out
 
-    def _validate(self, obj):
+    def _table_reference(self, question: str) -> str | None:
+        """A key value (first column, e.g. a part id) of an attached CSV that the question mentions."""
+        q = question.lower()
+        for d in self.ctx.csv_docs():
+            if not d.columns:
+                continue
+            col = d.columns[0]
+            for r in d.rows:
+                v = str(r.get(col, "")).strip()
+                if len(v) >= 2 and re.search(r"(?<![\w-])" + re.escape(v.lower()) + r"(?![\w-])", q):
+                    return v
+        return None
+
+    def _validate(self, obj, allow_tool: bool = True):
         if not isinstance(obj, dict):
             return "reply must be a JSON object"
         if obj.get("action") == "tool":
+            if not allow_tool:
+                return 'no more tool calls: reply with {"action": "answer", ...}'
             if obj.get("tool") not in self.tools:
                 return f"tool must be one of {self.tools}"
             return None

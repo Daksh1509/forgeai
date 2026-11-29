@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "tool": "csv_lookup",
+    "justification": "Required to retrieve specific part details, stock quantities, prices, lead times, and supplier IDs from the spares_catalogue.csv file as mandated by the 'find spare part', 'check stock', 'check price', and 'check lead time' topics.",
+    "kept": true,
+    "reason": "justified and passed guards"
+  },
+  {
+    "tool": "calculator",
+    "justification": "Required to accurately compute order totals, apply volume discounts, and handle arithmetic for pricing as specified in the 'calculate order total' and 'apply volume discount' requirements.",
+    "kept": true,
+    "reason": "justified and passed guards"
+  }
+]

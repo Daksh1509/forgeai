@@ -1,0 +1,1 @@
+RATE LIMIT on qwen/qwen3.8-27b: retry in 3 min (daily token quota). Wait, or set FORGE_MODEL_FACTORY / FORGE_MODEL_FACTORY_FALLBACK to a model with quota left.

@@ -1,62 +1,90 @@
 {
   "baseline": {
-    "n": 7,
-    "passed": 6,
-    "pass_rate": 0.857,
+    "n": 24,
+    "passed": 17,
+    "pass_rate": 0.708,
     "ci95": [
-      0.487,
-      0.974
+      0.508,
+      0.851
     ],
-    "refusal_accuracy": null,
+    "refusal_accuracy": 1.0,
     "false_refusal_rate": 0.0,
-    "mean_facts_recall": 0.857,
-    "grounded_rate": 1.0,
-    "cited_rate": 1.0,
+    "mean_facts_recall": 0.75,
+    "grounded_rate": 0.875,
+    "cited_rate": 0.938,
     "failure_categories": {
-      "prompt_defect": 1
+      "prompt_defect": 5,
+      "retrieval_miss": 1,
+      "hallucination": 1
     }
   },
   "final": {
-    "n": 7,
-    "passed": 6,
-    "pass_rate": 0.857,
+    "n": 24,
+    "passed": 17,
+    "pass_rate": 0.708,
     "ci95": [
-      0.487,
-      0.974
+      0.508,
+      0.851
     ],
     "by_category": {
-      "csv_lookup": {
-        "n": 3,
-        "passed": 3
+      "answerable": {
+        "n": 9,
+        "passed": 6
       },
-      "csv_compute": {
+      "ambiguous": {
         "n": 2,
         "passed": 2
       },
-      "csv_xdoc": {
+      "csv_lookup": {
+        "n": 3,
+        "passed": 2
+      },
+      "csv_compute": {
         "n": 2,
         "passed": 1
+      },
+      "csv_xdoc": {
+        "n": 2,
+        "passed": 0
+      },
+      "out_of_scope": {
+        "n": 3,
+        "passed": 3
+      },
+      "unsupported": {
+        "n": 3,
+        "passed": 3
       }
     },
-    "refusal_accuracy": null,
+    "refusal_accuracy": 1.0,
     "false_refusal_rate": 0.0,
-    "mean_facts_recall": 0.857,
-    "grounded_rate": 1.0,
-    "cited_rate": 1.0,
-    "tool_use_rate": 0.0,
+    "mean_facts_recall": 0.75,
+    "grounded_rate": 0.875,
+    "cited_rate": 0.938,
+    "tool_use_rate": 0.429,
     "failure_categories": {
-      "prompt_defect": 1
+      "prompt_defect": 5,
+      "retrieval_miss": 1,
+      "hallucination": 1
     }
   },
   "holdout": {
-    "n": 5,
-    "passed": 4,
-    "pass_rate": 0.8,
+    "n": 12,
+    "passed": 10,
+    "pass_rate": 0.833,
     "ci95": [
-      0.376,
-      0.964
+      0.552,
+      0.953
     ],
     "by_category": {
+      "answerable": {
+        "n": 4,
+        "passed": 4
+      },
+      "ambiguous": {
+        "n": 1,
+        "passed": 1
+      },
       "csv_lookup": {
         "n": 1,
         "passed": 1
@@ -67,17 +95,26 @@
       },
       "csv_xdoc": {
         "n": 2,
+        "passed": 0
+      },
+      "out_of_scope": {
+        "n": 1,
+        "passed": 1
+      },
+      "unsupported": {
+        "n": 1,
         "passed": 1
       }
     },
-    "refusal_accuracy": null,
+    "refusal_accuracy": 1.0,
     "false_refusal_rate": 0.0,
     "mean_facts_recall": 0.8,
-    "grounded_rate": 1.0,
+    "grounded_rate": 0.9,
     "cited_rate": 1.0,
-    "tool_use_rate": 0.0,
+    "tool_use_rate": 0.6,
     "failure_categories": {
-      "prompt_defect": 1
+      "prompt_defect": 1,
+      "hallucination": 1
     }
   },
   "iterations": [
@@ -85,25 +122,264 @@
       "iteration": 0,
       "label": "baseline",
       "score": {
-        "n": 7,
-        "passed": 6,
-        "pass_rate": 0.857,
+        "n": 24,
+        "passed": 17,
+        "pass_rate": 0.708,
         "ci95": [
-          0.487,
-          0.974
+          0.508,
+          0.851
         ],
-        "refusal_accuracy": null,
+        "refusal_accuracy": 1.0,
         "false_refusal_rate": 0.0,
-        "mean_facts_recall": 0.857,
-        "grounded_rate": 1.0,
-        "cited_rate": 1.0,
+        "mean_facts_recall": 0.75,
+        "grounded_rate": 0.875,
+        "cited_rate": 0.938,
         "failure_categories": {
-          "prompt_defect": 1
+          "prompt_defect": 5,
+          "retrieval_miss": 1,
+          "hallucination": 1
         }
       },
       "changes": [],
       "accepted": true
+    },
+    {
+      "iteration": 1,
+      "label": "iteration 1",
+      "changes": [
+        {
+          "type": "runtime",
+          "target": "runtime.verify_citations",
+          "before": false,
+          "after": true,
+          "why": "1 case(s) were answered correctly but cited the wrong document; the model cannot be trusted to attribute sources, so the runtime now verifies citations against the retrieved passages",
+          "addresses": [
+            "ANS09"
+          ]
+        },
+        {
+          "type": "retrieval",
+          "target": "retrieval.chunk_size",
+          "before": 100,
+          "after": 160,
+          "why": "1 expected fact(s) are split across chunk boundaries; larger chunks keep them together",
+          "addresses": [
+            "CSVC02"
+          ]
+        },
+        {
+          "type": "prompt",
+          "category": "hallucination",
+          "target": "prompt_sections.grounding",
+          "section": "grounding",
+          "before": "Answer only from the CONTEXT passages and tool results. Quote numbers and names exactly. If the CONTEXT does not contain the answer, say you cannot find it in the documents instead of guessing. Cite the document file names you used. If documents conflict, state the conflict.",
+          "after": "Answer only from the CONTEXT passages and tool results. Quote numbers and names exactly. If the CONTEXT does not contain the answer, say you cannot find it in the documents instead of guessing. Do not infer, assume, or fabricate any information that is not explicitly stated in the provided sources. Cite the document file names you used. If documents conflict, state the conflict.",
+          "why": "Adds an explicit rule to prohibit inference, preventing hallucinated answers.",
+          "addresses": [
+            "ANS08"
+          ]
+        },
+        {
+          "type": "prompt",
+          "category": "prompt_defect",
+          "target": "prompt_sections.scope",
+          "section": "scope",
+          "before": "You answer questions about finding spare parts, checking stock, price, lead time, calculating order totals, applying volume discounts, determining approval thresholds, explaining approval rules, emergency purchase rules, supplier lists, and critical part handling. You do not provide legal advice, negotiate contracts, give personal supplier data, handle non‑catalogue items, give unapproved financial advice, place orders outside the documents, or perform actions such as placing an order directly with suppliers.",
+          "after": "You answer questions about spare parts, stock levels, pricing, lead times, order totals, volume discounts, approval thresholds, approval rules, emergency purchase rules, supplier lists, and critical part handling. All responses must be directly grounded in the provided documents: provide exact values from the context and cite sources when appropriate. You do not provide legal advice, negotiate contracts, share personal supplier data, handle non‑catalogue items, give unapproved financial advice, place orders outside the documents, or perform actions such as placing an order directly with suppliers.",
+          "why": "Enforces grounding in the context and exact factual answers, preventing missing or incorrect values and format issues.",
+          "addresses": [
+            "ANS07",
+            "CSVL03",
+            "CSVX01",
+            "CSVX02"
+          ]
+        }
+      ],
+      "score_before": {
+        "n": 24,
+        "passed": 17,
+        "pass_rate": 0.708,
+        "ci95": [
+          0.508,
+          0.851
+        ],
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.75,
+        "grounded_rate": 0.875,
+        "cited_rate": 0.938,
+        "failure_categories": {
+          "prompt_defect": 5,
+          "retrieval_miss": 1,
+          "hallucination": 1
+        }
+      },
+      "score_after": {
+        "n": 24,
+        "passed": 13,
+        "pass_rate": 0.542,
+        "ci95": [
+          0.351,
+          0.721
+        ],
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.222,
+        "mean_facts_recall": 0.571,
+        "grounded_rate": 0.857,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "hallucination": 2,
+          "prompt_defect": 5,
+          "wrong_refusal": 2,
+          "retrieval_miss": 2
+        }
+      },
+      "accepted": false,
+      "fixed": [
+        "ANS08"
+      ],
+      "regressed": [
+        "ANS01",
+        "ANS05",
+        "CSVL01",
+        "CSVL02",
+        "CSVC01"
+      ],
+      "decision": "REVERTED: score did not improve (5 regressions)",
+      "usage": {
+        "calls": 142,
+        "cache_hits": 38,
+        "prompt_tokens": 186941,
+        "completion_tokens": 14073,
+        "total_tokens": 201014,
+        "seconds": 884.1,
+        "by_role": {
+          "factory": {
+            "calls": 59,
+            "tokens": 33225
+          },
+          "judge": {
+            "calls": 86,
+            "tokens": 74632
+          },
+          "agent": {
+            "calls": 101,
+            "tokens": 231781
+          }
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "iteration 2",
+      "changes": [
+        {
+          "type": "runtime",
+          "target": "runtime.verify_citations",
+          "before": false,
+          "after": true,
+          "why": "1 case(s) were answered correctly but cited the wrong document; the model cannot be trusted to attribute sources, so the runtime now verifies citations against the retrieved passages",
+          "addresses": [
+            "ANS09"
+          ]
+        },
+        {
+          "type": "prompt",
+          "category": "hallucination",
+          "target": "prompt_sections.scope",
+          "section": "scope",
+          "before": "You answer questions about finding spare parts, checking stock, price, lead time, calculating order totals, applying volume discounts, determining approval thresholds, explaining approval rules, emergency purchase rules, supplier lists, and critical part handling. You do not provide legal advice, negotiate contracts, give personal supplier data, handle non‑catalogue items, give unapproved financial advice, place orders outside the documents, or perform actions such as placing an order directly with suppliers.",
+          "after": "You answer only questions that are directly addressed in the provided CONTEXT passages and tool results. If the answer is not explicitly stated, respond that you cannot find it in the documents. Do not infer or fabricate information. Your topics remain spare parts, stock, pricing, lead times, order calculations, discounts, approval thresholds, emergency purchase rules, supplier lists, and critical part handling. Do not provide legal advice, negotiate contracts, share personal supplier data, handle non‑catalogue items, give unapproved financial advice, place orders outside the documents, or perform actions such as placing an order directly with suppliers.",
+          "why": "Forces the model to refuse to guess when information is missing, preventing hallucinated answers.",
+          "addresses": [
+            "ANS08"
+          ]
+        },
+        {
+          "type": "prompt",
+          "category": "prompt_defect",
+          "target": "prompt_sections.tone",
+          "section": "tone",
+          "before": "Concise and factual, showing part ID, price, supplier, and arithmetic for totals. Keep answers to 2–6 sentences.",
+          "after": "Provide answers in valid JSON format only. Each response must be a single JSON object containing the required fields (e.g., \"answer\", \"citations\"). Keep the content concise (2–6 sentences) and factual, showing part ID, price, supplier, and arithmetic for totals where applicable. Cite document file names and passage numbers exactly. If the answer is not found, return a JSON object with a clear statement that the information is unavailable.",
+          "why": "Enforces proper JSON output and citation, fixing format and grounding errors.",
+          "addresses": [
+            "ANS07",
+            "CSVL03",
+            "CSVX01",
+            "CSVX02"
+          ]
+        }
+      ],
+      "score_before": {
+        "n": 24,
+        "passed": 17,
+        "pass_rate": 0.708,
+        "ci95": [
+          0.508,
+          0.851
+        ],
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.75,
+        "grounded_rate": 0.875,
+        "cited_rate": 0.938,
+        "failure_categories": {
+          "prompt_defect": 5,
+          "retrieval_miss": 1,
+          "hallucination": 1
+        }
+      },
+      "score_after": {
+        "n": 24,
+        "passed": 17,
+        "pass_rate": 0.708,
+        "ci95": [
+          0.508,
+          0.851
+        ],
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.611,
+        "grounded_rate": 0.833,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "prompt_defect": 4,
+          "retrieval_miss": 2,
+          "hallucination": 1
+        }
+      },
+      "accepted": false,
+      "fixed": [
+        "ANS09"
+      ],
+      "regressed": [
+        "CSVC01"
+      ],
+      "decision": "REVERTED: score did not improve (1 regressions)",
+      "usage": {
+        "calls": 185,
+        "cache_hits": 46,
+        "prompt_tokens": 260052,
+        "completion_tokens": 17591,
+        "total_tokens": 277643,
+        "seconds": 985.1,
+        "by_role": {
+          "factory": {
+            "calls": 59,
+            "tokens": 33225
+          },
+          "judge": {
+            "calls": 86,
+            "tokens": 74632
+          },
+          "agent": {
+            "calls": 101,
+            "tokens": 231781
+          }
+        }
+      }
     }
   ],
-  "stop_reason": "no applicable fix for the remaining failures"
+  "stop_reason": "stopped early: two consecutive iterations without improvement"
 }

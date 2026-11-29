@@ -252,6 +252,7 @@ def test_quota_error_fails_over_then_aborts(monkeypatch):
     from forge.llm import LLM, METER, QuotaError
     monkeypatch.setenv("FORGE_BACKEND", "groq"); monkeypatch.setenv("GROQ_API_KEY", "x")
     monkeypatch.setenv("FORGE_MODEL_FACTORY", "model-a"); monkeypatch.setenv("FORGE_MODEL_JUDGE", "model-b")
+    monkeypatch.setenv("FORGE_MODEL_FACTORY_FALLBACK", "model-b")
     seen = []
 
     class R:

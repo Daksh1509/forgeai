@@ -76,26 +76,26 @@
     {
       "topic": "emergency purchase rules",
       "coverage": 1.0,
-      "covered": "partial",
-      "evidence": "",
-      "missing": "could not verify coverage",
-      "decided_by": "llm failed -> conservative partial"
+      "covered": "full",
+      "evidence": "procurement_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
     },
     {
       "topic": "supplier list",
       "coverage": 1.0,
-      "covered": "partial",
-      "evidence": "",
-      "missing": "could not verify coverage",
-      "decided_by": "llm failed -> conservative partial"
+      "covered": "full",
+      "evidence": "procurement_procedure.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
     },
     {
       "topic": "critical part handling",
       "coverage": 0.67,
-      "covered": "partial",
-      "evidence": "",
-      "missing": "could not verify coverage",
-      "decided_by": "llm failed -> conservative partial"
+      "covered": "full",
+      "evidence": "spares_catalogue.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
     }
   ],
   "actions": [
@@ -108,9 +108,6 @@
   "warnings": [
     "PARTIAL: 'find spare part' - gap: Where can I find a specific spare part?",
     "NOT COVERED: 'place order' - the documents do not support it; it will be refused, not answered.",
-    "PARTIAL: 'emergency purchase rules' - gap: could not verify coverage",
-    "PARTIAL: 'supplier list' - gap: could not verify coverage",
-    "PARTIAL: 'critical part handling' - gap: could not verify coverage",
     "UNSUPPORTED ACTION: 'place an order directly with suppliers' - this factory builds read-only assistants; it will be refused."
   ]
 }
