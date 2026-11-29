@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from demo_texts import CATALOGUE_ITEMS, HR_DOCS, PORT_BERTHS, PORT_DOCS, SPARES_DOCS
+from demo_texts import CATALOGUE_ITEMS, HR_DOCS, IT_ASSETS, IT_DOCS, PORT_BERTHS, PORT_DOCS, SPARES_DOCS
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
@@ -51,7 +51,22 @@ def build_port():
         w.writerows(PORT_BERTHS)
 
 
+def build_it():
+    d = ROOT / "demos" / "unseen_it" / "documents"
+    d.mkdir(parents=True, exist_ok=True)
+    for name, (title, secs) in IT_DOCS.items():
+        write_pdf(d / name, title, secs)
+    with (d / "laptop_assets.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["model", "role", "purchase_price_usd", "warranty_months", "stock_qty"])
+        w.writerows(IT_ASSETS)
+
+
 if __name__ == "__main__":
+    if "--only-it" in sys.argv:
+        build_it()
+        print("built unseen IT demo documents")
+        sys.exit(0)
     if "--only-port" in sys.argv:
         build_port()
         print("built port demo documents")

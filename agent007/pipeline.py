@@ -46,7 +46,7 @@ def run_factory(brief: str, docs_dir: str, out_dir: str, answers=None, ask_fn=No
     out.mkdir(parents=True, exist_ok=True)
     for pat in ("iteration_*.json", "agent*.yaml", "eval_set*.json", "holdout_results.json", "REPORT.md",
                 "scorecard.json", "run_meta.json", "groundability.json", "requirements*.yaml", "tool_decisions.json",
-                "intake_qa.json", "iterations.json"):
+                "intake_qa.json", "iterations.json", "ABORTED.txt"):
         for old in out.glob(pat):                     # stale files from an earlier run would mix with this one
             old.unlink()
     docs = load_folder(docs_dir)

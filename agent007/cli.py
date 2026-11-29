@@ -1,4 +1,4 @@
-"""ForgeAI command line.  python -m forge <command>"""
+"""Agent007 command line.  python -m agent007 <command>"""
 from __future__ import annotations
 
 import argparse
@@ -12,13 +12,16 @@ def main(argv=None):
             stream.reconfigure(encoding="utf-8")
         except Exception:
             pass
-    p = argparse.ArgumentParser(prog="forge", description="ForgeAI - the agent that builds agents")
+    p = argparse.ArgumentParser(prog="agent007", description="Agent007 - the agent that builds agents")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("models", help="list models available on the current backend")
     c = sub.add_parser("chat", help="chat with any generated agent definition")
     c.add_argument("--agent", required=True, help="path to agent.yaml")
     c.add_argument("--docs", required=True, help="document folder the agent was built from")
     c.add_argument("-v", "--verbose", action="store_true")
+    u = sub.add_parser("ui", help="open the web UI over the run artifacts (http://127.0.0.1:8765)")
+    u.add_argument("--port", type=int, default=8765)
+    u.add_argument("--no-browser", action="store_true")
     sub.add_parser("ping", help="send one test prompt to each role's model")
     r = sub.add_parser("run", help="run the whole factory on a brief + document folder")
     r.add_argument("--brief", required=True, help="brief text, or path to a .txt file")
@@ -49,6 +52,9 @@ def main(argv=None):
             llm = LLM(role)
             print(f"{role:8s} {llm.cfg.backend}/{llm.model}: ", end="")
             print(llm.chat([{"role": "user", "content": "Reply with the single word: pong"}], max_tokens=10))
+    elif a.cmd == "ui":
+        from .ui.server import serve
+        serve(a.port, not a.no_browser)
     elif a.cmd == "run":
         from pathlib import Path
         import yaml

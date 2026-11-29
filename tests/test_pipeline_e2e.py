@@ -2,8 +2,8 @@
 import json
 import re
 
-from forge import pipeline
-from forge.llm import LLMError
+from agent007 import pipeline
+from agent007.llm import LLMError
 
 REQ = {"name": "HR Bot", "summary": "Answers HR leave questions", "scope": "HR leave and sick policy.",
        "audience": "Staff", "tone": "Friendly", "must_answer_topics": ["annual leave days", "sick leave certificate"],

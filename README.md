@@ -1,6 +1,6 @@
-# ForgeAI - the agent that builds agents
+# Agent007 - the agent that builds agents
 
-ForgeAI takes **a one-paragraph brief and a folder of documents** and produces a **tested, grounded chat agent**:
+Agent007 takes **a one-paragraph brief and a folder of documents** and produces a **tested, grounded chat agent**:
 a requirements doc, a groundability verdict, an agent definition, a generated and validated eval set, an
 independent judge, a critic/optimizer loop that fixes the agent in logged, targeted steps, and an honest report.
 
@@ -17,7 +17,7 @@ brief + documents
 [7] held-out check + REPORT.md
    |
    v
-python -m forge chat --agent runs/<x>/agent.yaml --docs runs/<x>/documents
+python -m agent007 chat --agent runs/<x>/agent.yaml --docs runs/<x>/documents
 ```
 
 Everything the factory does is written to the run folder, so each run can be audited after the fact.
@@ -28,23 +28,35 @@ Everything the factory does is written to the run folder, so each run can be aud
 pip install -r requirements.txt
 cp .env.example .env            # add GROQ_API_KEY; .env is git-ignored
 ollama pull qwen2.5:3b          # the small local model that is the agent under test
-python -m forge ping            # checks the three model roles
-python -m forge run --brief demos/hr/brief.txt --docs demos/hr/documents --out runs/hr --answers demos/hr/answers.yaml
-python -m forge chat --agent runs/hr/agent.yaml --docs runs/hr/documents
+python -m agent007 ping            # checks the three model roles
+python -m agent007 run --brief demos/hr/brief.txt --docs demos/hr/documents --out runs/hr --answers demos/hr/answers.yaml
+python -m agent007 chat --agent runs/hr/agent.yaml --docs runs/hr/documents
 python -m pytest -q             # offline test-suite, no network or models needed
 ```
+
+### Web UI
+
+```bash
+python -m agent007 ui          # http://127.0.0.1:8765, standard library only, localhost only
+```
+
+A newspaper-style front end over the run artifacts: every run is an "edition" with the held-out score first and seven
+tabs (brief, groundability guard, tools, repair loop, every eval case with its evidence, remaining failures, models and
+cost). It also chats with any generated agent (showing retrieved passages, citations and tool calls), and can commission
+a new run from uploaded documents with a live progress ticker and an interactive interview. It reads the same files the
+CLI writes; nothing is hidden behind it.
 
 ### Running an unseen brief (the review scenario)
 
 ```bash
-python -m forge run --brief "<one paragraph>" --docs <folder> --out runs/unseen --unattended
+python -m agent007 run --brief "<one paragraph>" --docs <folder> --out runs/unseen --unattended
 ```
 
 `--unattended` answers the clarifying questions by stated assumption (recorded in `intake_qa.json` and the
 report) instead of waiting for a human. Useful flags: `--cases 12 --holdout 0` for a faster run,
 `--checkpoint` to pause so a person can edit `requirements.yaml`, `--token-budget N` to cap spend, and
-`python -m forge eval` to re-run a saved eval set against an agent (regression mode).
-Set `FORGE_CACHE=0` to disable the on-disk response cache for a fully live run.
+`python -m agent007 eval` to re-run a saved eval set against an agent (regression mode).
+Set `AGENT007_CACHE=0` to disable the on-disk response cache for a fully live run.
 
 ## Models
 
@@ -54,7 +66,7 @@ Set `FORGE_CACHE=0` to disable the on-disk response cache for a fully live run.
 | Factory (requirements, generation, eval-set, critic) | `openai/gpt-oss-20b` on Groq | Strong enough to write prompts and cases |
 | Judge | `qwen/qwen3.8-27b` on Groq | A different family from the agent (self-preference bias) and a separate rate-limit bucket |
 
-Roles are routed per `.env` (`FORGE_BACKEND_<ROLE>`, `FORGE_MODEL_<ROLE>`). Any OpenAI-compatible backend works.
+Roles are routed per `.env` (`AGENT007_BACKEND_<ROLE>`, `AGENT007_MODEL_<ROLE>`). Any OpenAI-compatible backend works.
 
 ## Design decisions
 
@@ -118,6 +130,7 @@ lists the change log (including reverted changes), remaining failures with expla
 | `runs/hr` | HR policy assistant over 3 PDFs | none | Pure retrieval; refusals and groundability |
 | `runs/spares` | Ship-spares procurement over a CSV catalogue + supplier PDFs | `csv_lookup`, `calculator` | The brief also asks to *place orders*: the guard flags that as an unsupported action |
 | `runs/port` | Port-call planning with live date and weather | `csv_lookup`, `current_date`, `weather_lookup` | Run cold, unattended, as a rehearsal for the unseen brief |
+| `demos/unseen_it` | IT helpdesk over two policy PDFs and a laptop CSV | chosen by the factory | Brief and documents only: a fourth domain kept for the on-camera cold run |
 
 Scores are in each run's `REPORT.md` (headline = held-out).
 
@@ -136,10 +149,11 @@ Scores are in each run's `REPORT.md` (headline = held-out).
 ## Repository map
 
 ```
-forge/            the factory (config, llm, docs, retrieval, tools, intake, groundability, generator,
-                  evalgen, judge, optimizer, report, pipeline, chat, cli) and forge/prompts/*.md
+agent007/            the factory (config, llm, docs, retrieval, tools, intake, groundability, generator,
+                  evalgen, judge, optimizer, report, pipeline, chat, cli) and agent007/prompts/*.md
 demos/            briefs, interview answers and documents for the three demos
 runs/             committed artifacts of the demo runs
 scripts/          builds the synthetic demo documents (needs reportlab)
-tests/            offline tests (mock LLM), including regression tests for every bug found on real runs
+agent007/ui/      the web UI (standard-library server + static front end)
+tests/            51 offline tests (mock LLM), including regression tests for every bug found on real runs
 ```

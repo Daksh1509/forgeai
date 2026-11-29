@@ -222,3 +222,43 @@ PORT_BERTHS = [  # port, country, max_draft_m, pilot_required, tugs_available, t
  ("Mumbai", "India", 11.5, "Yes", 5, 14), ("Antwerp", "Belgium", 15.2, "Yes", 9, 3),
  ("Santos", "Brazil", 13.2, "Yes", 6, 16), ("Colombo", "Sri Lanka", 14.0, "No", 4, 7),
 ]
+
+
+# A fourth, deliberately different domain for a cold on-camera run (never pre-run).
+IT_DOCS = {
+"it_acceptable_use.pdf": ("Northwind Logistics - IT Acceptable Use Policy (version 3.2)", [
+ ("Passwords and access",
+  "Passwords must be at least 14 characters and are changed every 180 days. Multi-factor authentication is "
+  "mandatory for email, the VPN and the finance system. Sharing a password with anyone, including IT staff, is a "
+  "disciplinary offence."),
+ ("Personal devices",
+  "Personal phones may read company email only through the managed mail app. Personal laptops may not connect to the "
+  "corporate network. Company data must never be saved to personal cloud storage."),
+ ("Software installation",
+  "Only software on the approved software list may be installed. Requests for other software go through the IT "
+  "service desk and are answered within 5 working days. Installing unlicensed software is prohibited."),
+ ("Reporting a security incident",
+  "A lost device or a suspected phishing email must be reported to the IT service desk within 2 hours. The service "
+  "desk is open 24 hours on weekdays. Do not forward a suspected phishing email to colleagues."),
+]),
+"hardware_refresh_policy.pdf": ("Northwind Logistics - Hardware Refresh and Support Policy", [
+ ("Laptop refresh cycle",
+  "Standard laptops are refreshed every 4 years. Developer laptops are refreshed every 3 years. A device that fails "
+  "inside its refresh cycle is repaired or replaced at no cost to the employee."),
+ ("Lost or damaged equipment",
+  "Lost equipment must be reported to the IT service desk and to the line manager. Damage caused by negligence may "
+  "be charged to the employee up to a maximum of 25% of the device value."),
+ ("Remote support",
+  "Remote support sessions are only started by the IT service desk and only with the employee's consent. Support "
+  "staff never ask for a password. Support tickets are prioritised: P1 within 1 hour, P2 within 4 hours, P3 within 2 "
+  "working days."),
+ ("Leaving the company",
+  "All equipment must be returned on the last working day. Access is disabled at 18:00 on that day."),
+]),
+}
+IT_ASSETS = [  # model, role, purchase_price_usd, warranty_months, stock
+ ("ThinkPad T14", "Standard", 1150, 36, 14), ("ThinkPad P1", "Developer", 2450, 36, 5),
+ ("MacBook Air 13", "Standard", 1099, 12, 9), ("MacBook Pro 16", "Developer", 2899, 12, 3),
+ ("Dell Latitude 5440", "Standard", 1020, 36, 21), ("Dell XPS 15", "Developer", 2199, 24, 4),
+ ("HP EliteBook 840", "Standard", 1240, 36, 11), ("Surface Laptop 5", "Standard", 1349, 24, 7),
+]

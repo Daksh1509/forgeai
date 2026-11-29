@@ -1,4 +1,4 @@
-"""Prompt loader. All LLM-facing generation prompts live as .md files in forge/prompts/ (committed
+"""Prompt loader. All LLM-facing generation prompts live as .md files in agent007/prompts/ (committed
 evidence). Placeholders look like {{name}} so JSON braces inside prompts are left alone."""
 from __future__ import annotations
 

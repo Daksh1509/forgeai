@@ -136,13 +136,13 @@ class LLM:
 
     def _fail_over(self) -> bool:
         """Switch to the next fallback model for this role after a quota error. Candidates, in order:
-        FORGE_MODEL_<ROLE>_FALLBACK (comma-separated), the model of the other Groq role (a separate rate-limit
+        AGENT007_MODEL_<ROLE>_FALLBACK (comma-separated), the model of the other Groq role (a separate rate-limit
         bucket), then openai/gpt-oss-120b. Each model is tried at most once per client."""
         if self.cfg.backend != "groq":
             return False
         import os
         tried = self.__dict__.setdefault("_tried", {self.cfg.model})
-        cands = [m.strip() for m in os.getenv(f"FORGE_MODEL_{self.role.upper()}_FALLBACK", "").split(",") if m.strip()]
+        cands = [m.strip() for m in os.getenv(f"AGENT007_MODEL_{self.role.upper()}_FALLBACK", "").split(",") if m.strip()]
         if self.role in ("factory", "judge"):
             cands.append(get_role_config("judge" if self.role == "factory" else "factory").model)
         cands.append("openai/gpt-oss-120b")
@@ -197,7 +197,7 @@ class LLM:
                         METER.fallbacks.append(f"{self.role}: {old} -> {self.cfg.model} (quota)")
                         continue
                     msg = (f"RATE LIMIT on {old}: retry in {wait / 60:.0f} min (daily token quota). "
-                           f"Wait, or set FORGE_MODEL_{self.role.upper()} / FORGE_MODEL_{self.role.upper()}_FALLBACK "
+                           f"Wait, or set AGENT007_MODEL_{self.role.upper()} / AGENT007_MODEL_{self.role.upper()}_FALLBACK "
                            f"to a model with quota left.")
                     METER.quota_error = msg
                     raise QuotaError(msg)
