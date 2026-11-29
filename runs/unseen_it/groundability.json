@@ -1,0 +1,65 @@
+{
+  "status": "degraded",
+  "topics": [
+    {
+      "topic": "IT acceptable use policy",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "it_acceptable_use.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "hardware refresh and support policy",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "hardware_refresh_policy.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "laptop models in stock",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "laptop_assets.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "laptop pricing",
+      "coverage": 0.5,
+      "covered": "full",
+      "evidence": "laptop_assets.csv",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "total cost calculation for multiple laptops",
+      "coverage": 0.4,
+      "covered": "partial",
+      "evidence": "laptop_assets.csv",
+      "missing": "",
+      "decided_by": "llm said full, downgraded: weak lexical overlap"
+    },
+    {
+      "topic": "lost device procedure",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "hardware_refresh_policy.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "phishing email procedure",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "it_acceptable_use.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    }
+  ],
+  "actions": [],
+  "warnings": [
+    "PARTIAL: 'total cost calculation for multiple laptops' - gap: unspecified"
+  ]
+}

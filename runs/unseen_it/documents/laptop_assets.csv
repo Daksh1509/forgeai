@@ -1,0 +1,9 @@
+model,role,purchase_price_usd,warranty_months,stock_qty
+ThinkPad T14,Standard,1150,36,14
+ThinkPad P1,Developer,2450,36,5
+MacBook Air 13,Standard,1099,12,9
+MacBook Pro 16,Developer,2899,12,3
+Dell Latitude 5440,Standard,1020,36,21
+Dell XPS 15,Developer,2199,24,4
+HP EliteBook 840,Standard,1240,36,11
+Surface Laptop 5,Standard,1349,24,7

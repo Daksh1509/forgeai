@@ -1,0 +1,14 @@
+[
+  {
+    "tool": "calculator",
+    "justification": "Needed to compute total cost for multiple laptops as required by must_answer_topics.",
+    "kept": true,
+    "reason": "justified and passed guards"
+  },
+  {
+    "tool": "csv_lookup",
+    "justification": "Required to retrieve laptop models, stock, and pricing from laptop_assets.csv as per must_answer_topics.",
+    "kept": true,
+    "reason": "justified and passed guards"
+  }
+]

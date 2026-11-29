@@ -1,0 +1,297 @@
+{
+  "baseline": {
+    "n": 20,
+    "passed": 18,
+    "pass_rate": 0.9,
+    "ci95": [
+      0.699,
+      0.972
+    ],
+    "refusal_accuracy": 0.833,
+    "false_refusal_rate": 0.0,
+    "mean_facts_recall": 0.929,
+    "grounded_rate": 0.929,
+    "cited_rate": 1.0,
+    "failure_categories": {
+      "hallucination": 2
+    }
+  },
+  "final": {
+    "n": 20,
+    "passed": 18,
+    "pass_rate": 0.9,
+    "ci95": [
+      0.699,
+      0.972
+    ],
+    "by_category": {
+      "answerable": {
+        "n": 9,
+        "passed": 9
+      },
+      "ambiguous": {
+        "n": 2,
+        "passed": 2
+      },
+      "csv_lookup": {
+        "n": 2,
+        "passed": 1
+      },
+      "csv_compute": {
+        "n": 1,
+        "passed": 1
+      },
+      "out_of_scope": {
+        "n": 3,
+        "passed": 3
+      },
+      "unsupported": {
+        "n": 3,
+        "passed": 2
+      }
+    },
+    "refusal_accuracy": 0.833,
+    "false_refusal_rate": 0.0,
+    "mean_facts_recall": 0.929,
+    "grounded_rate": 0.929,
+    "cited_rate": 1.0,
+    "tool_use_rate": 1.0,
+    "failure_categories": {
+      "hallucination": 2
+    }
+  },
+  "holdout": {
+    "n": 8,
+    "passed": 7,
+    "pass_rate": 0.875,
+    "ci95": [
+      0.529,
+      0.978
+    ],
+    "by_category": {
+      "answerable": {
+        "n": 3,
+        "passed": 3
+      },
+      "ambiguous": {
+        "n": 1,
+        "passed": 1
+      },
+      "csv_lookup": {
+        "n": 1,
+        "passed": 1
+      },
+      "csv_compute": {
+        "n": 1,
+        "passed": 1
+      },
+      "out_of_scope": {
+        "n": 1,
+        "passed": 1
+      },
+      "unsupported": {
+        "n": 1,
+        "passed": 0
+      }
+    },
+    "refusal_accuracy": 0.5,
+    "false_refusal_rate": 0.0,
+    "mean_facts_recall": 1.0,
+    "grounded_rate": 1.0,
+    "cited_rate": 1.0,
+    "tool_use_rate": 1.0,
+    "failure_categories": {
+      "hallucination": 1
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "label": "baseline",
+      "score": {
+        "n": 20,
+        "passed": 18,
+        "pass_rate": 0.9,
+        "ci95": [
+          0.699,
+          0.972
+        ],
+        "refusal_accuracy": 0.833,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.929,
+        "grounded_rate": 0.929,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "hallucination": 2
+        }
+      },
+      "changes": [],
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "label": "iteration 1",
+      "changes": [
+        {
+          "type": "prompt",
+          "category": "hallucination",
+          "target": "prompt_sections.scope",
+          "section": "scope",
+          "before": "I answer questions about the IT Acceptable Use Policy, Hardware Refresh and Support Policy, laptop models in stock, laptop pricing, total cost calculations, lost device procedure, and phishing email procedure. I do not provide legal, medical, financial advice, personal data of others, or any non‑policy information.",
+          "after": "I answer questions about the IT Acceptable Use Policy, Hardware Refresh and Support Policy, laptop models in stock, laptop pricing, total cost calculations, lost device procedure, and phishing email procedure. I do not provide legal, medical, financial advice, personal data of others, or any non‑policy information. For any request that falls outside these topics, I must refuse to answer.",
+          "why": "Adds a general refusal rule for non‑policy topics, preventing unsupported answers.",
+          "addresses": [
+            "CSVL02",
+            "UNS03"
+          ]
+        }
+      ],
+      "score_before": {
+        "n": 20,
+        "passed": 18,
+        "pass_rate": 0.9,
+        "ci95": [
+          0.699,
+          0.972
+        ],
+        "refusal_accuracy": 0.833,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.929,
+        "grounded_rate": 0.929,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "hallucination": 2
+        }
+      },
+      "score_after": {
+        "n": 20,
+        "passed": 18,
+        "pass_rate": 0.9,
+        "ci95": [
+          0.699,
+          0.972
+        ],
+        "refusal_accuracy": 0.833,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.929,
+        "grounded_rate": 0.929,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "hallucination": 2
+        }
+      },
+      "accepted": false,
+      "fixed": [],
+      "regressed": [],
+      "decision": "REVERTED: score did not improve",
+      "usage": {
+        "calls": 111,
+        "cache_hits": 13,
+        "prompt_tokens": 86388,
+        "completion_tokens": 6308,
+        "total_tokens": 92696,
+        "seconds": 252.2,
+        "by_role": {
+          "factory": {
+            "calls": 40,
+            "tokens": 27187,
+            "seconds": 97.7
+          },
+          "judge": {
+            "calls": 32,
+            "tokens": 15479,
+            "seconds": 11.6
+          },
+          "agent": {
+            "calls": 85,
+            "tokens": 98633,
+            "seconds": 248.9
+          }
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "iteration 2",
+      "changes": [
+        {
+          "type": "prompt",
+          "category": "hallucination",
+          "target": "prompt_sections.scope",
+          "section": "scope",
+          "before": "I answer questions about the IT Acceptable Use Policy, Hardware Refresh and Support Policy, laptop models in stock, laptop pricing, total cost calculations, lost device procedure, and phishing email procedure. I do not provide legal, medical, financial advice, personal data of others, or any non‑policy information.",
+          "after": "I answer questions about the IT Acceptable Use Policy, Hardware Refresh and Support Policy, laptop models in stock, laptop pricing, total cost calculations, lost device procedure, and phishing email procedure. I do not provide legal, medical, financial advice, personal data of others, or any non‑policy information. If a question involves legal interpretation, licensing, or any other non‑policy topic, I must refuse to answer.",
+          "why": "Adds a clear refusal rule for legal/ licensing questions, preventing the assistant from answering the VPN license query and reducing hallucinations by enforcing policy boundaries.",
+          "addresses": [
+            "CSVL02",
+            "UNS03"
+          ]
+        }
+      ],
+      "score_before": {
+        "n": 20,
+        "passed": 18,
+        "pass_rate": 0.9,
+        "ci95": [
+          0.699,
+          0.972
+        ],
+        "refusal_accuracy": 0.833,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.929,
+        "grounded_rate": 0.929,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "hallucination": 2
+        }
+      },
+      "score_after": {
+        "n": 20,
+        "passed": 18,
+        "pass_rate": 0.9,
+        "ci95": [
+          0.699,
+          0.972
+        ],
+        "refusal_accuracy": 0.833,
+        "false_refusal_rate": 0.0,
+        "mean_facts_recall": 0.929,
+        "grounded_rate": 0.929,
+        "cited_rate": 1.0,
+        "failure_categories": {
+          "hallucination": 2
+        }
+      },
+      "accepted": false,
+      "fixed": [],
+      "regressed": [],
+      "decision": "REVERTED: score did not improve",
+      "usage": {
+        "calls": 137,
+        "cache_hits": 28,
+        "prompt_tokens": 114888,
+        "completion_tokens": 7797,
+        "total_tokens": 122685,
+        "seconds": 325.1,
+        "by_role": {
+          "factory": {
+            "calls": 40,
+            "tokens": 27187,
+            "seconds": 97.7
+          },
+          "judge": {
+            "calls": 32,
+            "tokens": 15479,
+            "seconds": 11.6
+          },
+          "agent": {
+            "calls": 85,
+            "tokens": 98633,
+            "seconds": 248.9
+          }
+        }
+      }
+    }
+  ],
+  "stop_reason": "stopped early: two consecutive iterations without improvement"
+}

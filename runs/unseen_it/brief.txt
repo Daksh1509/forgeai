@@ -1,0 +1,1 @@
+I want a helpdesk assistant for the employees of a logistics company. It should answer questions about the IT acceptable use policy and the hardware refresh and support policy, tell people which laptop models we have in stock and what they cost, work out the total cost when we need to buy several laptops, and explain what to do when a device is lost or a phishing email arrives.

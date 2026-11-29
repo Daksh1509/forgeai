@@ -7,7 +7,7 @@
 Give it **a one-paragraph brief and a folder of documents**. It returns a **tested, grounded chat agent**
 plus an honest report whose headline number comes from questions it never used for fixing.
 
-**[Demo video](VIDEO_LINK)** &nbsp;|&nbsp; **[Live demo (read-only)](LIVE_LINK)** &nbsp;|&nbsp; **[Latest report: runs/port/REPORT.md](runs/port/REPORT.md)**
+**[Demo video](https://www.loom.com/share/b66b341d0d4f47fe8e03986568626a10)** &nbsp;|&nbsp; **[Live demo (read-only, free tier, may take a minute to wake)](https://forgeai-9olz.onrender.com/)** &nbsp;|&nbsp; **[Latest report: runs/port/REPORT.md](runs/port/REPORT.md)**
 
 ![Edition front page](assets/screenshots/02-edition-front.jpg)
 

@@ -1,0 +1,42 @@
+{
+  "models": {
+    "agent": "qwen2.5:3b",
+    "factory": "openai/gpt-oss-20b",
+    "judge": "qwen/qwen3.8-27b",
+    "backend": "agent=ollama, factory=groq, judge=groq"
+  },
+  "usage": {
+    "calls": 157,
+    "cache_hits": 40,
+    "prompt_tokens": 132278,
+    "completion_tokens": 9021,
+    "total_tokens": 141299,
+    "seconds": 358.1,
+    "by_role": {
+      "factory": {
+        "calls": 40,
+        "tokens": 27187,
+        "seconds": 97.7
+      },
+      "judge": {
+        "calls": 32,
+        "tokens": 15479,
+        "seconds": 11.6
+      },
+      "agent": {
+        "calls": 85,
+        "tokens": 98633,
+        "seconds": 248.9
+      }
+    }
+  },
+  "seconds": 462.29717350006104,
+  "fallbacks": [],
+  "docs": [
+    "hardware_refresh_policy.pdf",
+    "it_acceptable_use.pdf",
+    "laptop_assets.csv"
+  ],
+  "n_cases": 20,
+  "seed": 7
+}
