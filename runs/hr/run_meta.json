@@ -1,0 +1,38 @@
+{
+  "models": {
+    "agent": "qwen2.5:3b",
+    "factory": "openai/gpt-oss-20b",
+    "judge": "qwen/qwen3.8-27b",
+    "backend": "agent=ollama, factory=groq, judge=groq"
+  },
+  "usage": {
+    "calls": 113,
+    "cache_hits": 164,
+    "prompt_tokens": 103880,
+    "completion_tokens": 7621,
+    "total_tokens": 111501,
+    "seconds": 348.4,
+    "by_role": {
+      "judge": {
+        "calls": 21,
+        "tokens": 7967
+      },
+      "factory": {
+        "calls": 15,
+        "tokens": 12261
+      },
+      "agent": {
+        "calls": 77,
+        "tokens": 91273
+      }
+    }
+  },
+  "seconds": 351.1283860206604,
+  "docs": [
+    "01_leave_policy.pdf",
+    "02_working_practices_and_conduct.pdf",
+    "03_travel_and_expense_policy.pdf"
+  ],
+  "n_cases": 24,
+  "seed": 7
+}

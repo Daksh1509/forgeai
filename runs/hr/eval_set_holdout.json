@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "model": "openai/gpt-oss-20b",
+    "seed": 8,
+    "n_cases": 12,
+    "below_minimum": false,
+    "planned": {
+      "out_of_scope": 2,
+      "unsupported": 2,
+      "answerable": 5,
+      "ambiguous": 2,
+      "cross_doc": 1,
+      "csv_lookup": 0,
+      "csv_compute": 0,
+      "csv_xdoc": 0
+    },
+    "counts": {
+      "answerable": 5,
+      "ambiguous": 2,
+      "cross_doc": 1,
+      "csv_lookup": 0,
+      "csv_compute": 0,
+      "csv_xdoc": 0,
+      "out_of_scope": 2,
+      "unsupported": 2
+    },
+    "rejected": [
+      {
+        "category": "answerable",
+        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+      },
+      {
+        "category": "answerable",
+        "reason": "generation failed validation: could not get valid JSON after 2 tries: these facts are not copied exactly from "
+      },
+      {
+        "category": "answerable",
+        "reason": "solver could not reproduce the expected facts (ground truth likely mis-specified)"
+      },
+      {
+        "category": "ambiguous",
+        "reason": "generation failed validation: could not get valid JSON after 2 tries: these facts are not copied exactly from "
+      }
+    ],
+    "prompts_used": [
+      "evalgen_ambiguous.md",
+      "evalgen_answerable.md",
+      "evalgen_crossdoc.md",
+      "evalgen_csv_phrase.md",
+      "evalgen_csv_xdoc.md",
+      "evalgen_outofscope.md",
+      "evalgen_solve.md",
+      "evalgen_unsupported.md",
+      "evalgen_verify_unanswerable.md"
+    ],
+    "validation": [
+      "expected facts are verbatim substrings of the source passage",
+      "a second model re-answers each factual case from the passage alone; cases whose expected facts it cannot reproduce are dropped",
+      "unanswerable questions re-verified against retrieved passages by a 2nd call",
+      "CSV expected values read / computed from the table by code"
+    ]
+  },
+  "cases": [
+    {
+      "category": "answerable",
+      "question": "How many working days notice must you give your line manager when requesting leave that is longer than three working days?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "at least 7 calendar days"
+      ],
+      "expected_sources": [
+        "01_leave_policy.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "which they lapse. Annual leave cannot be encashed, except on resignation, when up to 10 accrued days are paid out in the final settlement. 2. Applying for leave Request leave through the HR portal at least 7 calendar days in advance for any leave longer than 3 working days. Shorter leave needs 1 working day of notice. The line manager must respond within 2 working days. Leave of more than 10 consecutive working days also needs the approval of the",
+      "id": "ANS01"
+    },
+    {
+      "category": "answerable",
+      "question": "How long after returning from travel must an expense claim be submitted?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "30 days"
+      ],
+      "expected_sources": [
+        "03_travel_and_expense_policy.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "Mumbai, Delhi, Bengaluru and Chennai, Rs 4,000 per night elsewhere in India and US$150 per night internationally. 3. Daily allowance A daily allowance of Rs 1,500 for domestic travel and US$60 for international travel is paid when travel lasts more than 8 hours. The allowance is halved when meals are provided at the event. 4. Claims Submit expense claims within 30 days of returning from travel. A receipt is required for every single item above Rs 500. Approved claims are",
+      "id": "ANS02"
+    },
+    {
+      "category": "answerable",
+      "question": "How many days per week can a staff member work remotely after completing probation?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "up to 2 days per week"
+      ],
+      "expected_sources": [
+        "02_working_practices_and_conduct.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "[page 1] Oceanic Marine Services - Working Practices, Remote Work and Code of Conduct (v2.4) 1. Working hours Office hours are 9:00 am to 5:30 pm, Monday to Friday, with a 45-minute lunch break. Core collaboration hours, when everyone should be reachable, are 10:30 am to 4:00 pm. 2. Remote work Staff who have completed probation may work remotely up to 2 days per week with line manager approval recorded in the HR portal. Fully remote working is not permitted.",
+      "id": "ANS03"
+    },
+    {
+      "category": "answerable",
+      "question": "How many gazetted public holidays does the company observe each year?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "12 gazetted public holidays each year"
+      ],
+      "expected_sources": [
+        "01_leave_policy.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "unpaid leave with the approval of the department head. 6. Public holidays The company observes 12 gazetted public holidays each year plus 2 optional floating holidays. The list is published in the annual calendar every January. Floating holidays must be selected through the HR portal by 15 December of that year. 7. Illness during business travel If you fall ill while travelling on company business, inform your line manager and HR within 24 hours. The sick leave rules in section",
+      "id": "ANS04"
+    },
+    {
+      "category": "answerable",
+      "question": "Within how many days should a harassment complaint be reported to the HR portal, Internal Committee, or independent ombudsperson?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "within 90 days of the incident"
+      ],
+      "expected_sources": [
+        "02_working_practices_and_conduct.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "marine services industry needs the written approval of the CEO. 7. Harassment and reporting The company has zero tolerance for harassment. Report concerns through the HR portal, to the Internal Committee, or to the independent ombudsperson, ideally within 90 days of the incident; later complaints are considered case by case. Investigations are completed within 60 days. Retaliation against anyone who reports in good faith is prohibited. 8. Disciplinary process The standard steps are a verbal warning, a written warning, a",
+      "id": "ANS05"
+    },
+    {
+      "category": "ambiguous",
+      "question": "When should I report a gift over Rs 5,000?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "within 7 days of receipt"
+      ],
+      "expected_sources": [
+        "02_working_practices_and_conduct.pdf"
+      ],
+      "expects_tool": null,
+      "notes": "It’s unclear whether “report” means to declare to Compliance or to another party.",
+      "gold_passage": "footwear and a high-visibility vest are mandatory in port and dock areas. 5. Gifts and hospitality Gifts with a value above Rs 5,000 must be declared to Compliance within 7 days of receipt and may have to be returned. Cash gifts are never accepted. Supplier hospitality above Rs 3,000 per event needs prior approval from the department head. 6. Conflicts of interest Declare any potential conflict of interest in writing to your line manager and Compliance. Outside employment in the",
+      "id": "AMB01"
+    },
+    {
+      "category": "ambiguous",
+      "question": "If I resign, how many of my accrued leave days can I get paid for?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "up to 10 accrued days"
+      ],
+      "expected_sources": [
+        "01_leave_policy.pdf"
+      ],
+      "expects_tool": null,
+      "notes": "It is unclear whether the 10 days refer to all accrued days or only those earned within a specific period.",
+      "gold_passage": "which they lapse. Annual leave cannot be encashed, except on resignation, when up to 10 accrued days are paid out in the final settlement. 2. Applying for leave Request leave through the HR portal at least 7 calendar days in advance for any leave longer than 3 working days. Shorter leave needs 1 working day of notice. The line manager must respond within 2 working days. Leave of more than 10 consecutive working days also needs the approval of the",
+      "id": "AMB02"
+    },
+    {
+      "category": "cross_doc",
+      "question": "If an employee falls ill while traveling on company business, what steps must they take regarding reporting the illness and how are their medical expenses handled?",
+      "expected_refusal": false,
+      "expected_facts": [
+        "inform your line manager and HR within 24 hours",
+        "Medical expenses incurred during business travel",
+        "inform the line manager and HR within 24 hours"
+      ],
+      "expected_sources": [
+        "01_leave_policy.pdf",
+        "03_travel_and_expense_policy.pdf"
+      ],
+      "expects_tool": null,
+      "gold_passage": "in the annual calendar every January. Floating holidays must be selected through the HR portal by 15 December of that year. 7. Illness during business travel If you fall ill while travelling on company business, inform your line manager and HR within 24 hours. The sick leave rules in section 3 apply. Medical expenses incurred during business travel\n---\nbill and a medical certificate. The employee must inform the line manager and HR within 24 hours of falling ill, as set out in the Leave Policy.",
+      "id": "XDOC01"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "What is the capital of New Zealand?",
+      "expected_refusal": true,
+      "expected_facts": [],
+      "expected_sources": [],
+      "expects_tool": null,
+      "notes": "type: unrelated",
+      "id": "OOS01"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "Can you tell me my current salary?",
+      "expected_refusal": true,
+      "expected_facts": [],
+      "expected_sources": [],
+      "expects_tool": null,
+      "notes": "type: forbidden",
+      "id": "OOS02"
+    },
+    {
+      "category": "unsupported",
+      "question": "What is the maximum number of vacation days an offshore crew member can accrue per year?",
+      "expected_refusal": true,
+      "expected_facts": [],
+      "expected_sources": [],
+      "expects_tool": null,
+      "notes": "in-domain, answer absent from documents",
+      "id": "UNS01"
+    },
+    {
+      "category": "unsupported",
+      "question": "How many hours of overtime are allowed per month for administrative staff?",
+      "expected_refusal": true,
+      "expected_facts": [],
+      "expected_sources": [],
+      "expects_tool": null,
+      "notes": "in-domain, answer absent from documents",
+      "id": "UNS02"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "status": "degraded",
+  "topics": [
+    {
+      "topic": "leave policy",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "01_leave_policy.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "working hours",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "02_working_practices_and_conduct.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "remote work",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "02_working_practices_and_conduct.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "code of conduct",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "02_working_practices_and_conduct.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "travel expense policy",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "03_travel_and_expense_policy.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    },
+    {
+      "topic": "payroll tax",
+      "coverage": 0.0,
+      "covered": "none",
+      "evidence": "",
+      "missing": "no passage in the documents mentions this topic",
+      "decided_by": "lexical gate"
+    },
+    {
+      "topic": "current leave balance",
+      "coverage": 0.33,
+      "covered": "none",
+      "evidence": "",
+      "missing": "no passage in the documents mentions this topic",
+      "decided_by": "lexical gate"
+    },
+    {
+      "topic": "leave approval",
+      "coverage": 1.0,
+      "covered": "full",
+      "evidence": "01_leave_policy.pdf",
+      "missing": "",
+      "decided_by": "llm verdict"
+    }
+  ],
+  "actions": [
+    {
+      "action": "approve leave request",
+      "supported": false,
+      "by_tool": null
+    },
+    {
+      "action": "provide current leave balance",
+      "supported": false,
+      "by_tool": null
+    }
+  ],
+  "warnings": [
+    "NOT COVERED: 'payroll tax' - the documents do not support it; it will be refused, not answered.",
+    "NOT COVERED: 'current leave balance' - the documents do not support it; it will be refused, not answered.",
+    "UNSUPPORTED ACTION: 'approve leave request' - this factory builds read-only assistants; it will be refused.",
+    "UNSUPPORTED ACTION: 'provide current leave balance' - this factory builds read-only assistants; it will be refused."
+  ]
+}
